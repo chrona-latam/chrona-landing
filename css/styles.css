@@ -665,7 +665,7 @@ input[type=email] {width:100%;border:1px solid var(--muted);padding:12px;border-
   #reloj .section-split {grid-template-columns:1fr}
   #reloj .split-copy {max-width:720px}
 }
-@media (max-width:960px) {
+@media (max-width:1180px) {
   .header-inner {height:74px;gap:18px}
   .header-actions {margin-left:auto}
   .nav-toggle {order:1;display:grid;place-items:center;width:44px;height:44px}
@@ -674,6 +674,8 @@ input[type=email] {width:100%;border:1px solid var(--muted);padding:12px;border-
   .site-nav ul {display:block}
   .nav-menu {position:static;width:100%}
   .nav-trigger {justify-content:space-between;width:100%}
+}
+@media (max-width:960px) {
   .hero-actions {gap:20px}
   .hero-grid {min-height:0}
   .hero-copy p {font-size:17px}
@@ -1785,4 +1787,32 @@ h2 em.accent-orange {background-image:var(--grad-po-light)}
 @media (max-width:560px){
   :is(#reloj,#biomarcadores,#sistemas,#trayectoria) .reloj-facts .fact-tile {width:44px;height:44px}
   :is(#reloj,#biomarcadores,#sistemas,#trayectoria) .reloj-facts h3 {font-size:17px}
+}
+
+/* Accesos a la demo y la lista de espera */
+.header-actions {display:flex;align-items:center;gap:12px;white-space:nowrap}
+.header-actions .primary {border-color:transparent}
+@media (min-width:1181px) and (max-width:1400px) {
+  .header-inner {width:94%}
+  .site-nav ul {gap:clamp(12px,1.6vw,21px)}
+  .nav-trigger,.nav-link {font-size:14px}
+  .header-actions .button {padding-inline:14px;gap:6px}
+}
+@media (min-width:561px) and (max-width:700px) {
+  .header-inner {width:94%;gap:8px}
+  .header-actions .button {font-size:13px;padding-inline:12px;gap:6px}
+  .header-inner .brand-word strong {font-size:17px}
+}
+@media (max-width:560px) {
+  .header-inner {width:94%}
+  .header-actions {gap:6px}
+  .header-actions .button {padding-inline:10px}
+  .header-actions .button span {display:none}
+}
+@media (max-width:450px) {
+  .header-inner .brand-word {display:none}
+}
+@media (max-width:365px) {
+  .header-actions .button {font-size:12px;padding-inline:7px}
+  .header-inner {gap:3px}
 }

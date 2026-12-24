@@ -1,7 +1,7 @@
 (() => {
   "use strict";
   var motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
-  var mobileQuery = window.matchMedia("(max-width: 960px)");
+  var mobileQuery = window.matchMedia("(max-width: 1180px)");
   var tabs = Array.prototype.slice.call(document.querySelectorAll("[data-panel-tab]"));
 
   function activateTab(nextTab, moveFocus) {

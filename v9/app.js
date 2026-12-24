@@ -4342,7 +4342,7 @@
   function reloadEmpty(){
     if(switching)return;
     resetWorkspace();
-    window.location.replace("./?reinicio=1#inicio");
+    window.location.replace("./app.html?reinicio=1#inicio");
   }
 
   function clearLocalData(){
@@ -4774,7 +4774,7 @@
     if (!HAS_DOM) return;
     configureAccount({user:{id:"demo",name:"Carolina Muñoz",kind:"demo"}});
     const resetNotice=new URLSearchParams(window.location.search).get("reinicio")==="1";
-    if(resetNotice)window.history.replaceState(null,"","./#inicio");
+    if(resetNotice)window.history.replaceState(null,"","./app.html#inicio");
     watchWorkspace();
     if(account.kind==="personal"&&vault?.exists()){
       try{vault.attach(await vault.unlock())}

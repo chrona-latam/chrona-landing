@@ -1630,7 +1630,7 @@ window.ChronaPractice=function(api){
   const {esc,session,profiles,keys,extra,blank,spec,apiFetch}=api;
   const $=s=>document.querySelector(s);
   function link(id){
-    const url=new URL('./',location.href);
+    const url=new URL('./app.html',location.href);
     if(id)url.searchParams.set('practica',id);
     return url.href;
   }

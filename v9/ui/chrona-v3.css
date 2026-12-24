@@ -1,0 +1,98 @@
+/* Shared visual language for the account screens and the reading workspace. */
+@media screen {
+:root {
+  --night:#080f29;
+  --spectrum:linear-gradient(100deg,#6a2fb0,#8a3a8f,#b84718);
+  --r-card:20px; --r-sm:10px; --r-md:14px;
+  --shadow:0 2px 5px #14163205,0 12px 32px #14163209;
+}
+html[data-a11y-contrast="default"]:not([data-theme="dark"]) {
+  --ink:#1b1842; --accent:#6a2fb0; --accent-soft:#f0eafa;
+  --teal:#00766e; --blue:#2958be; --focus:#5632ac;
+  --paper:#f6f8fd; --surface:#fff; --surface-strong:#edf1fa;
+  --muted:#505c77; --line:#dde3ef;
+}
+body { -webkit-font-smoothing:antialiased }
+button,.button,select,input {font-variant-numeric:tabular-nums}
+.platform-view :is(.view-heading,.home-heading) h1,.access-heading h1 {
+  letter-spacing:-.045em; line-height:1.13; font-weight:550; text-wrap:balance
+}
+@media(min-width:1000px){
+  .platform-view :is(.view-heading,.home-heading) h1 {font-size:2.4rem}
+}
+.topbar .brand-word strong,.access-brand strong {font-weight:500;letter-spacing:.12em}
+.access-brand img,.topbar .brand-mark img {object-fit:contain;background:white;border-radius:50%}
+.access-brand img {width:56px;height:56px}
+.topbar .brand-word small {display:none}
+.access-tools > .icon-button {border-radius:50%}
+.button:is(.button-primary,.button-secondary),.access-panel .access-submit {border-radius:999px;padding-inline:1.25rem}
+.button:active {transform:scale(.98)}
+.access-panel,.home-start {border-radius:24px; box-shadow:var(--shadow)}
+.access-intro .access-eyebrow {font-size:.735rem;font-weight:650;letter-spacing:.105em;text-transform:uppercase}
+.exam-library {background:var(--surface);padding-inline:1.25rem;border-radius:var(--r-card);box-shadow:var(--shadow)}
+.exam-library li:last-child {border-bottom:none}
+.biomarker-card.is-selected {box-shadow:none;background:color-mix(in srgb,var(--accent) 6%,var(--surface))}
+.biomarker-card {border-radius:14px}
+.results-navigation > a.is-active {box-shadow:none;font-weight:700}
+#biomarkerSearch,.trend-panel select,.compare-selects select {border-radius:14px;min-height:46px}
+:is(.trend-panel,.ingest-workspace,.results-overview,.biomarker-detail).surface {
+  border-radius:var(--r-card);box-shadow:var(--shadow);background:var(--surface);border:1px solid var(--line)
+}
+.trend-panel h2,.results-overview h2,.ingest-workspace h2 {letter-spacing:-.035em}
+.access-panel {padding:2.25rem}
+.access-heading h1 {font-size:2rem}
+.profile-choice {border-radius:16px}
+.entry-page {min-height:100svh;isolation:isolate;position:relative}
+.access-intro h2 {font-size:3.75rem;font-weight:450;line-height:1.06;letter-spacing:-.05em;margin-bottom:1.4rem}
+.access-intro h2 em {display:block;font-weight:400;font-family:Georgia,serif}
+.access-intro > p {line-height:1.65;max-width:35ch}
+.access-main {min-height:calc(100svh - 13rem)}
+.access-panel :is(input,.password-control) {border-radius:12px}
+.access-eyebrow::before {content:"";display:inline-block;vertical-align:middle;width:7px;height:7px;margin-right:12px;border-radius:50%;background:#ff8a4c;box-shadow:0 0 0 5px #ff8a4c22}
+@media(max-width:960px){
+ .access-intro h2 {font-size:2.8rem}
+ .access-panel {padding:1.5rem}
+}
+@media(max-width:760px){
+ .access-heading h1 {font-size:1.6rem}
+ .access-main {display:grid;grid-template-columns:minmax(0,1fr);min-height:calc(100svh - 11rem);padding-block:2rem}
+ .access-brand img {width:46px;height:46px}
+ #view-inicio .home-heading {margin-bottom:1rem}
+ .topbar-tools .upload-exam-action {padding-inline:.65rem}
+ .exam-library {padding-inline:1rem}
+}
+@media(max-width:360px){.access-panel {padding:1.15rem}.access-brand strong {font-size:1rem}}
+/* Leave alternate contrast schemes in control of every foreground and surface. */
+html[data-a11y-contrast="default"] {
+  .entry-page {background:var(--night)}
+  .entry-page::before {content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:var(--chrona-art,none) no-repeat -14vw 48% / min(86vw,1100px) auto;opacity:.55}
+  .access-header {border-bottom:1px solid #ffffff21}
+  .access-brand,.access-tools > .icon-button,.access-intro h2 {color:#fff}
+  .access-tools > .icon-button {background:transparent;border-color:#ffffff32}
+  .access-tools > .icon-button:hover {background:#ffffff18}
+  .access-footer,.access-footer a,.access-intro p {color:#cbd6ea}
+  .access-intro .access-eyebrow {color:#cfadff}
+  .access-intro em {color:#83d6ff}
+  .access-panel {box-shadow:0 24px 68px #02051d4d}
+  .button.button-primary {background:var(--spectrum);color:#fff;border-color:transparent}
+  .button.button-primary:hover {filter:brightness(.91)}
+  :is(.access-header,.access-footer) :focus-visible {outline-color:#75efd9}
+}
+@media(prefers-reduced-motion:no-preference){
+ html[data-a11y-motion="default"] :is(.button,.visit-plot button,.visit-tools a,.nav-item) {transition:background-color .18s,color .18s,border-color .18s,transform .16s,filter .16s}
+ html[data-a11y-motion="default"] :is(.access-panel,.platform-view:not([hidden])) {animation:chrona-in .24s ease-out}
+}
+@keyframes chrona-in {from {opacity:0;transform:translateY(5px)}}
+}
+@media screen {
+ #resultsOverview.surface {display:flex;flex-wrap:wrap;align-items:center;gap:.5rem 1.4rem;padding:.8rem 1.25rem;border-radius:16px;margin-bottom:1.25rem}
+ #resultsOverview .overview-lab {margin:0;line-height:1.5;font-size:.9rem}
+ .lab-shortcuts {display:flex;flex-wrap:wrap;gap:.5rem 1rem}
+ .lab-shortcuts button {display:flex;align-items:center;gap:.4rem;color:var(--accent);font-size:.875rem;font-weight:600;min-height:44px;padding:0;border:0;background:transparent;text-align:left}
+ .lab-shortcuts button::after {content:"→"}
+ .lab-shortcuts button:hover {text-decoration:underline}
+ @media(max-width:480px){
+  #resultsOverview.surface {padding:.85rem 1rem}
+  .results-navigation {column-gap:.75rem}
+ }
+}
