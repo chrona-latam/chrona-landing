@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta name="referrer" content="no-referrer">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' blob: data:; form-action 'none'; object-src 'none'; base-uri 'none'">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fa">
+  <title>Revisar un examen · CHRONA</title>
+  <script src="ui/theme.js?v=4d8e61af545c"></script>
+  <script src="ui/accessibility.js?v=0f2a5d0d9b2c"></script>
+  <link rel="icon" type="image/png" href="assets/brand/chrona-logo-mark.png?v=088c1a2ebdaf">
+  <link rel="stylesheet" href="ui/bundle-v9.css?v=7fb140165974">
+</head>
+<body class="reading-demo">
+  <a class="skip-link" href="#readingMain">Saltar al contenido principal</a>
+  <header class="reading-demo-header">
+    <a class="brand" href="./#examenes" aria-label="CHRONA, volver a Exámenes"><span class="brand-mark" aria-hidden="true"><img src="assets/brand/chrona-logo-mark.png?v=088c1a2ebdaf" alt="" width="256" height="256"></span><span class="brand-word"><strong>CHRONA</strong><small>Análisis de sangre</small></span></a>
+    <div class="reading-demo-tools"><a class="button button-quiet" href="./#examenes"><span data-icon="arrow-left" aria-hidden="true"></span> Exámenes</a><button class="icon-button accessibility-trigger" type="button" data-accessibility-open hidden aria-label="Abrir accesibilidad"><span data-icon="accessibility" aria-hidden="true"></span></button><button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Cambiar apariencia"><span class="theme-toggle-icons" aria-hidden="true"><span data-theme-icon="light"><span data-icon="sun"></span></span><span data-theme-icon="dark"><span data-icon="moon"></span></span></span></button></div>
+  </header>
+  <main id="readingMain" class="reading-demo-main">
+    <header class="reading-heading"><h1 id="readingTitle" tabindex="-1">Revisar un examen</h1><p>Comprueba los valores con el PDF y corrige las diferencias.</p></header>
+    <p id="readingStatus" class="reading-status" role="status" aria-live="polite">Cargando el ejemplo…</p>
+    <section id="readingIntro" class="reading-intro" aria-labelledby="introTitle" hidden>
+      <h2 id="introTitle">El examen de <em>Carolina</em></h2>
+      <p>Usa los 36 resultados ficticios del último examen de Carolina Muñoz. Están agrupados en seis páginas para que puedas revisar una sección a la vez.</p>
+      <p>Revisa los datos extraídos del PDF ficticio. Puedes corregirlos y compararlos con el original. Los cálculos solo están disponibles para los valores originales.</p>
+      <div class="reading-actions"><button type="button" class="button button-primary" id="startReading">Leer examen de ejemplo</button><a class="button button-secondary" href="./datos/lectura/informe.pdf" target="_blank" rel="noopener">Abrir PDF de ejemplo <span class="sr-only">en otra pestaña</span></a></div>
+      <p class="reading-session-note">La revisión dura esta sesión. No cambia los exámenes de Carolina.</p>
+    </section>
+    <div id="readingWorkspace" hidden>
+      <section class="reading-person" aria-labelledby="personTitle"><h2 id="personTitle">Carolina Muñoz <span>· datos ficticios</span></h2><p>45 años al examen · sexo informado femenino · toma del 14 de julio de 2026</p><label class="reading-check"><input type="checkbox" id="confirmPerson">Revisé la edad, el sexo y la fecha de toma.</label></section>
+      <div class="reading-page-toolbar"><label for="readingPage">Sección del informe<select id="readingPage" aria-describedby="readingPageCount"></select></label><p id="readingPageCount"></p><div class="reading-page-arrows"><button type="button" class="button button-secondary" id="previousPage" aria-label="Sección anterior">←</button><button type="button" class="button button-secondary" id="nextPage" aria-label="Sección siguiente">→</button></div></div>
+      <div class="reading-columns">
+        <aside class="reading-source" aria-labelledby="sourceTitle"><div class="reading-source-title"><h2 id="sourceTitle">Página del informe</h2><a id="openReadingPage" href="./datos/lectura/informe.pdf#page=1" target="_blank" rel="noopener">Abrir PDF <span class="sr-only">en otra pestaña</span></a></div><details id="sourceDisclosure" open><summary>Ver página del informe</summary><a id="sourceImageLink" href="./datos/lectura/1.png" target="_blank" rel="noopener" aria-label="Ampliar página del informe en otra pestaña"><img id="readingSourceImage" src="./datos/lectura/1.png" alt="Página 1: hemograma de ejemplo. Los resultados están transcritos en el formulario de revisión." width="982" height="1389"></a></details><p>Informe real con identificación modificada.</p></aside>
+        <section class="reading-fields" aria-labelledby="fieldsTitle"><div class="reading-fields-heading"><h2 id="fieldsTitle" tabindex="-1">Datos por revisar</h2><p>Confirma cada resultado después de compararlo con el informe.</p></div><div id="readingRows"></div>
+          <div class="reading-page-confirm"><button type="button" class="button button-secondary" id="confirmPage">Confirmar los de esta página</button><p>Úsalo después de revisar todos los datos de esta página.</p></div>
+          <details class="reading-add"><summary>¿Falta un resultado? Añadirlo</summary><form id="addReadingRow"><label>Nombre en el informe<input name="label" required maxlength="160"></label><div class="reading-value-unit"><label>Resultado<input name="value" required maxlength="250"></label><label>Unidad, si aparece<input name="unit" maxlength="80"></label></div><label>Referencia del informe, si aparece<input name="reference" maxlength="1000"></label><button class="button button-secondary" type="submit">Añadir para revisar</button></form></details>
+        </section>
+      </div>
+      <div class="reading-review-footer"><div><progress id="readProgressBar" max="36" value="0" aria-label="Avance de la revisión"></progress><strong id="readingProgress">Ningún resultado confirmado</strong><p id="readingProgressHelp">Revisa todas las páginas y los datos del examen.</p></div><button type="button" id="readPending" class="button button-secondary">Siguiente pendiente</button><button type="button" class="button button-primary" id="finishReading" disabled>Consultar resultados confirmados</button></div>
+    </div>
+    <section id="readingResults" class="reading-results" aria-labelledby="resultsTitle" hidden><h2 id="resultsTitle" tabindex="-1">Tu revisión está lista</h2><p id="readingResultSummary"></p><p id="readingControlStatus"></p><div class="reading-actions"><button class="button button-secondary" type="button" id="backToReading">Volver a la revisión</button><button class="button button-secondary" type="button" id="downloadReading">Descargar JSON sin cifrar</button></div><div id="readingResultRows"></div><details class="reading-models"><summary>Qué puede calcularse con estos datos</summary><p>Solo se utilizan valores confirmados con identificación y unidad compatibles. Un dato puede estar bien leído y no ser utilizable por los modelos.</p><div id="readingClockStatus"></div></details></section>
+    <p class="reading-scope">CHRONA está en investigación. No realiza diagnósticos ni reemplaza una consulta.</p>
+  </main>
+  <script src="ui/icons.js?v=46c22cc2a89c"></script>
+  <script src="ui/real-reading.js?v=e2c4b1d955e8"></script>
+</body>
+</html>
