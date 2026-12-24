@@ -1,0 +1,234 @@
+{
+  "_comment": "Registro único de relojes. Lo leen la API (method_comparison, /api/clocks, /api/reference-data) y todas las vistas. Las métricas no se escriben aquí: clock_registry.py las lee de metric.source (ruta relativa a la raíz del repo); si el archivo o la fila no existen, la métrica queda 'pendiente'. Los relojes nunca se suman, promedian ni combinan.",
+  "version": 1,
+  "separation_note": "Los tres números responden preguntas distintas y se calculan con métodos distintos. Por eso se muestran por separado y nunca se promedian ni se combinan en una sola cifra.",
+  "reference_ranges_note": "Los rangos de referencia de cada biomarcador vienen de la ENS 2016-2017 o de NHANES 2005-2018, según el marcador y la banda de edad y sexo.",
+  "clocks": [
+    {
+      "id": "phenoage",
+      "order": 1,
+      "name": "Clinical PhenoAge",
+      "tag": "BENCHMARK PUBLICADO",
+      "tag_style": "published",
+      "subtitle": "Levine et al., 2018",
+      "role": "Se muestra primero: es el benchmark publicado.",
+      "explainer": "Traduce un riesgo poblacional mediante un benchmark publicado.",
+      "question": "Traducir un riesgo poblacional.",
+      "origin": "Un benchmark publicado (Levine et al., 2018).",
+      "requires": "Edad y 9 de 9 biomarcadores, incluida la PCR.",
+      "requirement": {
+        "kind": "all",
+        "fields": [
+          "albumin",
+          "creatinine",
+          "glucose",
+          "crp",
+          "lymphocyte_pct",
+          "mcv",
+          "rdw",
+          "alkaline_phosphatase",
+          "wbc"
+        ]
+      },
+      "limit": "La PCR limita el complete-case.",
+      "value_unit": "años equivalentes",
+      "result": {
+        "field": "phenoage",
+        "value": "clinical_phenoage",
+        "delta": "phenoage_delta",
+        "missing": [
+          "missing_markers"
+        ],
+        "unavailable_text": "Sin cálculo. Requiere 9/9 biomarcadores, incluida la PCR.",
+        "decimals": 1,
+        "extra": [
+          {
+            "label": "Residual",
+            "key": "phenoage_accel",
+            "format": "signed_years"
+          },
+          {
+            "label": "Percentil interno",
+            "key": "reference_percentile",
+            "format": "percentile"
+          }
+        ]
+      },
+      "evidence": "Publicado; aceleración validada OOF por sexo",
+      "metric": {
+        "kind": "MAE",
+        "label": "Error en cohorte común",
+        "display_template": "± {value} años · MAE",
+        "detail_template": "MAE en la cohorte común (n = {n}; IC 95 % {ci_low}–{ci_high} años).",
+        "decimals": 2,
+        "source": {
+          "path": "science/audit/tables/age_method_metrics_common_cohort.csv",
+          "row": {
+            "method": "Clinical PhenoAge"
+          },
+          "columns": {
+            "value": "MAE",
+            "ci_low": "MAE_ci_low",
+            "ci_high": "MAE_ci_high",
+            "n": "n_common"
+          }
+        },
+        "short_label": "MAE",
+        "tile_note": "años de error absoluto medio en la cohorte común"
+      },
+      "plain_language": {
+        "text": "En palabras simples: toma una fórmula publicada y expresa un riesgo poblacional como una edad equivalente. Es una forma de leer ese riesgo, no una medición de tu edad.",
+        "needs_clinical_review": true
+      },
+      "footer": "Complete-case 23,5%. Referencia interna evaluada OOF; sin validación externa latinoamericana."
+    },
+    {
+      "id": "chrona",
+      "order": 2,
+      "name": "CHRONA Blood Age",
+      "tag": "COMPARADOR INTERNO",
+      "tag_style": "innovation",
+      "subtitle": "Señal interna investigacional · OOF",
+      "role": "Secundario.",
+      "explainer": "Reconstruye edad desde un patrón sanguíneo con un modelo interno.",
+      "question": "Reconstruir edad desde un patrón sanguíneo.",
+      "origin": "Un modelo interno, evaluado fuera de muestra (OOF).",
+      "requires": "Cobertura válida de al menos 70 % de los biomarcadores.",
+      "requirement": {
+        "kind": "coverage",
+        "min_fraction": 0.7
+      },
+      "limit": "Sin validación externa latinoamericana.",
+      "value_unit": "años estimados",
+      "result": {
+        "field": "chrona",
+        "value": "audit_comparator_age",
+        "delta": "age_gap",
+        "missing": [],
+        "unavailable_text": "Sin cálculo. Se requiere cobertura válida de al menos 70 %.",
+        "decimals": 1,
+        "extra": [
+          {
+            "label": "Residual",
+            "key": "residual",
+            "format": "signed_years"
+          },
+          {
+            "label": "Cobertura",
+            "key": "coverage_pct",
+            "format": "percent"
+          }
+        ]
+      },
+      "evidence": "Comparación interna OOF",
+      "metric": {
+        "kind": "MAE",
+        "label": "Error documentado",
+        "display_template": "± {value} años · MAE OOF",
+        "detail_template": "MAE fuera de muestra (OOF) en la cohorte común (n = {n}; IC 95 % {ci_low}–{ci_high} años).",
+        "decimals": 2,
+        "source": {
+          "path": "science/audit/tables/age_method_metrics_common_cohort.csv",
+          "row": {
+            "method": "CHRONA current OOF"
+          },
+          "columns": {
+            "value": "MAE",
+            "ci_low": "MAE_ci_low",
+            "ci_high": "MAE_ci_high",
+            "n": "n_common"
+          }
+        },
+        "short_label": "MAE OOF",
+        "tile_note": "años de error absoluto medio fuera de muestra"
+      },
+      "plain_language": {
+        "text": "En palabras simples: compara tu patrón de sangre con el de personas de edad conocida y devuelve la edad que ese patrón sugiere. No es tu edad biológica ni un pronóstico.",
+        "needs_clinical_review": true
+      },
+      "footer": "El error y el sesgo por edad limitan la lectura individual. Sin validación externa latinoamericana."
+    },
+    {
+      "id": "chrona_age",
+      "order": 3,
+      "name": "Chrona Age",
+      "tag": "INVESTIGACIONAL · POBLACIÓN CHILENA",
+      "tag_style": "investigational",
+      "subtitle": "Investigacional · calibrado con población chilena (ENS 2016-2017) · validación interna, sin validación externa",
+      "role": "Secundario.",
+      "explainer": "Expresa en años una señal de riesgo anclada en desenlaces de población chilena.",
+      "question": "Expresar en años una señal de riesgo anclada en desenlaces (mortalidad por todas las causas) de población chilena.",
+      "origin": "Un modelo Gompertz lineal (el método de Levine 2018, con constantes propias) ajustado en la ENS 2009-2010 y 2016-2017 con mortalidad vinculada.",
+      "requires": "Edad, sexo y los 7 biomarcadores completos: creatinina, glucosa, colesterol total, HDL, triglicéridos, GGT y ALT. Sin imputación.",
+      "requirement": {
+        "kind": "all",
+        "fields": [
+          "creatinine",
+          "glucose",
+          "total_cholesterol",
+          "hdl",
+          "triglycerides",
+          "ggt",
+          "alt"
+        ]
+      },
+      "limit": "Validación interna en una partición de prueba que se abrió varias veces (post hoc); sin validación externa en Chile.",
+      "value_unit": "años (señal de riesgo)",
+      "result": {
+        "field": "chrona_age",
+        "value": "age",
+        "display": "display_age",
+        "delta": "delta",
+        "missing": [
+          "missing",
+          "unit_unconfirmed"
+        ],
+        "unavailable_text": "Sin cálculo. Requiere los 7 biomarcadores completos; no se imputan.",
+        "decimals": 0,
+        "extra": [
+          {
+            "label": "Aceleración",
+            "key": "acceleration",
+            "format": "signed_years"
+          }
+        ]
+      },
+      "evidence": "Validación interna en partición de prueba ENS (post hoc)",
+      "out_of_range_warning": "Uno o más valores están fuera del rango del modelo; el resultado es menos confiable.",
+      "metric": {
+        "kind": "C_HARRELL",
+        "label": "Discriminación en la partición de prueba",
+        "display_template": "C de Harrell {value}",
+        "detail_template": "IC 95 % {ci_low}–{ci_high} · partición de prueba ENS (n = {n}; {events} muertes) · edad y sexo solos: {reference}.",
+        "decimals": 3,
+        "warning": "La partición de prueba se abrió varias veces: es una validación interna y esta métrica es post hoc. Este reloj se entrenó contra desenlaces, no contra la edad cronológica, por eso no lleva MAE.",
+        "warning_sources": [
+          "chrona_age/paper/AUTOCRITICA.md",
+          "chrona_age/informes/informe_reloj_chile_autonomo.md"
+        ],
+        "source": {
+          "path": "chrona_age/informes/tablas_autonomo/e_resultados.csv",
+          "row": {
+            "conjunto": "prueba ENS",
+            "modelo": "reloj_D1"
+          },
+          "columns": {
+            "value": "c_harrell",
+            "ci_low": "c_harrell_ic_inf",
+            "ci_high": "c_harrell_ic_sup",
+            "n": "n",
+            "events": "eventos",
+            "reference": "c_harrell_ref"
+          }
+        },
+        "short_label": "C de Harrell",
+        "tile_note": "partición de prueba ENS · validación interna, post hoc"
+      },
+      "plain_language": {
+        "text": "En palabras simples: usa la edad, el sexo y siete análisis de sangre para estimar una señal de riesgo y la expresa en años, con una calibración hecha en población chilena. Es una forma de leer ese riesgo, no una medición de tu edad.",
+        "needs_clinical_review": true
+      },
+      "footer": "Requiere los 7 biomarcadores completos. Sin imputación. Fuera de 20-90 años se informa como «<20» o «>90»."
+    }
+  ]
+}

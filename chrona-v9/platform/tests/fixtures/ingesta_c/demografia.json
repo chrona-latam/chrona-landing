@@ -1,0 +1,104 @@
+[
+  {
+    "text": "Edad: 51 años Sexo: F",
+    "age": null,
+    "sex": "female",
+    "edad_impresa": 51
+  },
+  {
+    "text": "Edad: 51 Años Sexo: FEMENINO",
+    "age": null,
+    "sex": "female",
+    "edad_impresa": 51
+  },
+  {
+    "text": "Edad: 62a 4m Sexo: M",
+    "age": null,
+    "sex": "male",
+    "edad_impresa": 62
+  },
+  {
+    "text": "Age: 45 years Sex: Female",
+    "age": null,
+    "sex": "female",
+    "edad_impresa": 45
+  },
+  {
+    "text": "Edad: 38 Sexo: Masculino",
+    "age": null,
+    "sex": "male",
+    "edad_impresa": 38
+  },
+  {
+    "text": "Age: 60 years Sex: Male",
+    "age": null,
+    "sex": "male",
+    "edad_impresa": 60
+  },
+  {
+    "text": "Edad : 38 | Sexo : Femenino",
+    "age": null,
+    "sex": "female",
+    "edad_impresa": 38
+  },
+  {
+    "text": "Edad 38\nSexo Femenino",
+    "age": null,
+    "sex": "female",
+    "edad_impresa": 38
+  },
+  {
+    "text": "51 años\nSexo: F",
+    "age": null,
+    "sex": "female",
+    "edad_impresa": null
+  },
+  {
+    "text": "62a 4m\nSexo: M",
+    "age": null,
+    "sex": "male",
+    "edad_impresa": null
+  },
+  {
+    "text": "Edad: 0 años 4 meses\nSexo: M",
+    "age": null,
+    "sex": "male",
+    "edad_impresa": 0
+  },
+  {
+    "text": "Fecha de nacimiento: 15/03/1980\nFecha toma muestra: 14/03/2026\nSexo: F",
+    "age": 45,
+    "sex": "female",
+    "edad_impresa": null
+  },
+  {
+    "text": "F. Nac: 15-03-1980\nFecha de toma de muestra: 15-03-2026",
+    "age": 46,
+    "sex": null,
+    "edad_impresa": null
+  },
+  {
+    "text": "DOB: 1980-03-15\nCollection date: 2026-03-16\nSex: Male",
+    "age": 46,
+    "sex": "male",
+    "edad_impresa": null
+  },
+  {
+    "text": "Fecha nacimiento: 31.12.2000\nFecha extracción: 01.01.2026",
+    "age": 25,
+    "sex": null,
+    "edad_impresa": null
+  },
+  {
+    "text": "Edad: 47 Años Sexo: FEMENINO F. Nac: 02/05/1979",
+    "age": null,
+    "sex": "female",
+    "edad_impresa": 47
+  },
+  {
+    "text": "Paciente: PERSONA SINTETICA CARRIL C RUT: 12.345.678-5\nEdad: 38 Sexo: F Folio: 9999999999",
+    "age": null,
+    "sex": "female",
+    "edad_impresa": 38
+  }
+]

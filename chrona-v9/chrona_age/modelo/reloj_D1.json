@@ -1,0 +1,160 @@
+{
+  "descripcion": "Reloj investigacional ENS (alternativa B): señal de riesgo expresada en años. No es una 'edad real' ni un diagnóstico; no está validado clínicamente.",
+  "metodo": "M1 Gompertz de riesgos proporcionales lineal en los marcadores transformados (Levine 2018)",
+  "desenlace": "D1",
+  "variante": "principal (común con sexo, sin ponderar, sin exclusión)",
+  "n_desarrollo": 4235,
+  "eventos_desarrollo": 486,
+  "columnas": [
+    "edad",
+    "mujer",
+    "creatinine",
+    "glucose",
+    "total_cholesterol",
+    "hdl",
+    "triglycerides",
+    "ggt",
+    "alt"
+  ],
+  "preprocesamiento": {
+    "marcadores": [
+      "creatinine",
+      "glucose",
+      "total_cholesterol",
+      "hdl",
+      "triglycerides",
+      "ggt",
+      "alt"
+    ],
+    "log": [
+      "alt",
+      "creatinine",
+      "ggt",
+      "glucose",
+      "hdl",
+      "triglycerides"
+    ],
+    "winsor_percentiles": [
+      0.5,
+      99.5
+    ],
+    "winsor_lim": {
+      "creatinine": [
+        0.43,
+        1.9146999999999934
+      ],
+      "glucose": [
+        69.0,
+        316.3199999999997
+      ],
+      "total_cholesterol": [
+        102.17,
+        315.8299999999999
+      ],
+      "hdl": [
+        22.0,
+        91.0
+      ],
+      "triglycerides": [
+        35.17,
+        686.0
+      ],
+      "ggt": [
+        6.0,
+        333.1299999999992
+      ],
+      "alt": [
+        7.0,
+        130.0
+      ]
+    },
+    "media": {
+      "creatinine": -0.27606958506803264,
+      "glucose": 4.562216141182452,
+      "total_cholesterol": 189.05761511216056,
+      "hdl": 3.826048515096632,
+      "triglycerides": 4.844335810741836,
+      "ggt": 3.187855866579841,
+      "alt": 3.0796540175004092
+    },
+    "sd": {
+      "creatinine": 0.23376129983863275,
+      "glucose": 0.22689210191095455,
+      "total_cholesterol": 40.33967492097892,
+      "hdl": 0.26193366434401505,
+      "triglycerides": 0.5343114609246876,
+      "ggt": 0.709852478536113,
+      "alt": 0.5426743334307873
+    }
+  },
+  "gompertz": {
+    "coef": {
+      "edad": 0.08213236688712082,
+      "mujer": -0.14202246403934662,
+      "creatinine": 0.2020251832352727,
+      "glucose": 0.23906409393574865,
+      "total_cholesterol": -0.08229546702437361,
+      "hdl": -0.14098568339266096,
+      "triglycerides": -0.27016937067314034,
+      "ggt": 0.34536254917026693,
+      "alt": -0.37554905201301897
+    },
+    "a_por_encuesta": {
+      "2009_2010": -10.040031620787927,
+      "2016_2017": -10.219653390976193
+    },
+    "a_medio": -10.143520905146692,
+    "gamma_tiempo_por_anio": 0.12187330870025452,
+    "convergio": true,
+    "coef_unidades_naturales": {
+      "creatinine": 0.8642370801956194,
+      "glucose": 1.0536466096540067,
+      "total_cholesterol": -0.002040062722012053,
+      "hdl": -0.5382495745468403,
+      "triglycerides": -0.5056402312718149,
+      "ggt": 0.4865272146157576,
+      "alt": -0.6920339306242802
+    },
+    "nota_unidades": "coef_unidades_naturales multiplica ln(marcador) para los de 'log' y el valor en mg/dL o U/L para los demás; coef['edad'] es por año; 'mujer' es 1 = mujer."
+  },
+  "capa_calibracion": {
+    "mu": 4.0273999116709955,
+    "sd": 1.651411287555435,
+    "beta": 1.6582331013138512,
+    "H0_medio": {
+      "1": 0.002275197439929399,
+      "2": 0.004212107678024116,
+      "3": 0.006990226462678881,
+      "4": 0.010680070346460123,
+      "5": 0.015146547450372416,
+      "7": 0.024187234327582217
+    },
+    "nota": "H0_medio(T) = exp(promedio ponderado por N de log H0_encuesta(T)), Breslow."
+  },
+  "referencia": {
+    "a_por_encuesta": {
+      "2009_2010": -10.323762379741348,
+      "2016_2017": -10.38165093332686
+    },
+    "a_medio": -10.357114934817771,
+    "b_edad": 0.09218059720200113,
+    "b_sexo_mujer": -0.4014176374359673,
+    "gamma_tiempo": 0.10973478720457604,
+    "convergio": 1.0
+  },
+  "limites_presentacion": [
+    20.0,
+    90.0
+  ],
+  "aceleracion": {
+    "0": [
+      1.0038465749312682,
+      -1.5264266722941346
+    ],
+    "1": [
+      0.9548584290461142,
+      1.3498248700243334
+    ]
+  },
+  "verificacion_max_dif_F5": 9.992007221626409e-16
+}

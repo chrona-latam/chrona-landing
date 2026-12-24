@@ -1,0 +1,23 @@
+# CHRONA V9 · edición privada. Probada en Python 3.13 en Linux.
+# La versión fijada de NumPy requiere Python 3.12 o superior.
+pillow==13.0.0
+numpy==2.5.1
+pandas==3.0.1
+pyarrow==25.0.0
+scikit-learn==1.9.0
+scipy==1.18.0
+joblib==1.5.3
+fastapi==0.144.0
+starlette==1.8.0
+pydantic==2.14.1
+uvicorn==0.54.0
+python-multipart==0.0.32
+httpx2==2.13.1
+pdfplumber==0.11.9
+pypdfium2==5.14.0
+reportlab==4.4.9
+tabulate==0.10.0
+pytest==9.1.1
+pyotp==2.9.0
+qrcode==8.2
+cryptography==50.0.2

@@ -1,0 +1,488 @@
+{
+  "_descripcion": "Respuestas esperadas para 09_formato_unidad_primero.pdf (sintético). Valores de prueba inventados, no referencias clínicas. Las keys siguen los nombres internos de Chrona vistos en el reporte de ingesta; el agente debe verificarlas contra el catálogo y adaptar este archivo al formato de truth.json.",
+  "demografia": {
+    "fecha_nacimiento": "1985-06-14",
+    "fecha_toma_muestra": "2025-03-03",
+    "sexo": "male",
+    "edad_en_la_toma": 39,
+    "trampas": [
+      "No hay campo 'Edad': se calcula con F. Nacimiento y Fecha Toma de Muestra.",
+      "Fecha Toma con año de 2 dígitos y hora ('03/03/25 8:12').",
+      "'Fecha Impresión: 2 de octubre de 2026' NO es la fecha de la muestra (daría 41).",
+      "Fechas de 'Resultado Anterior' (11/09/24) NO son la fecha de la muestra.",
+      "'Sexo: M' va en la misma línea que 'F. Nacimiento'.",
+      "Notas con edad que NO son del paciente: 'mayores de 18 años', 'Adulto (>=20 años)'."
+    ]
+  },
+  "_rango_laboratorio": "Cada esperado trae el rango IMPRESO por el laboratorio (texto tal cual, límites y tipo) y la bandera impresa. Es un dato del informe, no una referencia de Chrona: nunca se mezcla con ENS/NHANES ni entra a cálculos. tipo: intervalo | hasta | menor_a | sin_rango. 'menor_a' en lípidos es un límite de decisión, no un intervalo poblacional. sin_rango = la fila no trae columna de referencia (la tabla de categorías del perfil lipídico NO se asigna como rango de ningún marcador).",
+  "esperados": {
+    "glucose": {
+      "valor": 91,
+      "unidad": "mg/dL",
+      "rango_laboratorio": {
+        "texto": "70 - 99",
+        "min": 70,
+        "max": 99,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "mmol/L",
+        "valor": 5.05
+      }
+    },
+    "ast": {
+      "valor": 24,
+      "unidad": "U/L",
+      "rango_laboratorio": {
+        "texto": "Hasta 50",
+        "min": null,
+        "max": 50,
+        "tipo": "hasta"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "ukat/L",
+        "valor": 0.4
+      }
+    },
+    "alt": {
+      "valor": 31,
+      "unidad": "U/L",
+      "rango_laboratorio": {
+        "texto": "Hasta 50",
+        "min": null,
+        "max": 50,
+        "tipo": "hasta"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "ukat/L",
+        "valor": 0.52
+      }
+    },
+    "ggt": {
+      "valor": 22,
+      "unidad": "U/L",
+      "rango_laboratorio": {
+        "texto": "Hasta 60",
+        "min": null,
+        "max": 60,
+        "tipo": "hasta"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "ukat/L",
+        "valor": 0.37
+      }
+    },
+    "alkaline_phosphatase": {
+      "valor": 72,
+      "unidad": "U/L",
+      "rango_laboratorio": {
+        "texto": "45 - 115",
+        "min": 45,
+        "max": 115,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "ukat/L",
+        "valor": 1.2
+      }
+    },
+    "total_cholesterol": {
+      "valor": 198,
+      "unidad": "mg/dL",
+      "rango_laboratorio": {
+        "texto": "Menor a 200",
+        "min": null,
+        "max": 200,
+        "tipo": "menor_a"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "mmol/L",
+        "valor": 5.12
+      }
+    },
+    "bilirubin": {
+      "valor": 0.71,
+      "unidad": "mg/dL",
+      "rango_laboratorio": {
+        "texto": "Hasta 1.0",
+        "min": null,
+        "max": 1.0,
+        "tipo": "hasta"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "umol/L",
+        "valor": 12.1
+      }
+    },
+    "albumin": {
+      "valor": 4.4,
+      "unidad": "g/dL",
+      "rango_laboratorio": {
+        "texto": "3.5 - 5.0",
+        "min": 3.5,
+        "max": 5.0,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "g/L",
+        "valor": 44
+      }
+    },
+    "bun": {
+      "valor": 13.2,
+      "unidad": "mg/dL",
+      "rango_laboratorio": {
+        "texto": "8.0 - 25.0",
+        "min": 8.0,
+        "max": 25.0,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "mmol/L",
+        "valor": 4.7
+      }
+    },
+    "uric_acid": {
+      "valor": 6.2,
+      "unidad": "mg/dL",
+      "rango_laboratorio": {
+        "texto": "3.6 - 8.5",
+        "min": 3.6,
+        "max": 8.5,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "umol/L",
+        "valor": 369
+      }
+    },
+    "calcium": {
+      "valor": 9.6,
+      "unidad": "mg/dL",
+      "rango_laboratorio": {
+        "texto": "8.5 - 10.5",
+        "min": 8.5,
+        "max": 10.5,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "mmol/L",
+        "valor": 2.4
+      }
+    },
+    "phosphorus": {
+      "valor": 3.4,
+      "unidad": "mg/dL",
+      "rango_laboratorio": {
+        "texto": "2.5 - 4.5",
+        "min": 2.5,
+        "max": 4.5,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "mmol/L",
+        "valor": 1.1
+      }
+    },
+    "creatinine": {
+      "valor": 0.94,
+      "unidad": "mg/dL",
+      "rango_laboratorio": {
+        "texto": "0.70 - 1.20",
+        "min": 0.7,
+        "max": 1.2,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "umol/L",
+        "valor": 83
+      }
+    },
+    "triglycerides": {
+      "valor": 168,
+      "unidad": "mg/dL",
+      "rango_laboratorio": null,
+      "bandera_laboratorio": "alto",
+      "fila_unidad_si": {
+        "unidad": "mmol/L",
+        "valor": 1.9
+      }
+    },
+    "hdl": {
+      "valor": 52,
+      "unidad": "mg/dL",
+      "rango_laboratorio": null,
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "mmol/L",
+        "valor": 1.34
+      }
+    },
+    "ldl": {
+      "valor": 112,
+      "unidad": "mg/dL",
+      "rango_laboratorio": null,
+      "bandera_laboratorio": "alto",
+      "fila_unidad_si": {
+        "unidad": "mmol/L",
+        "valor": 2.9
+      }
+    },
+    "tsh": {
+      "valor": 1.85,
+      "unidad": "uUI/mL",
+      "rango_laboratorio": {
+        "texto": "0.27 - 4.20",
+        "min": 0.27,
+        "max": 4.2,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "free_t4": {
+      "valor": 1.21,
+      "unidad": "ng/dL",
+      "rango_laboratorio": {
+        "texto": "0.93 - 1.70",
+        "min": 0.93,
+        "max": 1.7,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "vitamin_d_25oh": {
+      "valor": 27.3,
+      "unidad": "ng/mL",
+      "rango_laboratorio": {
+        "texto": "20 - 50",
+        "min": 20,
+        "max": 50,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "rbc": {
+      "valor": 5.12,
+      "unidad": "x10^6/uL",
+      "rango_laboratorio": {
+        "texto": "4.50 - 5.90",
+        "min": 4.5,
+        "max": 5.9,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "hemoglobin": {
+      "valor": 15.1,
+      "unidad": "g/dL",
+      "rango_laboratorio": {
+        "texto": "13.5 - 17.5",
+        "min": 13.5,
+        "max": 17.5,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "hematocrit": {
+      "valor": 45.2,
+      "unidad": "%",
+      "rango_laboratorio": {
+        "texto": "41.0 - 53.0",
+        "min": 41.0,
+        "max": 53.0,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "mcv": {
+      "valor": 87.6,
+      "unidad": "fL",
+      "rango_laboratorio": {
+        "texto": "80.0 - 100.0",
+        "min": 80.0,
+        "max": 100.0,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "rdw": {
+      "valor": 12.7,
+      "unidad": "%",
+      "rango_laboratorio": {
+        "texto": "11.6 - 14.6",
+        "min": 11.6,
+        "max": 14.6,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "wbc": {
+      "valor": 7.4,
+      "unidad": "x10^3/uL",
+      "rango_laboratorio": {
+        "texto": "4.5 - 11.0",
+        "min": 4.5,
+        "max": 11.0,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "neutrophil_pct": {
+      "valor": 58.2,
+      "unidad": "%",
+      "rango_laboratorio": {
+        "texto": "50.0 - 70.0",
+        "min": 50.0,
+        "max": 70.0,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "lymphocyte_pct": {
+      "valor": 31.1,
+      "unidad": "%",
+      "rango_laboratorio": {
+        "texto": "25.0 - 40.0",
+        "min": 25.0,
+        "max": 40.0,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "monocyte_pct": {
+      "valor": 7.6,
+      "unidad": "%",
+      "rango_laboratorio": {
+        "texto": "4.0 - 12.0",
+        "min": 4.0,
+        "max": 12.0,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "platelets": {
+      "valor": 250,
+      "unidad": "x10^3/uL",
+      "rango_laboratorio": {
+        "texto": "140 - 400",
+        "min": 140,
+        "max": 400,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    }
+  },
+  "adicionales_esperados": {
+    "ldh": {
+      "valor": 180,
+      "unidad": "U/L",
+      "rango_laboratorio": {
+        "texto": "135 - 225",
+        "min": 135,
+        "max": 225,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "ukat/L",
+        "valor": 3.0
+      }
+    },
+    "total_proteins": {
+      "valor": 7.1,
+      "unidad": "g/dL",
+      "rango_laboratorio": {
+        "texto": "6.0 - 8.0",
+        "min": 6.0,
+        "max": 8.0,
+        "tipo": "intervalo"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "g/L",
+        "valor": 71
+      }
+    },
+    "direct_bilirubin": {
+      "valor": 0.21,
+      "unidad": "mg/dL",
+      "rango_laboratorio": {
+        "texto": "Hasta 0.3",
+        "min": null,
+        "max": 0.3,
+        "tipo": "hasta"
+      },
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "umol/L",
+        "valor": 3.59
+      }
+    },
+    "inr": {
+      "valor": 1.0,
+      "unidad": "",
+      "rango_laboratorio": null,
+      "bandera_laboratorio": null,
+      "fila_unidad_si": null
+    },
+    "vldl": {
+      "valor": 34,
+      "unidad": "mg/dL",
+      "rango_laboratorio": null,
+      "bandera_laboratorio": null,
+      "fila_unidad_si": {
+        "unidad": "mmol/L",
+        "valor": 0.88
+      }
+    }
+  },
+  "no_asignar": [
+    "Ind. SGOT/SGPT 0.77 (razón: no es AST ni ALT)",
+    "Colesterol No-HDL 146 (no es HDL)",
+    "R.A. Linfocitos 2.30 (recuento absoluto: no es lymphocyte_pct)",
+    "R.A. Neutrófilos 4.31 (no es neutrophil_pct)",
+    "Urea 0.28 g/L (no es bun)",
+    "Indice FIB-4 0.67 (índice calculado; nunca input)",
+    "CKD-EPI 106 (eGFR calculado; nunca input)",
+    "Segunda fila en unidad SI (mmol/L, ukat/L, umol/L, g/L): es el MISMO resultado, no otro valor",
+    "Columna 'Resultado Anterior' (88, 22, 205...): es otro examen de otra fecha",
+    "Columna 'Intervalo de Referencia'",
+    "Tabla 'Valores de Referencia del Perfil Lipídico' (200, 150, 40...)",
+    "Ac. Anti DNA / ANA: cualitativos"
+  ],
+  "repetidos_mismo_valor": [
+    "ast",
+    "alkaline_phosphatase",
+    "bilirubin",
+    "total_cholesterol"
+  ],
+  "faltan_para_phenoage": [
+    "crp"
+  ]
+}

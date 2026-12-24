@@ -1,0 +1,82 @@
+/* Shared disclosure language: quiet plus/minus controls, native semantics. */
+details > summary { list-style: none; }
+details > summary::marker { content: ''; }
+details > summary::-webkit-details-marker { display: none; }
+details:not(.account-menu) > summary {
+  position: relative;
+  min-height: 44px;
+  padding-inline-end: 2.75rem;
+  border-radius: var(--r-xs);
+  transition: color 160ms ease-out;
+}
+details:not(.account-menu) > summary::before {
+  content: '';
+  position: absolute;
+  inset-inline-end: .5rem;
+  top: 50%;
+  width: 1.5rem;
+  height: 1.5rem;
+  margin: 0;
+  border-radius: 50%;
+  background: linear-gradient(currentColor, currentColor) center / .625rem 1.5px no-repeat, var(--surface-strong);
+  transform: translateY(-50%);
+  transition: background-color 160ms ease-out;
+}
+details:not(.account-menu) > summary::after {
+  content: '';
+  position: absolute;
+  inset-inline-end: calc(1.25rem - .75px);
+  top: 50%;
+  width: 1.5px;
+  height: .625rem;
+  background: currentColor;
+  transform: translateY(-50%);
+  transition: transform 180ms cubic-bezier(.16,1,.3,1), opacity 180ms ease-out;
+}
+details:not(.account-menu)[open] > summary::after { transform: translateY(-50%) rotate(90deg); opacity: 0; }
+details:not(.account-menu) > summary:is(:hover, :focus-visible) { color: var(--accent); }
+details:not(.account-menu) > summary:is(:hover, :focus-visible)::before,
+details:not(.account-menu)[open] > summary::before { background-color: var(--accent-soft); }
+
+/* More export actions are a menu; the account opens from its portrait. */
+details.summary-export-options > summary::before {
+  background: radial-gradient(circle, currentColor 1px, transparent 1.5px) calc(50% - 4px) 50% / 3px 3px no-repeat,
+    radial-gradient(circle, currentColor 1px, transparent 1.5px) center / 3px 3px no-repeat,
+    radial-gradient(circle, currentColor 1px, transparent 1.5px) calc(50% + 4px) 50% / 3px 3px no-repeat,
+    var(--surface-strong);
+}
+details.summary-export-options > summary::after { display: none; }
+
+/* Preserve platform pickers and keyboard behavior, replace only their chrome. */
+select:not([multiple]):not([size]) {
+  appearance: none;
+  padding-inline-end: 2.75rem;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='20' height='20' viewBox='0 0 24 24' fill='none' stroke='%2382798e' stroke-width='1.6' stroke-linecap='round'%3E%3Cpath d='M5 6h14M5 12h10M5 18h6'/%3E%3C/svg%3E");
+  background-repeat: no-repeat;
+  background-position: right .75rem center;
+  background-size: 18px;
+  cursor: pointer;
+  transition: border-color 160ms ease-out, box-shadow 160ms ease-out;
+}
+select:not(:disabled):is(:hover, :focus-visible) { border-color: var(--accent); }
+select:disabled { cursor: not-allowed; opacity: .65; }
+
+@keyframes chrona-detail-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: translateY(0); } }
+@keyframes chrona-menu-in { from { opacity: 0; transform: translateY(-4px) scale(.985); } to { opacity: 1; transform: translateY(0) scale(1); } }
+@media (prefers-reduced-motion: no-preference) {
+  details:not(.account-menu)[open] > :not(summary) { animation: chrona-detail-in 180ms cubic-bezier(.16,1,.3,1); }
+  .account-menu[open] > .account-popover { transform-origin: top right; animation: chrona-menu-in 180ms cubic-bezier(.16,1,.3,1); }
+}
+@media (prefers-reduced-motion: reduce) {
+  details > summary, details > summary::before, details > summary::after, select, .account-menu > summary { transition: none; }
+}
+@media (forced-colors: active) {
+  select:not([multiple]):not([size]) { appearance: auto; background-image: none; }
+  details:not(.account-menu) > summary::before { forced-color-adjust: none; border: 1px solid ButtonText; background: linear-gradient(ButtonText, ButtonText) center / .625rem 1.5px no-repeat, Canvas; }
+  details:not(.account-menu) > summary::after { forced-color-adjust: none; background: ButtonText; }
+}
+@media print {
+  details:not(.account-menu) > summary { padding-inline-end: 0; }
+  details > summary::before, details > summary::after { display: none; }
+  details:not(.account-menu)[open] > :not(summary) { animation: none; }
+}

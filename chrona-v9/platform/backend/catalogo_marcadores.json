@@ -1,0 +1,2943 @@
+{
+ "formato": "catalogo-marcadores-v1",
+ "descripcion": "Catálogo único de los marcadores que la ingesta PDF de Chrona reconoce: las 36 keys (31 de pdf_parser.SUPPORTED_FIELDS, grupo «core», y 5 de SUPPLEMENTARY_FIELDS, grupo «supplementary») y 14 marcadores adicionales (las keys de pdf_parser.UNSUPPORTED_ALIASES, grupo «adicional»: se reconocen para leer su valor, nunca entran a cálculos y no llevan LOINC en esta ronda): nombre, alias, exclusiones y LOINC. Sin unidades (viven en el carril B). Lo usa platform/backend/resolutor_marcadores.py.",
+ "normalizacion": "minúsculas, sin tildes (NFKD), µ→u, sin guiones blandos ni caracteres de ancho cero; tokens = secuencias de letras o dígitos y los signos % y #; todo lo demás separa tokens; un token con letras fuera del alfabeto latino básico no resuelve. La etiqueta se corta en partes en ; / + , | : & \\ — – ‒ ― −, puntos medios y viñetas, «y», «and» y el guion simple con espacios a ambos lados (el guion pegado no separa: «25-OH», «ALT-GPT», «RDW-CV»); ningún alias cruza un separador. Alias y exclusiones se comparan como secuencias contiguas de tokens, nunca como substring. Un alias de un solo token de 3 caracteres o menos (Hb, GB, CT, PCR, K…) solo vale si es una parte entera y las demás partes confirman la misma key. Las exclusiones de cada key y las globales (exactas y exclusiones_globales_raices, por prefijo de token) se miran sobre la etiqueta completa, también compactada (letras sueltas seguidas unidas; un token de letras unido al número que lo sigue: «CD-4» → «cd4», «H.L.A.» → «hla», «R.A.» → «ra»). Reglas de rechazo previas a cualquier key (resolutor_marcadores.py y docs/ingesta/carril_a_catalogo_loinc.md): subpoblación («CD» con número, signo pegado a un token o suelto, positivo/naive/memoria/activado/inmaduro/reticulado/fracción/HLA, «abs» o «R.A.» con una key de porcentaje, calificador no neutro en la fórmula leucocitaria), etiqueta compuesta (dos partes que nombran analitos distintos o una parte que es razón o índice), un analito de otros_analitos y una etiqueta que nombra dos analitos -> key null con un motivo legible por máquina (reason). Fuera de sus alias, una key solo admite calificadores neutros (muestra, ayuno, método, unidades y números; en la fórmula leucocitaria solo %, porcentaje, relativo, sangre, total…): otra palabra puede ser otro analito o una subpoblación.",
+ "exclusiones_globales": [
+  "orina",
+  "urinario",
+  "urinaria",
+  "urine",
+  "urinary",
+  "sedimento",
+  "deposiciones",
+  "heces",
+  "liquido",
+  "lcr",
+  "csf",
+  "fluid",
+  "pleural",
+  "ascitico",
+  "peritoneal",
+  "sinovial",
+  "esputo",
+  "relacion",
+  "razon",
+  "cociente",
+  "indice",
+  "ratio",
+  "index",
+  "clearance",
+  "depuracion",
+  "aclaramiento",
+  "excrecion",
+  "sudor",
+  "sweat",
+  "saliva",
+  "salival",
+  "salivary",
+  "semen",
+  "seminal",
+  "lagrimas",
+  "tears",
+  "amniotico",
+  "amniotic",
+  "dializado",
+  "dialysate",
+  "drenaje",
+  "drain",
+  "bilis",
+  "bile",
+  "biliar",
+  "vitreo",
+  "vitreous",
+  "pericardico",
+  "pericardial",
+  "cefalorraquideo",
+  "cerebrospinal",
+  "feces",
+  "stool",
+  "fecal",
+  "leche",
+  "milk",
+  "cabello",
+  "hair",
+  "tejido",
+  "tissue",
+  "aspirado",
+  "lavado",
+  "secrecion",
+  "exudado",
+  "gastrico",
+  "gastric",
+  "liquidos",
+  "liquid",
+  "liquids",
+  "anterior",
+  "anteriores",
+  "previo",
+  "previos",
+  "previa",
+  "previas",
+  "previous",
+  "prior",
+  "ind",
+  "rel",
+  "idx",
+  "1 h",
+  "2 h",
+  "3 h",
+  "4 h",
+  "6 h",
+  "8 h",
+  "12 h",
+  "24 h",
+  "hr",
+  "hrs",
+  "hora",
+  "horas",
+  "min",
+  "minuto",
+  "minutos",
+  "1h",
+  "2h",
+  "3h",
+  "4h",
+  "6h",
+  "8h",
+  "12h",
+  "24h",
+  "24hr",
+  "24hrs",
+  "control",
+  "controles",
+  "intraeritrocitario",
+  "intracelular",
+  "intracellular"
+ ],
+ "exclusiones_globales_raices": [
+  "orina",
+  "urin",
+  "fecal",
+  "fece",
+  "hece",
+  "deposicion",
+  "stool",
+  "sediment",
+  "fluid",
+  "pleur",
+  "ascit",
+  "periton",
+  "sinovi",
+  "pericard",
+  "esput",
+  "sputum",
+  "sudor",
+  "sweat",
+  "saliv",
+  "semen",
+  "semin",
+  "lagrim",
+  "amnio",
+  "dializ",
+  "dialys",
+  "drenaj",
+  "drain",
+  "vitre",
+  "cefalorraq",
+  "cerebrosp",
+  "tejid",
+  "tissue",
+  "aspirad",
+  "aspirat",
+  "lavad",
+  "lavag",
+  "secrec",
+  "exudad",
+  "exudat",
+  "gastric",
+  "relacion",
+  "razon",
+  "cocient",
+  "indic",
+  "ratio",
+  "index",
+  "cuocient",
+  "proporcion",
+  "clearanc",
+  "clearenc",
+  "depurac",
+  "aclaramient",
+  "excrec",
+  "excret",
+  "anterior",
+  "previo",
+  "previa",
+  "previous"
+ ],
+ "otros_analitos": [
+  {
+   "nombre": "urea",
+   "aliases": [
+    "urea"
+   ],
+   "por_que": "urea no es nitrógeno ureico (BUN): pasar de una a otro exige un factor sin fuente en el repo; fixture 09: «Urea 0.28 g/L (no es bun)»"
+  },
+  {
+   "nombre": "marcadores tumorales CA",
+   "aliases": [
+    "ca 19 9",
+    "ca 125",
+    "ca 15 3",
+    "ca 72 4",
+    "ca 27 29"
+   ],
+   "por_que": "«CA 19-9», «CA 125» y similares son antígenos (marcadores tumorales), no calcio; informes reales con «Antígeno CA 19-9 U/mL»"
+  }
+ ],
+ "loinc": {
+  "version": "2.83",
+  "fuente": "LOINC 2.83, Loinc.csv",
+  "aviso": "platform/backend/LOINC_NOTICE.txt",
+  "herramienta": "tools/verificar_loinc.py",
+  "regla": "Generada por tools/verificar_loinc.py contra LOINC 2.83 (Loinc.csv y MapTo.csv). Coincide una fila si COMPONENT está en loinc_criterio.componentes, PROPERTY, TIME_ASPCT y SCALE_TYP son iguales, SYSTEM está en loinc_criterio.sistemas y METHOD_TYP cumple loinc_criterio.metodos (null: solo el código sin método; lista: esos métodos; \"*\": cualquiera). La PROPERTY debe ser compatible con la unidad canónica de pdf_parser.EXPECTED_UNITS. Solo valen códigos ACTIVE; los DEPRECATED/DISCOURAGED se reemplazan por su destino de MapTo.csv si ese destino está ACTIVE y también coincide. loinc_verified=true solo con un único código ACTIVE, muestra definida por Chrona (un solo sistema) y sin métodos en competencia; si no, loinc_candidates con verified=false y loinc_code=null (decisión humana); sin coincidencias, null."
+ },
+ "marcadores": [
+  {
+   "key": "albumin",
+   "grupo": "core",
+   "display_es": "Albúmina",
+   "aliases": [
+    "albumina",
+    "alb",
+    "albumin",
+    "albumina serica",
+    "albumina plasmatica",
+    "serum albumin"
+   ],
+   "exclude_if_contains": [
+    "pre",
+    "globulina",
+    "globulinas",
+    "electroforesis",
+    "fraccion",
+    "%",
+    "micro",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "1751-7",
+     "loinc_long_name": "Albumin [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Albumin"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "creatinine",
+   "grupo": "core",
+   "display_es": "Creatinina",
+   "aliases": [
+    "creatinina",
+    "crea",
+    "creat",
+    "creatinine",
+    "creatinina serica",
+    "creatinina plasmatica",
+    "creatinina en sangre",
+    "serum creatinine",
+    "creatininemia"
+   ],
+   "exclude_if_contains": [
+    "cl",
+    "vfg",
+    "tfg",
+    "egfr",
+    "gfr",
+    "filtrado",
+    "filtracion",
+    "ckd",
+    "epi",
+    "mdrd",
+    "cockcroft",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "2160-0",
+     "loinc_long_name": "Creatinine [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "38483-4",
+     "loinc_long_name": "Creatinine [Mass/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Creatinine"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 2 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "bun",
+   "grupo": "core",
+   "display_es": "Nitrógeno ureico (BUN)",
+   "aliases": [
+    "nitrogeno ureico",
+    "bun",
+    "nitrogeno ureico bun",
+    "nitrogeno ureico en sangre",
+    "nitrogeno ureico serico",
+    "n ureico",
+    "urea nitrogen",
+    "blood urea nitrogen",
+    "nus"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "3094-0",
+     "loinc_long_name": "Urea nitrogen [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "6299-2",
+     "loinc_long_name": "Urea nitrogen [Mass/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Urea nitrogen"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 2 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "uric_acid",
+   "grupo": "core",
+   "display_es": "Ácido úrico",
+   "aliases": [
+    "acido urico",
+    "uric acid",
+    "uricemia",
+    "acido urico serico",
+    "urato"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "3084-1",
+     "loinc_long_name": "Urate [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "98981-4",
+     "loinc_long_name": "Urate [Mass/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Urate"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 2 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "calcium",
+   "grupo": "core",
+   "display_es": "Calcio",
+   "aliases": [
+    "calcio",
+    "calcium",
+    "calcemia",
+    "ca",
+    "calcio total",
+    "calcio serico",
+    "total calcium"
+   ],
+   "exclude_if_contains": [
+    "ionico",
+    "ionizado",
+    "ionized",
+    "ionised",
+    "ion",
+    "libre",
+    "free",
+    "corregido",
+    "corrected",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "17861-6",
+     "loinc_long_name": "Calcium [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "49765-1",
+     "loinc_long_name": "Calcium [Mass/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Calcium"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 2 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "phosphorus",
+   "grupo": "core",
+   "display_es": "Fósforo",
+   "aliases": [
+    "fosforo",
+    "phosphorus",
+    "fosfato",
+    "fosfatemia",
+    "fosforo inorganico",
+    "phosphate",
+    "fosforo serico"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "2777-1",
+     "loinc_long_name": "Phosphate [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "2774-8",
+     "loinc_long_name": "Phosphate [Mass/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Phosphate"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 2 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "sodium",
+   "grupo": "core",
+   "display_es": "Sodio",
+   "aliases": [
+    "sodio",
+    "sodium",
+    "na",
+    "natremia",
+    "sodio serico",
+    "sodio plasmatico"
+   ],
+   "exclude_if_contains": [
+    "bicarbonato",
+    "bicarbonate",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "2951-2",
+     "loinc_long_name": "Sodium [Moles/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "2947-0",
+     "loinc_long_name": "Sodium [Moles/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "77139-4",
+     "loinc_long_name": "Sodium [Moles/volume] in Serum, Plasma or Blood",
+     "system": "Ser/Plas/Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Sodium"
+    ],
+    "propiedad": "SCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 3 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "potassium",
+   "grupo": "core",
+   "display_es": "Potasio",
+   "aliases": [
+    "potasio",
+    "potassium",
+    "k",
+    "kalemia",
+    "potasio serico",
+    "potasio plasmatico"
+   ],
+   "exclude_if_contains": [
+    "vitamina",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "2823-3",
+     "loinc_long_name": "Potassium [Moles/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "6298-4",
+     "loinc_long_name": "Potassium [Moles/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "77142-8",
+     "loinc_long_name": "Potassium [Moles/volume] in Serum, Plasma or Blood",
+     "system": "Ser/Plas/Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Potassium"
+    ],
+    "propiedad": "SCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 3 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "chloride",
+   "grupo": "core",
+   "display_es": "Cloro",
+   "aliases": [
+    "cloro",
+    "cloruro",
+    "chloride",
+    "cl",
+    "cloremia",
+    "cloro serico",
+    "cloruro serico"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "2075-0",
+     "loinc_long_name": "Chloride [Moles/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "2069-3",
+     "loinc_long_name": "Chloride [Moles/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "77138-6",
+     "loinc_long_name": "Chloride [Moles/volume] in Serum, Plasma or Blood",
+     "system": "Ser/Plas/Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Chloride"
+    ],
+    "propiedad": "SCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 3 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "alt",
+   "grupo": "core",
+   "display_es": "Transaminasa GPT (ALT)",
+   "aliases": [
+    "alt",
+    "gpt",
+    "sgpt",
+    "tgp",
+    "alat",
+    "alt gpt",
+    "gpt alt",
+    "transaminasa gpt",
+    "transaminasa piruvica",
+    "transaminasa glutamico piruvica",
+    "transaminasa glutamicopiruvica",
+    "alanina aminotransferasa",
+    "alanine aminotransferase",
+    "s g p t",
+    "g p t"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "1742-6",
+     "loinc_long_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "76625-3",
+     "loinc_long_name": "Alanine aminotransferase [Enzymatic activity/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "77144-4",
+     "loinc_long_name": "Alanine aminotransferase [Enzymatic activity/volume] in Serum, Plasma or Blood",
+     "system": "Ser/Plas/Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Alanine aminotransferase"
+    ],
+    "propiedad": "CCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 3 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "ast",
+   "grupo": "core",
+   "display_es": "Transaminasa GOT (AST)",
+   "aliases": [
+    "ast",
+    "got",
+    "sgot",
+    "tgo",
+    "asat",
+    "ast got",
+    "got ast",
+    "transaminasa got",
+    "transaminasa oxaloacetica",
+    "transaminasa oxalacetica",
+    "transaminasa glutamico oxaloacetica",
+    "transaminasa glutamico oxalacetica",
+    "aspartato aminotransferasa",
+    "aspartate aminotransferase",
+    "s g o t",
+    "g o t"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "1920-8",
+     "loinc_long_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "112899-0",
+     "loinc_long_name": "Aspartate aminotransferase [Enzymatic activity/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Aspartate aminotransferase"
+    ],
+    "propiedad": "CCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 2 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "ggt",
+   "grupo": "core",
+   "display_es": "Gamma glutamil transferasa (GGT)",
+   "aliases": [
+    "ggt",
+    "ggtp",
+    "gamma gt",
+    "gama gt",
+    "gamma glutamil transpeptidasa",
+    "gama glutamil transpeptidasa",
+    "gamma glutamil transferasa",
+    "gama glutamil transferasa",
+    "gamma glutamiltransferasa",
+    "gama glutamiltransferasa",
+    "gamma glutamiltranspeptidasa",
+    "gamma glutamyl transferase",
+    "gamma glutamyltransferase",
+    "g g t"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "2324-2",
+     "loinc_long_name": "Gamma glutamyl transferase [Enzymatic activity/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Gamma glutamyl transferase"
+    ],
+    "propiedad": "CCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "alkaline_phosphatase",
+   "grupo": "core",
+   "display_es": "Fosfatasa alcalina",
+   "aliases": [
+    "fosfatasa alcalina",
+    "fosfatasas alcalinas",
+    "fa",
+    "f alcalina",
+    "alkaline phosphatase",
+    "alp",
+    "fosf alcalinas",
+    "fosf alcalina"
+   ],
+   "exclude_if_contains": [
+    "osea",
+    "osteo",
+    "hueso",
+    "bone",
+    "isoenzima",
+    "isoenzimas",
+    "leucocitaria",
+    "placentaria",
+    "intestinal",
+    "hepatica",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "6768-6",
+     "loinc_long_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "1783-0",
+     "loinc_long_name": "Alkaline phosphatase [Enzymatic activity/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "77141-0",
+     "loinc_long_name": "Alkaline phosphatase [Enzymatic activity/volume] in Serum, Plasma or Blood",
+     "system": "Ser/Plas/Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Alkaline phosphatase"
+    ],
+    "propiedad": "CCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 3 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "bilirubin",
+   "grupo": "core",
+   "display_es": "Bilirrubina total",
+   "aliases": [
+    "bilirrubina total",
+    "total bilirubin",
+    "bilirubin total",
+    "bilirrubinemia total"
+   ],
+   "exclude_if_contains": [
+    "directa",
+    "indirecta",
+    "conjugada",
+    "conjugated",
+    "direct",
+    "indirect",
+    "neonatal",
+    "transcutanea",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "1975-2",
+     "loinc_long_name": "Bilirubin.total [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "42719-5",
+     "loinc_long_name": "Bilirubin.total [Mass/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Bilirubin"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 2 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "wbc",
+   "grupo": "core",
+   "display_es": "Leucocitos",
+   "aliases": [
+    "leucocitos",
+    "recuento de leucocitos",
+    "recuento leucocitos",
+    "rcto leucocitos",
+    "recuento de globulos blancos",
+    "globulos blancos",
+    "gb",
+    "wbc",
+    "white blood cells",
+    "white blood cell count",
+    "leukocytes",
+    "leukocyte count"
+   ],
+   "exclude_if_contains": [
+    "cd",
+    "subpoblacion",
+    "subpoblaciones",
+    "subset",
+    "subsets",
+    "activados",
+    "activated",
+    "inmaduros",
+    "immature",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "26464-8",
+     "loinc_long_name": "Leukocytes [#/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Leukocytes"
+    ],
+    "propiedad": "NCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "lymphocyte_pct",
+   "grupo": "core",
+   "display_es": "Linfocitos (%)",
+   "aliases": [
+    "linfocitos",
+    "linf",
+    "linf %",
+    "linfocitos %",
+    "% linfocitos",
+    "lymphocytes",
+    "lymphocyte",
+    "lymphocytes %",
+    "lymph %",
+    "lym %"
+   ],
+   "exclude_if_contains": [
+    "abs",
+    "absoluto",
+    "absolutos",
+    "absoluta",
+    "absolute",
+    "#",
+    "recuento",
+    "rcto",
+    "count",
+    "x10",
+    "10e3",
+    "10e9",
+    "atipicos",
+    "atipico",
+    "reactivos",
+    "reactivo",
+    "variantes",
+    "atypical",
+    "cd3",
+    "cd4",
+    "cd8",
+    "cd19",
+    "cd56",
+    "b",
+    "t",
+    "nk",
+    "cd",
+    "subpoblacion",
+    "subpoblaciones",
+    "subset",
+    "subsets",
+    "activados",
+    "activated",
+    "inmaduros",
+    "immature",
+    "helper",
+    "cooperadores",
+    "colaboradores",
+    "supresores",
+    "citotoxicos",
+    "cytotoxic",
+    "suppressor",
+    "reguladores",
+    "regulatory",
+    "treg",
+    "th",
+    "hla",
+    "memoria",
+    "memory",
+    "naive",
+    "grandes",
+    "large",
+    "granulares",
+    "granular",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "26478-8",
+     "loinc_long_name": "Lymphocytes/Leukocytes in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Lymphocytes/Leukocytes"
+    ],
+    "propiedad": "NFr",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "monocyte_pct",
+   "grupo": "core",
+   "display_es": "Monocitos (%)",
+   "aliases": [
+    "monocitos",
+    "mono %",
+    "monocitos %",
+    "% monocitos",
+    "monocytes",
+    "monocyte",
+    "monocytes %"
+   ],
+   "exclude_if_contains": [
+    "abs",
+    "absoluto",
+    "absolutos",
+    "absoluta",
+    "absolute",
+    "#",
+    "recuento",
+    "rcto",
+    "count",
+    "x10",
+    "10e3",
+    "10e9",
+    "cd",
+    "subpoblacion",
+    "subpoblaciones",
+    "subset",
+    "subsets",
+    "activados",
+    "activated",
+    "inmaduros",
+    "immature",
+    "hla",
+    "clasicos",
+    "intermedios",
+    "classical",
+    "intermediate",
+    "nonclassical",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "26485-3",
+     "loinc_long_name": "Monocytes/Leukocytes in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Monocytes/Leukocytes"
+    ],
+    "propiedad": "NFr",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "neutrophil_pct",
+   "grupo": "core",
+   "display_es": "Neutrófilos (%)",
+   "aliases": [
+    "neutrofilos",
+    "segmentados",
+    "neutrofilos segmentados",
+    "neutrofilos %",
+    "% neutrofilos",
+    "segmentados %",
+    "neu %",
+    "neut %",
+    "neutrophils",
+    "neutrophil",
+    "neutrophils %",
+    "neutrofilos seg"
+   ],
+   "exclude_if_contains": [
+    "abs",
+    "absoluto",
+    "absolutos",
+    "absoluta",
+    "absolute",
+    "#",
+    "recuento",
+    "rcto",
+    "count",
+    "x10",
+    "10e3",
+    "10e9",
+    "baciliformes",
+    "baciliforme",
+    "cayados",
+    "abastonados",
+    "juveniles",
+    "mielocitos",
+    "metamielocitos",
+    "band",
+    "bands",
+    "inmaduros",
+    "cd",
+    "subpoblacion",
+    "subpoblaciones",
+    "subset",
+    "subsets",
+    "activados",
+    "activated",
+    "immature",
+    "hipersegmentados",
+    "hypersegmented",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "26505-8",
+     "loinc_long_name": "Segmented neutrophils/Leukocytes in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "26511-6",
+     "loinc_long_name": "Neutrophils/Leukocytes in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Neutrophils/Leukocytes",
+     "Neutrophils.segmented/Leukocytes"
+    ],
+    "propiedad": "NFr",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld); pdf_parser.ALIASES acepta SEGMENTADOS y NEUTROFILOS para la misma key, así que compiten los componentes LOINC de neutrófilos y de neutrófilos segmentados"
+   },
+   "loinc_nota": "requiere decisión humana: 2 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "rbc",
+   "grupo": "core",
+   "display_es": "Eritrocitos (recuento)",
+   "aliases": [
+    "eritrocitos",
+    "recuento de eritrocitos",
+    "recuento eritrocitos",
+    "rcto eritrocitos",
+    "globulos rojos",
+    "recuento de globulos rojos",
+    "gr",
+    "rbc",
+    "hematies",
+    "red blood cells",
+    "red blood cell count",
+    "erythrocytes"
+   ],
+   "exclude_if_contains": [
+    "nucleados",
+    "nrbc",
+    "dismorficos",
+    "eritroblastos",
+    "sedimentacion",
+    "vhs",
+    "vsg",
+    "distribucion",
+    "amplitud",
+    "ancho",
+    "volumen",
+    "subpoblacion",
+    "subset",
+    "inmaduros",
+    "inmaduras",
+    "immature",
+    "reticulocitos",
+    "reticulocytes",
+    "hipocromicos",
+    "hypochromic",
+    "microciticos",
+    "microcytic",
+    "macrociticos",
+    "macrocytic",
+    "fragmentados",
+    "fragmented",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "26453-1",
+     "loinc_long_name": "Erythrocytes [#/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Erythrocytes"
+    ],
+    "propiedad": "NCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "hemoglobin",
+   "grupo": "core",
+   "display_es": "Hemoglobina",
+   "aliases": [
+    "hemoglobina",
+    "hb",
+    "hgb",
+    "hemoglobin",
+    "hemoglobina total"
+   ],
+   "exclude_if_contains": [
+    "glicosilada",
+    "glicada",
+    "glucosilada",
+    "glicosilada a1c",
+    "glycated",
+    "glycosylated",
+    "a1c",
+    "hba1c",
+    "a1",
+    "corpuscular",
+    "media",
+    "medio",
+    "mean",
+    "hcm",
+    "chcm",
+    "mch",
+    "mchc",
+    "fetal",
+    "f",
+    "a2",
+    "s",
+    "c",
+    "e",
+    "electroforesis",
+    "hplc",
+    "ngsp",
+    "plasmatica",
+    "plasmatico",
+    "plasma",
+    "suero",
+    "serum",
+    "serica",
+    "serico",
+    "libre",
+    "free",
+    "reticulocitaria",
+    "reticulocitos",
+    "chr",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "718-7",
+     "loinc_long_name": "Hemoglobin [Mass/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Hemoglobin"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "hematocrit",
+   "grupo": "core",
+   "display_es": "Hematocrito",
+   "aliases": [
+    "hematocrito",
+    "hcto",
+    "hto",
+    "hct",
+    "hematocrit"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "4544-3",
+     "loinc_long_name": "Hematocrit [Volume Fraction] of Blood by Automated count",
+     "system": "Bld",
+     "method": "Automated count",
+     "verified": false
+    },
+    {
+     "loinc_code": "20570-8",
+     "loinc_long_name": "Hematocrit [Volume Fraction] of Blood by calculation",
+     "system": "Bld",
+     "method": "Calculated",
+     "verified": false
+    },
+    {
+     "loinc_code": "48703-3",
+     "loinc_long_name": "Hematocrit [Volume Fraction] of Blood by Estimated",
+     "system": "Bld",
+     "method": "Estimated",
+     "verified": false
+    },
+    {
+     "loinc_code": "31100-1",
+     "loinc_long_name": "Hematocrit [Volume Fraction] of Blood by Impedance",
+     "system": "Bld",
+     "method": "Impedance",
+     "verified": false
+    },
+    {
+     "loinc_code": "4545-0",
+     "loinc_long_name": "Hematocrit [Volume Fraction] of Blood by Centrifugation",
+     "system": "Bld",
+     "method": "Spun",
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Erythrocyte/Blood",
+     "Erythrocyte/Specimen Volume"
+    ],
+    "propiedad": "VFr",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": "*",
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld); LOINC 2.83 codifica el hematocrito con los componentes Erythrocyte/Blood y Erythrocyte/Specimen Volume y no tiene código sin método para ellos; Chrona no define el método: compiten todos los métodos"
+   },
+   "loinc_nota": "requiere decisión humana: 5 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra; Chrona no define el método"
+  },
+  {
+   "key": "mcv",
+   "grupo": "core",
+   "display_es": "Volumen corpuscular medio (VCM)",
+   "aliases": [
+    "vcm",
+    "v c m",
+    "mcv",
+    "volumen corpuscular medio",
+    "mean corpuscular volume"
+   ],
+   "exclude_if_contains": [
+    "hemoglobina",
+    "plaquetario",
+    "reticulocitario",
+    "reticulocitaria",
+    "reticulocitos",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "30428-7",
+     "loinc_long_name": "MCV [Entitic mean volume] in Red Blood Cells",
+     "system": "RBC",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Observation"
+    ],
+    "propiedad": "EntMeanVol",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "RBC",
+     "Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS (fL → volumen entítico medio); el VCM es una propiedad del eritrocito: compiten los sistemas RBC y Bld; LOINC 2.83 usa el componente Observation con PROPERTY EntMeanVol"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "rdw",
+   "grupo": "core",
+   "display_es": "Amplitud de distribución eritrocitaria (ADE/RDW)",
+   "aliases": [
+    "rdw",
+    "r d w",
+    "rdw cv",
+    "ade",
+    "amplitud de distribucion eritrocitaria",
+    "ancho de distribucion eritrocitaria",
+    "amplitud de distribucion de eritrocitos",
+    "red cell distribution width",
+    "red blood cell distribution width",
+    "ancho dist eritrocitario",
+    "ancho de distribucion eritrocitario"
+   ],
+   "exclude_if_contains": [
+    "sd",
+    "plaquetas",
+    "plaquetaria",
+    "pdw"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "30385-9",
+     "loinc_long_name": "Erythrocyte [DistWidth] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "788-0",
+     "loinc_long_name": "Erythrocyte [DistWidth] in Blood by Automated count",
+     "system": "Bld",
+     "method": "Automated count",
+     "verified": false
+    },
+    {
+     "loinc_code": "115741-1",
+     "loinc_long_name": "Erythrocytes [DistWidth] in Red Blood Cells by Coefficient of variation",
+     "system": "RBC",
+     "method": "Coefficient of variation",
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Erythrocyte",
+     "Erythrocytes"
+    ],
+    "propiedad": "DistWidth",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Bld",
+     "RBC"
+    ],
+    "metodos": [
+     "",
+     "Automated count",
+     "Coefficient of variation"
+    ],
+    "fuente": "PROPERTY DistWidth (LOINC 2.83); la unidad canónica % (pdf_parser.EXPECTED_UNITS) corresponde al ADE como coeficiente de variación: compiten el código sin método, el de recuento automatizado y el de coeficiente de variación (no el de desviación estándar, en fL); compiten los sistemas Bld y RBC"
+   },
+   "loinc_nota": "requiere decisión humana: 3 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra; Chrona no define el método"
+  },
+  {
+   "key": "platelets",
+   "grupo": "core",
+   "display_es": "Plaquetas",
+   "aliases": [
+    "plaquetas",
+    "recuento de plaquetas",
+    "recuento plaquetas",
+    "rcto plaquetas",
+    "plaq",
+    "plt",
+    "trombocitos",
+    "platelets",
+    "platelet",
+    "platelet count"
+   ],
+   "exclude_if_contains": [
+    "volumen",
+    "vpm",
+    "mpv",
+    "agregacion",
+    "anticuerpos",
+    "distribucion",
+    "pdw",
+    "plaquetocrito",
+    "cd",
+    "subpoblacion",
+    "subpoblaciones",
+    "subset",
+    "subsets",
+    "activados",
+    "activated",
+    "inmaduros",
+    "immature",
+    "inmaduras",
+    "ipf",
+    "reticuladas",
+    "reticulated",
+    "grandes",
+    "gigantes",
+    "large",
+    "giant",
+    "fraccion",
+    "fraction",
+    "activadas",
+    "plasma",
+    "plasmaticas",
+    "prp",
+    "vol",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "26515-7",
+     "loinc_long_name": "Platelets [#/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Platelets"
+    ],
+    "propiedad": "NCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "hba1c",
+   "grupo": "core",
+   "display_es": "Hemoglobina glicosilada (HbA1c)",
+   "aliases": [
+    "hemoglobina glicosilada",
+    "hemoglobina glicada",
+    "hemoglobina glucosilada",
+    "hemoglobina glicosilada a1c",
+    "hemoglobina glicada a1c",
+    "hemoglobina a1c",
+    "hba1c",
+    "hb a1c",
+    "a1c",
+    "glicohemoglobina",
+    "hemoglobin a1c",
+    "glycated hemoglobin",
+    "glycosylated hemoglobin",
+    "hb glicosilada",
+    "hb glicada"
+   ],
+   "exclude_if_contains": [
+    "ifcc",
+    "eag",
+    "promedio",
+    "estimada",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "4548-4",
+     "loinc_long_name": "Hemoglobin A1c/Hemoglobin.total in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Hemoglobin A1c/Hemoglobin.total"
+    ],
+    "propiedad": "MFr",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "glucose",
+   "grupo": "core",
+   "display_es": "Glucosa",
+   "aliases": [
+    "glucosa",
+    "glicemia",
+    "glucemia",
+    "glucose",
+    "glucosa en ayunas",
+    "glicemia en ayunas",
+    "glucosa basal",
+    "glicemia basal",
+    "glucosa ayunas",
+    "fasting glucose",
+    "glucosa plasmatica",
+    "glicemia plasmatica"
+   ],
+   "exclude_if_contains": [
+    "post",
+    "postcarga",
+    "poscarga",
+    "carga",
+    "prandial",
+    "postprandial",
+    "pp",
+    "ptgo",
+    "tolerancia",
+    "curva",
+    "min",
+    "minutos",
+    "hr",
+    "hrs",
+    "hora",
+    "horas",
+    "promedio",
+    "estimada",
+    "eag",
+    "insulina",
+    "homa",
+    "30",
+    "60",
+    "90",
+    "120",
+    "150",
+    "180",
+    "75",
+    "75g",
+    "100g",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "1558-6",
+     "loinc_long_name": "Fasting glucose [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "2345-7",
+     "loinc_long_name": "Glucose [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "2339-0",
+     "loinc_long_name": "Glucose [Mass/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "74774-1",
+     "loinc_long_name": "Glucose [Mass/volume] in Serum, Plasma or Blood",
+     "system": "Ser/Plas/Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Glucose",
+     "Glucose^post CFst"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld); ayunas vs aleatoria: la ENS midió glucosa en muestra aleatoria y Chrona filtra por Horas_ayuno >= 8 (reference_ranges.json, biomarkers.glucose.ens_2016_2017): compiten Glucose y Glucose^post CFst"
+   },
+   "loinc_nota": "requiere decisión humana: 4 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "hdl",
+   "grupo": "core",
+   "display_es": "Colesterol HDL",
+   "aliases": [
+    "colesterol hdl",
+    "col hdl",
+    "hdl",
+    "hdl colesterol",
+    "hdl cholesterol",
+    "hdl c",
+    "c hdl",
+    "cholesterol hdl",
+    "colesterol de alta densidad",
+    "hdl col"
+   ],
+   "exclude_if_contains": [
+    "no",
+    "non",
+    "vldl",
+    "ldl",
+    "total",
+    "subfracciones",
+    "subfractions",
+    "particulas",
+    "particles",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "2085-9",
+     "loinc_long_name": "Cholesterol in HDL [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Cholesterol.in HDL"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "total_cholesterol",
+   "grupo": "core",
+   "display_es": "Colesterol total",
+   "aliases": [
+    "colesterol total",
+    "ct",
+    "col total",
+    "total cholesterol",
+    "cholesterol total",
+    "colesterolemia total"
+   ],
+   "exclude_if_contains": [
+    "hdl",
+    "ldl",
+    "vldl",
+    "no",
+    "non",
+    "esterificado",
+    "libre",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "2093-3",
+     "loinc_long_name": "Cholesterol [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Cholesterol"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "ldl",
+   "grupo": "core",
+   "display_es": "Colesterol LDL",
+   "aliases": [
+    "colesterol ldl",
+    "col ldl",
+    "ldl",
+    "ldl colesterol",
+    "ldl cholesterol",
+    "ldl c",
+    "c ldl",
+    "cholesterol ldl",
+    "colesterol de baja densidad",
+    "ldl calculado",
+    "ldl directo",
+    "ldl col"
+   ],
+   "exclude_if_contains": [
+    "no",
+    "non",
+    "vldl",
+    "idl",
+    "hdl",
+    "total",
+    "oxidado",
+    "oxidada",
+    "oxidized",
+    "particulas",
+    "particles",
+    "pequenas",
+    "small",
+    "densa",
+    "densas",
+    "dense",
+    "subfracciones",
+    "subfractions",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "2089-1",
+     "loinc_long_name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "13457-7",
+     "loinc_long_name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by calculation",
+     "system": "Ser/Plas",
+     "method": "Calculated",
+     "verified": false
+    },
+    {
+     "loinc_code": "96259-7",
+     "loinc_long_name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Calculated by Martin-Hopkins",
+     "system": "Ser/Plas",
+     "method": "Calculated.Martin-Hopkins",
+     "verified": false
+    },
+    {
+     "loinc_code": "18262-6",
+     "loinc_long_name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Direct assay",
+     "system": "Ser/Plas",
+     "method": "Direct assay",
+     "verified": false
+    },
+    {
+     "loinc_code": "49132-4",
+     "loinc_long_name": "Cholesterol in LDL [Mass/volume] in Serum or Plasma by Electrophoresis",
+     "system": "Ser/Plas",
+     "method": "Electrophoresis",
+     "verified": false
+    },
+    {
+     "loinc_code": "55440-2",
+     "loinc_long_name": "Cholesterol.in LDL (real) [Mass/volume] in Serum or Plasma by VAP",
+     "system": "Ser/Plas",
+     "method": "VAP",
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Cholesterol.in LDL"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": "*",
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld); el método importa y no está resuelto en Chrona (reference_ranges.json, biomarkers.ldl.ens_2016_2017.method: «Ambiguo» calculado vs directo): compiten todos los métodos"
+   },
+   "loinc_nota": "requiere decisión humana: 6 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra; Chrona no define el método"
+  },
+  {
+   "key": "triglycerides",
+   "grupo": "core",
+   "display_es": "Triglicéridos",
+   "aliases": [
+    "trigliceridos",
+    "tgl",
+    "tg",
+    "triglycerides",
+    "triglyceride",
+    "trigliceridemia"
+   ],
+   "exclude_if_contains": [
+    "post",
+    "postprandial",
+    "postprandiales",
+    "prandial",
+    "pp",
+    "carga",
+    "postcarga",
+    "poscarga",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "2571-8",
+     "loinc_long_name": "Triglyceride [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "3043-7",
+     "loinc_long_name": "Triglyceride [Mass/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Triglyceride"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 2 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "crp",
+   "grupo": "core",
+   "display_es": "Proteína C reactiva",
+   "aliases": [
+    "proteina c reactiva",
+    "pcr",
+    "p c r",
+    "pcr us",
+    "pcr hs",
+    "pcr ultrasensible",
+    "pcr cuantitativa",
+    "proteina c reactiva ultrasensible",
+    "proteina c reactiva us",
+    "proteina c reactiva cuantitativa",
+    "c reactive protein",
+    "c reactive protein hs",
+    "crp",
+    "hs crp",
+    "hscrp"
+   ],
+   "exclude_if_contains": [
+    "cualitativa",
+    "covid",
+    "sars",
+    "virus",
+    "viral",
+    "rt",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "1988-5",
+     "loinc_long_name": "C reactive protein [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "30522-7",
+     "loinc_long_name": "C reactive protein [Mass/volume] in Serum or Plasma by High sensitivity method",
+     "system": "Ser/Plas",
+     "method": "High sensitivity",
+     "verified": false
+    },
+    {
+     "loinc_code": "112900-6",
+     "loinc_long_name": "C reactive protein [Mass/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "71426-1",
+     "loinc_long_name": "C reactive protein [Mass/volume] in Blood by High sensitivity method",
+     "system": "Bld",
+     "method": "High sensitivity",
+     "verified": false
+    },
+    {
+     "loinc_code": "105126-7",
+     "loinc_long_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood",
+     "system": "Ser/Plas/Bld",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "106736-2",
+     "loinc_long_name": "C reactive protein [Mass/volume] in Serum, Plasma or Blood by Rapid immunoassay",
+     "system": "Ser/Plas/Bld",
+     "method": "IA.rapid",
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "C reactive protein"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": "*",
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld); PCR común vs ultrasensible: Chrona armoniza ambas en la misma key (reference_ranges.json, metadata.crp_harmonization y biomarkers.crp.evidence_note): compiten todos los métodos"
+   },
+   "loinc_nota": "requiere decisión humana: 6 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra; Chrona no define el método"
+  },
+  {
+   "key": "vitamin_d_25oh",
+   "grupo": "supplementary",
+   "display_es": "25-OH vitamina D",
+   "aliases": [
+    "vitamina d",
+    "25 oh vitamina d",
+    "vitamina d 25 oh",
+    "25 hidroxi vitamina d",
+    "25 hidroxivitamina d",
+    "vitamina d total",
+    "25 oh vitamina d total",
+    "vitamin d",
+    "25 oh vitamin d",
+    "25 hydroxyvitamin d",
+    "25 hydroxy vitamin d",
+    "vit d"
+   ],
+   "exclude_if_contains": [
+    "1 25",
+    "dihidroxi",
+    "dihidroxivitamina",
+    "dihydroxy",
+    "dihydroxyvitamin",
+    "calcitriol",
+    "receptor",
+    "vitamina d2",
+    "vitamina d3",
+    "vitamin d2",
+    "vitamin d3",
+    "vit d2",
+    "vit d3",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "62292-8",
+     "loinc_long_name": "25-Hydroxyvitamin D3+25-Hydroxyvitamin D2 [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Calcidiol+ercalcidiol"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld); el analito de Chrona es 25-OH vitamina D2+D3 (reference_ranges.json, supplementary_biomarkers.vitamin_d_25oh.ens_2016_2017: variable v_25_OH_Vitamina_D2_D3, LC-MS/MS D3, D2 y epímeros): componente Calcidiol+ercalcidiol"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "tsh",
+   "grupo": "supplementary",
+   "display_es": "TSH",
+   "aliases": [
+    "tsh",
+    "tsh ultrasensible",
+    "tsh us",
+    "hormona tiroestimulante",
+    "hormona estimulante de tiroides",
+    "hormona estimulante de la tiroides",
+    "hormona estimulante del tiroides",
+    "tirotropina",
+    "thyrotropin",
+    "thyroid stimulating hormone",
+    "t s h",
+    "tiroides tsh"
+   ],
+   "exclude_if_contains": [
+    "receptor",
+    "trab",
+    "anticuerpos",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "3016-3",
+     "loinc_long_name": "Thyrotropin [Units/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    },
+    {
+     "loinc_code": "3015-5",
+     "loinc_long_name": "Thyrotropin [Units/volume] in Blood",
+     "system": "Bld",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Thyrotropin"
+    ],
+    "propiedad": "ACnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY ACnc: la unidad canónica uUI/mL (pdf_parser.EXPECTED_UNITS) es de actividad arbitraria (UI); Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: 2 códigos ACTIVE cumplen loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "free_t4",
+   "grupo": "supplementary",
+   "display_es": "T4 libre",
+   "aliases": [
+    "t4 libre",
+    "t4l",
+    "ft4",
+    "free t4",
+    "t4 free",
+    "tiroxina libre",
+    "free thyroxine",
+    "tiroxina t4 libre",
+    "tiroides t4 libre"
+   ],
+   "exclude_if_contains": [
+    "total",
+    "t3",
+    "indice",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "3024-7",
+     "loinc_long_name": "Thyroxine (T4) free [Mass/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Thyroxine.free"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "anti_tpo",
+   "grupo": "supplementary",
+   "display_es": "Anticuerpos anti-TPO",
+   "aliases": [
+    "anti tpo",
+    "anticuerpos anti tpo",
+    "ac anti tpo",
+    "acs anti tpo",
+    "atpo",
+    "anticuerpos antiperoxidasa",
+    "anticuerpos anti peroxidasa",
+    "anticuerpos antiperoxidasa tiroidea",
+    "anticuerpos anti peroxidasa tiroidea",
+    "antiperoxidasa tiroidea",
+    "anti peroxidasa tiroidea",
+    "anti thyroid peroxidase",
+    "tpo ab",
+    "tpo antibodies"
+   ],
+   "exclude_if_contains": [
+    "tiroglobulina",
+    "receptor",
+    "protrombina",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [
+    {
+     "loinc_code": "8099-4",
+     "loinc_long_name": "Thyroperoxidase Ab [Units/volume] in Serum or Plasma",
+     "system": "Ser/Plas",
+     "method": null,
+     "verified": false
+    }
+   ],
+   "loinc_verified": false,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Thyroperoxidase Ab"
+    ],
+    "propiedad": "ACnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas",
+     "Bld",
+     "Ser/Plas/Bld"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY ACnc: la unidad canónica UI/mL (pdf_parser.EXPECTED_UNITS) es de actividad arbitraria (UI); Chrona no define en el repo la muestra (suero/plasma o sangre total) de este analito: compiten los sistemas genéricos de sangre (Ser/Plas, Bld, Ser/Plas/Bld)"
+   },
+   "loinc_nota": "requiere decisión humana: un solo código ACTIVE cumple loinc_criterio; Chrona no define la muestra"
+  },
+  {
+   "key": "folate_serum",
+   "grupo": "supplementary",
+   "display_es": "Folato sérico",
+   "aliases": [
+    "folato",
+    "folato serico",
+    "acido folico",
+    "acido folico serico",
+    "folatemia",
+    "folate",
+    "serum folate",
+    "folic acid"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario",
+    "intraeritrocitario",
+    "eritrocitos",
+    "globular",
+    "rbc",
+    "red",
+    "cell",
+    "cells",
+    "sangre",
+    "blood",
+    "bld",
+    "whole",
+    "hemolizado",
+    "hemolysate",
+    "globulos",
+    "hematies",
+    "eritrocito",
+    "erythrocyte",
+    "erythrocytes"
+   ],
+   "loinc_code": "2284-8",
+   "loinc_long_name": "Folate [Mass/volume] in Serum or Plasma",
+   "loinc_candidates": [],
+   "loinc_verified": true,
+   "loinc_source": "LOINC 2.83, Loinc.csv",
+   "loinc_criterio": {
+    "componentes": [
+     "Folate"
+    ],
+    "propiedad": "MCnc",
+    "escala": "Qn",
+    "tiempo": "Pt",
+    "sistemas": [
+     "Ser/Plas"
+    ],
+    "metodos": null,
+    "fuente": "PROPERTY según la unidad canónica de pdf_parser.EXPECTED_UNITS; Chrona define la muestra: folato SÉRICO (key folate_serum; ens_ranges.py rotula «Folato sérico»; reference_ranges.json, variable ENS Folato_Serico): sistema Ser/Plas"
+   },
+   "loinc_nota": "único código ACTIVE que cumple loinc_criterio; Chrona define la muestra"
+  },
+  {
+   "key": "vitamin_b12",
+   "grupo": "adicional",
+   "display_es": "Vitamina B12",
+   "aliases": [
+    "vitamina b12",
+    "vitamina b 12"
+   ],
+   "exclude_if_contains": [
+    "activa",
+    "active",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (VITAMINA B 12); golden2 10_numeros_en_etiqueta («Vitamina B12»)"
+  },
+  {
+   "key": "ferritin",
+   "grupo": "adicional",
+   "display_es": "Ferritina",
+   "aliases": [
+    "ferritina"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (FERRITINA)"
+  },
+  {
+   "key": "vldl",
+   "grupo": "adicional",
+   "display_es": "Colesterol VLDL",
+   "aliases": [
+    "colesterol vldl",
+    "vldl",
+    "colesterol vldl calculado",
+    "vldl colesterol",
+    "col vldl"
+   ],
+   "exclude_if_contains": [
+    "no",
+    "non",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (COLESTEROL VLDL, VLDL); fixture 09 («Colesterol VLDL Calculado»); orden inverso «vldl colesterol» y abreviatura «col vldl», como en hdl y ldl"
+  },
+  {
+   "key": "direct_bilirubin",
+   "grupo": "adicional",
+   "display_es": "Bilirrubina directa",
+   "aliases": [
+    "bilirrubina directa"
+   ],
+   "exclude_if_contains": [
+    "total",
+    "indirecta",
+    "neonatal",
+    "transcutanea",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (BILIRRUBINA DIRECTA); fixture 09 («Bilirrubina Directa»)"
+  },
+  {
+   "key": "indirect_bilirubin",
+   "grupo": "adicional",
+   "display_es": "Bilirrubina indirecta",
+   "aliases": [
+    "bilirrubina indirecta"
+   ],
+   "exclude_if_contains": [
+    "total",
+    "directa",
+    "neonatal",
+    "transcutanea",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (BILIRRUBINA INDIRECTA)"
+  },
+  {
+   "key": "prothrombin_time",
+   "grupo": "adicional",
+   "display_es": "Tiempo de protrombina",
+   "aliases": [
+    "tpo protrombina",
+    "tiempo de protrombina"
+   ],
+   "exclude_if_contains": [
+    "%",
+    "actividad",
+    "activity",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (TPO. PROTROMBINA, TIEMPO DE PROTROMBINA)"
+  },
+  {
+   "key": "prothrombin_pct",
+   "grupo": "adicional",
+   "display_es": "Protrombina (%)",
+   "aliases": [
+    "protrombina %"
+   ],
+   "exclude_if_contains": [
+    "tiempo",
+    "tpo",
+    "seg",
+    "segundos",
+    "inr",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (PROTROMBINA (%))"
+  },
+  {
+   "key": "inr",
+   "grupo": "adicional",
+   "display_es": "INR",
+   "aliases": [
+    "inr"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (INR); fixture 09 («INR»)"
+  },
+  {
+   "key": "uremia",
+   "grupo": "adicional",
+   "display_es": "Uremia",
+   "aliases": [
+    "uremia"
+   ],
+   "exclude_if_contains": [
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (UREMIA)"
+  },
+  {
+   "key": "total_proteins",
+   "grupo": "adicional",
+   "display_es": "Proteínas totales",
+   "aliases": [
+    "proteinas totales",
+    "proteina total",
+    "proteinas total"
+   ],
+   "exclude_if_contains": [
+    "electroforesis",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (PROTEINAS TOTALES); fixture 09 («Proteinas Totales»)"
+  },
+  {
+   "key": "ldh",
+   "grupo": "adicional",
+   "display_es": "LDH (deshidrogenasa láctica)",
+   "aliases": [
+    "deshidrogenasa lactica",
+    "ldh"
+   ],
+   "exclude_if_contains": [
+    "isoenzima",
+    "isoenzimas",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (DESHIDROGENASA LACTICA, LDH); fixture 09 («LDH»)"
+  },
+  {
+   "key": "homa_ir",
+   "grupo": "adicional",
+   "display_es": "HOMA-IR",
+   "aliases": [
+    "homa",
+    "homa ir",
+    "homair"
+   ],
+   "exclude_if_contains": [
+    "b",
+    "beta",
+    "s",
+    "sensibilidad",
+    "sensitivity",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (HOMA, HOMA (IR), HOMA-IR, HOMAIR); HOMA-B y HOMA-S son otros índices"
+  },
+  {
+   "key": "fasting_insulin",
+   "grupo": "adicional",
+   "display_es": "Insulina basal",
+   "aliases": [
+    "insulina basal"
+   ],
+   "exclude_if_contains": [
+    "post",
+    "postcarga",
+    "poscarga",
+    "carga",
+    "prandial",
+    "postprandial",
+    "pp",
+    "ptgo",
+    "curva",
+    "min",
+    "minutos",
+    "hr",
+    "hrs",
+    "hora",
+    "horas",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (INSULINA BASAL)"
+  },
+  {
+   "key": "total_t4",
+   "grupo": "adicional",
+   "display_es": "T4 total (tiroxina total)",
+   "aliases": [
+    "t4 total",
+    "tiroxina total",
+    "tiroxina t4",
+    "t4"
+   ],
+   "exclude_if_contains": [
+    "libre",
+    "free",
+    "l",
+    "ft4",
+    "t4l",
+    "t3",
+    "eritrocitario"
+   ],
+   "loinc_code": null,
+   "loinc_long_name": null,
+   "loinc_candidates": [],
+   "loinc_verified": false,
+   "loinc_source": null,
+   "loinc_criterio": null,
+   "loinc_nota": "requiere revisión humana: marcador adicional (fuera de las 36 keys); en la ronda 4 no se elige ningún código LOINC",
+   "fuente_alias": "pdf_parser.UNSUPPORTED_ALIASES (T4 TOTAL, TIROXINA TOTAL, TIROXINA (T4), T4 sin LIBRE ni L detrás)"
+  }
+ ]
+}

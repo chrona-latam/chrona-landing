@@ -1,0 +1,42 @@
+/* A separate, readable document palette regardless of the on-screen theme. */
+@media print {
+  @page { size: A4; margin: 16mm 14mm; }
+  :root, :root[data-theme='dark'] { color-scheme: light; --paper: #fdfdfe; --surface: #fdfdfe; --surface-strong: #f1f1f5; --ink: #23222c; --muted: #50505c; --line: #c4c3cd; --accent: #58359a; --teal: #176b62; --warn: #76501b; --accent-soft: #f0ebf8; --warn-soft: #faf2e5; --inside-soft: #eef7f5; }
+  body { font: 10pt/1.5 var(--body); background: var(--paper); }
+  .platform-shell { display: block; }
+  .topbar, .sidebar, .bottom-nav, .no-print, .view-heading, .toast-region { display: none !important; }
+  .main-content { max-width: none; padding: 0; }
+  .platform-view { display: none !important; }
+  #view-consulta { display: block !important; }
+  .consultation-document { padding: 0; border: 0; box-shadow: none; background: var(--paper); }
+  h2, h3, caption { break-after: avoid; }
+  .document-profile, .document-head, .document-signals article, .document-cards article, .specialty-card, .literature-card, tr { break-inside: avoid; }
+  .document-section { margin-top: 6mm; }
+  .document-section-title h2 { font-size: 12pt; }
+  .document-profile { grid-template-columns: repeat(2,1fr); }
+  .document-table-wrap, .accessible-table-wrap { overflow: visible; }
+  table { font-size: 9pt; }
+  thead { display: table-header-group; }
+  th, td { padding: 2mm; }
+  a { color: var(--ink); text-decoration: none; }
+  .document-foot { font-size: 8pt; }
+}
+@media print { .skip-link { display: none !important; } }
+@media print {
+ .summary-jump-links, .summary-copy-fallback { display: none !important; }
+ .summary-details { margin-top: 6mm; border: 0; }
+ .summary-details > summary { min-height: 0; padding: 0; font-size: 12pt; margin-bottom: 4mm; }
+ .summary-details > summary > span, .summary-row-source > summary { display: none !important; }
+ .summary-detail-intro { font-size: 9pt; }
+ .summary-row-source p { margin: 1mm 0 0; font-size: 8pt; color: var(--muted); }
+ .summary-result-table { width: 100%; table-layout: fixed; font-size: 9pt; }
+ .summary-result-table th, .summary-result-table td { font-size: 9pt; padding: 2mm; }
+ .summary-result-table .summary-confirmed-value { font-size: 9pt; }
+ .summary-result-table small { font-size: 8pt; }
+ .summary-questions { padding-top: 0; }
+ .summary-questions .question-list li { font-size: 10pt; }
+ .summary-signal-values dt { font-size: 9pt; }
+ .summary-signal-values dd { font-size: 10pt; }
+ .summary-details .document-section { break-inside: auto; }
+ .document-signals article { break-inside: auto; }
+}

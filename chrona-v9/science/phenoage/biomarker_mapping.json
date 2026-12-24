@@ -1,0 +1,12 @@
+{
+  "age": {"column": "RIDAGEYR", "canonical_unit": "years"},
+  "albumin": {"column": "albumin", "source_unit": "g/dL", "formula_unit": "g/L"},
+  "creatinine": {"column": "creatinine", "source_unit": "mg/dL", "formula_unit": "umol/L"},
+  "glucose": {"column": "glucose", "source_unit": "mg/dL", "formula_unit": "mmol/L"},
+  "crp": {"column": "crp", "source_unit": "mg/dL", "formula_unit": "mg/dL", "transform": "natural_log"},
+  "lymphocyte_pct": {"column": "lymphocyte_pct", "source_unit": "%"},
+  "mcv": {"column": "mcv", "source_unit": "fL"},
+  "rdw": {"column": "rdw", "source_unit": "%"},
+  "alkaline_phosphatase": {"column": "alkaline_phosphatase", "source_unit": "U/L"},
+  "wbc": {"column": "wbc", "source_unit": "10^3/uL"}
+}

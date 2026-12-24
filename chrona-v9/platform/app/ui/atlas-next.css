@@ -1,0 +1,128 @@
+@media screen {
+  .anatomy {display:grid;grid-template-columns:minmax(19rem,.87fr) minmax(0,1.13fr);background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;margin:1.5rem 0 2rem}
+  .anatomy-panel {display:flex;flex-direction:column;justify-content:center;align-items:center;background:color-mix(in oklch,var(--blue-soft) 62%,var(--surface));padding:1.2rem .8rem;min-width:0}
+  .anatomy-panel>small {font-size:.8rem;color:var(--muted);text-align:center;margin-top:.5rem}
+  .body-angles,.body-links,.body-fields,.clock-legend,.clock-desk>header {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
+  .body-angles {justify-content:center;margin:0 auto}
+  .body-angles button,.system-picker button,.body-fields button,.inline-chroni,#guideTopics button,.inputs-list button {font-size:.9rem;min-height:44px;display:flex;gap:.6rem;align-items:center;justify-content:center;padding:.45rem .9rem;font-weight:535;color:var(--ink);background:none;border-radius:14px}
+  .body-angles button {color:var(--muted);font-size:.83rem}
+  .body-angles button:hover,.body-angles [aria-pressed=true] {background:var(--surface);color:var(--accent)}
+  .body-angles [aria-pressed=true] {font-weight:660}
+  .body-stage {width:min(100%,21.5rem);max-width:100%;margin:auto;position:relative;aspect-ratio:627/888;isolation:isolate}
+  .body-stage:not([data-ready])>* {visibility:hidden}
+  .body-stage:not([data-ready])::after {content:"Cargando figura…";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.9rem}
+  .body-stage[data-ready=error] {aspect-ratio:auto;padding:1rem}
+  .body-stage svg.human {display:block;width:100%;height:100%;overflow:hidden;mask-image:linear-gradient(to top,transparent,black 13%);position:absolute;inset:0}
+  .body-region {cursor:pointer;color:#aec3f9}
+  .body-line {stroke:color-mix(in srgb,var(--blue) 62%,var(--surface));stroke-width:2.2;fill:none;pointer-events:none}
+  .body-organ {fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
+  [data-region=hematological] .body-organ {fill:none}
+  .body-region:is(.chosen,:hover) {color:#7bfff1}
+  .body-region:is(.chosen,:hover) .body-organ {fill-opacity:.55;stroke-width:4}
+  .body-region:is(.chosen,:hover) .body-line {stroke:var(--teal);stroke-width:3}
+  [data-zoom=true] .body-line {display:none}
+  .body-label {position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);min-height:44px;min-width:44px;font-size:.74rem;color:var(--ink);font-weight:570;background:none;padding:.35rem;z-index:1}
+  .body-label::before {content:"";position:absolute;inset:6px 0;border-radius:1rem;z-index:-1;background:var(--surface);border:1px solid var(--line)}
+  .body-label:is([aria-pressed=true],:hover)::before {background:var(--accent);border-color:transparent}
+  .body-label:is([aria-pressed=true],:hover) {color:var(--on-accent)}
+  .system-index {padding:clamp(1.35rem,3.2vw,2.65rem);align-self:center;min-width:0}
+  .system-index h2 {margin:0 0 .65rem;font-weight:570;font-size:1.6rem;letter-spacing:-.045em}
+  .system-index p {color:var(--muted);line-height:1.55;font-size:.94rem;margin:0 0 .9rem}
+  .system-picker {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .5rem}
+  .system-picker button {justify-content:flex-start;text-align:left;min-width:0;min-height:56px;line-height:1.45;padding:.55rem .68rem}
+  .system-picker button svg {color:var(--accent);flex:none;width:20px}
+  .system-picker button small {margin-left:auto;font-weight:480;white-space:nowrap;color:var(--muted);font-size:.8rem}
+  .system-picker button:hover,.inline-chroni:hover,#guideTopics button:hover,.inputs-list button:hover,.body-fields button:hover {background:var(--surface-strong)}
+  .system-picker [aria-pressed=true],#guideTopics [aria-pressed=true] {background:var(--action-bg);color:var(--accent);font-weight:650}
+  #bodySelection {margin-top:1.45rem;padding:1.35rem 0 0;border-top:1px solid var(--line)}
+  #bodySelection>b {display:block;margin-bottom:.6rem;font-size:1.1rem;font-weight:570}
+  .body-fields {margin-bottom:.9rem}
+  .body-fields button {background:var(--paper);color:var(--accent);font-size:.85rem;flex-wrap:wrap;max-width:100%}
+  .body-fields small {color:var(--warn)}
+  .body-links {gap:.45rem 1.3rem}
+  .body-links [data-locate=all][aria-pressed=true] {display:none}
+  #systemsGrid article:focus {outline:0}
+  #systemsGrid article:focus-visible {outline:3px solid var(--focus)}
+  .system-card,.signal-card {scroll-margin-top:calc(var(--topbar-h) + 1.5rem)}
+  #clockChooser .clock-desk {background:var(--surface);padding:clamp(1rem,3vw,2.15rem);border:1px solid var(--line);border-radius:24px}
+  .clock-desk>header {justify-content:space-between;gap:1rem}
+  .clock-desk>header small,.clock-desk>p {font-size:.9rem;line-height:1.55;color:var(--muted)}
+  #clockChooser .clock-desk h2 {font-size:2rem;letter-spacing:-.035em;font-weight:570;margin:.35rem 0 0}
+  .clock-desk>p {margin:1rem 0 0}
+  .clock-legend {gap:.55rem 1.45rem;margin:1.25rem 0 .8rem;padding:.55rem 0;color:var(--muted);font-size:.85rem}
+  #clockChooser .clock-legend span {display:flex;align-items:center;gap:.5rem}
+  .clock-legend span::before {content:"";height:1rem;width:2px;background:var(--teal)}
+  .clock-legend span+span::before {height:11px;width:11px;border-radius:50%;background:var(--accent)}
+  .clock-legend small {margin-left:auto;font-size:.85rem}
+  #clockChooser button.clock-overview {display:grid;grid-template-columns:minmax(14rem,1fr) minmax(8rem,.95fr) minmax(6rem,.45fr) 1.1rem;gap:1rem 1.5rem;align-items:center;justify-content:stretch;justify-items:stretch;padding:1.25rem .75rem;min-height:0;width:100%;border:none;border-bottom:1px solid var(--sheet-line);border-radius:0;background:none}
+  #clockChooser button.clock-overview:hover {background:var(--quiet);border-radius:12px}
+  #clockChooser button.clock-overview span {grid-column:auto;display:block;color:var(--muted)}
+  #clockChooser button.clock-overview span small {display:block;margin-top:.35rem;font-size:.87rem}
+  #clockChooser button.clock-overview strong {font-size:1.23rem;font-weight:590;letter-spacing:-.025em;text-align:right;font-variant-numeric:tabular-nums;color:var(--ink)}
+  #clockChooser button.clock-overview svg {grid-area:auto;transform:none;width:1rem}
+  .clock-axis {position:relative;height:3px;background:var(--line);margin:.85rem .35rem}
+  .clock-axis i,.clock-axis em {position:absolute;top:50%;transform:translate(-50%,-50%);width:2px;height:36px;background:var(--teal)}
+  .clock-axis em {width:15px;height:15px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 3px var(--surface)}
+  .clock-reason {font-size:.84rem}
+  .signal-card .clock-extra {grid-column:1/-1;margin:0}
+  .inputs-list summary {min-height:44px;padding:.8rem 0;font-size:.9rem;cursor:pointer;color:var(--accent)}
+  .inputs-list>div {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(22rem,100%),1fr));gap:.4rem}
+  .inputs-list button {justify-content:space-between;flex-wrap:wrap;line-height:1.35;text-align:left;background:var(--paper)}
+  .inputs-list button span {color:var(--muted);font-weight:450}
+  .inputs-list p,.inputs-list small {color:var(--muted);font-size:.9rem}
+  .inputs-list small {display:block;margin:.85rem 0}
+  .inline-chroni,#clockChooser button.inline-chroni {width:fit-content;display:inline-flex;align-items:center;gap:.65rem;border:1px solid var(--line);padding:.45rem 1rem .45rem .6rem;min-height:44px;font-size:.87rem;border-radius:25px;color:var(--ink);background:var(--surface)}
+  .inline-chroni:hover,#clockChooser button.inline-chroni:hover {background:var(--quiet)}
+  .guide-off :is([data-ask],.inline-chroni) {display:none!important}
+  .neb-orb,#clockChooser .neb-orb {display:inline-block;position:relative;width:1.85rem;height:1.85rem;border-radius:50%;background:radial-gradient(circle at 50% 45%,#1d1b4f 0%,#0b1030 62%,#080f29 100%);flex:none}
+  .neb-orb::before {content:"";position:absolute;inset:13%;border-radius:48% 44%;border:1px dotted #8b8cf0;transform:rotate(25deg);box-shadow:0 0 5px #56c8f177}
+  .neb-orb canvas,.neb-orb svg,#clockChooser .neb-orb svg,.reading-actions .neb-orb svg {position:absolute;inset:0;width:100%;height:100%;transform:none;border-radius:50%;pointer-events:none}
+  #guideHeading .neb-orb {width:48px;height:48px}
+  #guideHeading .neb-orb::before {display:none}
+  #guideReply {padding:1.1rem 1.2rem;background:var(--quiet);margin:0 0 1.4rem;border-radius:18px;line-height:1.58}
+  #guideDialog #guideReply p {margin:.55rem 0 0;color:var(--ink)}
+  #guideTopics {display:grid;gap:.2rem;margin:.7rem 0 1.2rem}
+  #guideTopics button {text-align:left;justify-content:space-between}
+  #guideTopics svg {width:16px;flex:none}
+  @media(max-width:1000px){
+    .anatomy {grid-template-columns:minmax(17rem,.86fr) minmax(0,1.14fr)}
+    .system-picker {grid-template-columns:1fr}
+    .system-picker button {min-height:44px}
+    #clockChooser button.clock-overview {grid-template-columns:minmax(10rem,1fr) minmax(7rem,.85fr) minmax(6rem,.6fr) 1rem;gap:.85rem}
+  }
+  @media(max-width:720px){
+    .anatomy {grid-template-columns:minmax(0,1fr);margin:1rem 0}
+    .anatomy-panel {padding:.75rem .5rem 1rem}
+    .body-stage {width:min(100%,18.6rem)}
+    .body-label {font-size:.72rem}
+    .body-angles {gap:.15rem}
+    .body-angles button {padding:.5rem .7rem}
+    .system-index {padding:1.25rem}
+    .system-index h2 {font-size:1.25rem}
+    .system-picker button {padding:.6rem}
+    #clockChooser button.clock-overview {grid-template-columns:minmax(0,1fr) 1.05rem;padding:.95rem .1rem;gap:.4rem}
+    #clockChooser button.clock-overview :is(.clock-axis,.clock-reason) {grid-area:3/1/4/3}
+    #clockChooser button.clock-overview strong {grid-area:2/1;text-align:left}
+    #clockChooser button.clock-overview>svg {grid-area:1/2}
+    .clock-legend small {margin:0}
+    .clock-desk>header {gap:.6rem}
+    .body-angles button {font-size:.8rem}
+  }
+  @media(max-width:400px) {
+    .body-label {font-size:11px;padding:.25rem}
+  }
+  html:is([data-a11y-text="125"],[data-a11y-text="150"],[data-a11y-text="200"]) {
+    .anatomy,.system-picker {grid-template-columns:minmax(0,1fr)}
+    .body-label {display:none}
+    .body-line {display:none}
+    .system-picker button {flex-wrap:wrap}
+    #clockChooser button.clock-overview {grid-template-columns:minmax(0,1fr)}
+    #clockChooser button.clock-overview :is(.clock-axis,.clock-reason,.clock-neg,strong,svg){grid-area:auto}
+    #clockChooser button.clock-overview strong {text-align:left}
+  }
+  @media(prefers-reduced-motion:no-preference) {
+    html:not([data-a11y-motion=reduce]) .neb-orb .mini-eyes {transform-origin:center;transition:transform .16s ease-out}
+    html:not([data-a11y-motion=reduce]) button:hover .neb-orb .mini-eyes {transform:translate(1px,-1px)}
+    .body-label::before,.system-picker button {transition:background-color .18s ease-out}
+  }
+}

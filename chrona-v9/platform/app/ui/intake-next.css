@@ -1,0 +1,60 @@
+@media screen {
+  .take-files{display:flex;flex-wrap:wrap;gap:.8rem;align-items:center}
+  .take-files #pdfFile{flex:1 1 14rem;min-width:0}
+  .pdf-upload .take-photo{margin:0;position:relative;overflow:hidden;cursor:pointer}
+  .take-photo:focus-within{outline:2px solid var(--accent);outline-offset:3px}
+  #readLog:empty{display:none}
+  #readLog {padding:0;margin:.65rem 0 1rem;list-style:none;font-size:.875rem;overflow-wrap:anywhere;color:var(--muted)}
+  #readLog li {margin-block:.25rem}
+  #readLog [data-outcome="failed"]{color:var(--ink);font-weight:600}
+  #batchQueue,#batchResume{scroll-margin:calc(var(--topbar-h) + 1rem);padding:1.2rem 1.45rem;margin:1rem 0;border:1px solid var(--sheet-line);border-radius:1.1rem;background:var(--surface);font-size:.925rem}
+  #batchResume{display:flex;align-items:center;justify-content:space-between;gap:.75rem;flex-wrap:wrap;background:var(--action-bg);border-color:transparent}
+  #batchResume b,#batchQueue h3{font-size:1.1rem;margin:0}
+  :is(#batchQueue,#batchResume) p{font-size:.875rem;color:var(--muted);margin:.35rem 0 0}
+  #batchQueue ul{list-style:none;padding:0;margin:.7rem 0}
+  #batchQueue li{display:flex;align-items:center;gap:.75rem;flex-wrap:wrap;border-top:1px solid var(--sheet-line);padding:.5rem 0}
+  #batchQueue li div{flex:1 1 11rem;min-width:0}
+  #batchQueue small{display:block;overflow-wrap:anywhere;color:var(--muted)}
+  #batchQueue .check-row{color:var(--ink);margin:0;align-items:start}
+  #batchQueue label{min-height:44px;padding:.6rem 0;cursor:pointer}
+  #batchQueue button,#stopReading{min-height:44px}
+  #pdfOriginalPanel{background:var(--surface);scroll-margin:calc(var(--topbar-h) + 1rem)}
+  #pdfOriginalPanel h3{font-size:1.1rem;margin:0 0 .7rem}
+  #pdfOriginalPanel .tiny-note{font-size:.825rem;margin:.5rem 0}
+  #pdfOriginalPanel #pdfOriginalReturn{margin:.45rem 0 0;min-height:40px}
+  #pdfOriginalCaption{display:none}
+  #localStage{display:block;overflow:auto;overscroll-behavior:contain;max-height:min(54svh,710px);border:1px solid var(--line);border-radius:.5rem;background:#eef1f5;color:#20274a;min-height:1px}
+  #localPage{display:block;margin:auto;max-width:none;height:auto}
+  .local-nav{display:flex;align-items:center;gap:.4rem;flex-wrap:wrap;margin-top:.35rem;color:var(--muted);font-size:.875rem}
+  .local-nav button,.local-nav a{color:var(--accent);display:inline-flex;justify-content:center;align-items:center;border:0;background:transparent;min-height:40px;min-width:40px;line-height:1.1;padding:.4rem;cursor:pointer;border-radius:.75rem;font-weight:600}
+  .local-nav #localPrev,.local-nav #localNext{font-size:1.4rem}
+  .local-nav :is(button,a):hover{background:var(--action-bg)}
+  .local-nav button:disabled{opacity:.55;cursor:default}
+  .local-nav a{margin-left:auto}
+  .field-origin{grid-column:1/-1;color:var(--muted);font-size:.82rem;margin:0}
+  .field-origin summary{display:flex;align-items:center;min-height:38px;cursor:pointer}
+  .field-origin summary::after{content:'+';margin-left:.65rem;color:var(--accent)}
+  .field-origin[open] summary::after{content:'−'}
+  .field-origin label{display:block;margin:.45rem 0}
+  .field-origin p{font-size:.83rem;margin:0}
+  .field-origin[open]{padding-bottom:.5rem}
+  @media(min-width:1200px) and (min-height:680px){
+    .has-pdf-viewer #pdfOriginalPanel{position:sticky;top:calc(var(--topbar-h) + .7rem);align-self:start}
+    #localStage{max-height:clamp(250px,calc(100svh - var(--topbar-h) - 22rem),785px)}
+  }
+  @media(max-width:760px){
+    #batchQueue,#batchResume,#pdfOriginalPanel{padding:1rem}
+    #batchQueue li{gap:.25rem .65rem}
+    #batchQueue li div{flex-basis:100%}
+    #localStage{max-height:48svh}
+    .local-nav{gap:.14rem;font-size:.805rem}
+    .local-nav button,.local-nav a{min-width:35px;padding:.28rem}
+    #pdfOriginalPanel{scroll-margin:4.5rem}
+  }
+}
+@media screen {
+  #localReadout{padding:.6rem .75rem;margin:.35rem 0 .75rem;border-radius:.65rem;background:var(--action-bg);font-weight:600;white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.45;font-size:.94rem}
+  #batchQueue .check-row span{overflow-wrap:anywhere;min-width:0}
+  .field-origin label input{display:block;width:100%;margin:.35rem 0}
+  .field-origin label{grid-template-columns:minmax(0,1fr)}
+}

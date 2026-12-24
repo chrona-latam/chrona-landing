@@ -1,0 +1,18 @@
+'use strict';
+const assert=require('node:assert/strict');
+const reading=require('../app/ui/reading.js');
+const primary={glucose:{value:0,confirmed:true},hdl:{value:55,confirmed:false},crp:{value:null,confirmed:true},albumin:{value:4.4,confirmed:true}};
+const additional={glucose:{value:0,confirmed:true},ferritin:{value:30,confirmed:true},empty:{value:'',confirmed:true},invalid:{value:Infinity,confirmed:true}};
+const saved=JSON.stringify({primary,additional});
+assert.deepEqual(reading.confirmedCounts(primary,additional),{core:2,additional:1,total:3});
+assert.equal(JSON.stringify({primary,additional}),saved,'Counting display facts must not change the stored exam');
+assert.deepEqual(reading.rowCounts([{field:'glucose',value:0},{field:'glucose',value:0},{field:'hdl',value:null}], [{field:'glucose',value:0},{field:'ferritin',value:30}]),{core:1,additional:1,total:2});
+assert.deepEqual(reading.confirmedCounts(),{core:0,additional:0,total:0});
+assert.equal(reading.collectionDateLabel('2026-07-14'),'14 de julio de 2026');
+assert.equal(reading.collectionDateLabel('2024-02-29'),'29 de febrero de 2024');
+for(const bad of ['2026-02-31','14/07/2026','<img src=x>'])assert.equal(reading.collectionDateLabel(bad),'Fecha por confirmar');
+assert.equal(reading.collectionDateLabel(''),'Fecha no registrada');
+assert.equal(reading.laboratoryLabel({a:{laboratory:' Lab A '},b:{laboratory:'Lab A'}}),'Lab A');
+assert.equal(reading.laboratoryLabel({a:{laboratory:'Lab A'},b:{laboratory:'Lab B'}}),'Varios laboratorios');
+assert.equal(reading.laboratoryLabel({a:{}}),'');
+console.log('reading_confirmed_totals_dates_and_laboratory_provenance_ok');

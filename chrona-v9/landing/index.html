@@ -1,0 +1,1157 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light">
+  <meta name="theme-color" content="#080f29">
+
+  <!-- Política de seguridad de contenido. La landing no carga NADA de
+       terceros: sin CDN, sin fuentes remotas, sin analítica, sin librerías.
+       form-action y frame-src existen solo por el formulario de Google de la
+       lista de espera. Si algún día se agrega un recurso externo, hay que
+       declararlo aquí o el navegador lo bloquea. -->
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'none'; img-src 'self' data:; media-src 'self'; style-src 'self'; script-src 'self'; font-src 'self'; form-action https://docs.google.com; frame-src https://docs.google.com">
+  <meta name="referrer" content="strict-origin-when-cross-origin">
+
+  <title>CHRONA · Tu bienestar empieza por entender tus exámenes</title>
+  <meta name="description" content="CHRONA compara tus exámenes de laboratorio con los de personas de tu edad y sexo, sigue tu evolución examen a examen y te ayuda a preparar la conversación con tu médico.">
+
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="es_CL">
+  <meta property="og:site_name" content="CHRONA">
+  <meta property="og:title" content="CHRONA · Tu bienestar empieza por entender tus exámenes">
+  <meta property="og:description" content="Explora los exámenes de Carolina y compara resultados entre fechas con datos ficticios.">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="icon" type="image/png" href="assets/brand/chrona-logo-favicon.png?v=20261213">
+  <link rel="stylesheet" href="css/styles.css?v=20261224d">
+  <script src="js/chroni-base.js?v=20261224d" defer></script>
+  <script src="js/script.js?v=20261224d" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
+
+  <!-- Gradientes compartidos por las curvas de distribución. -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <linearGradient id="distCurveArea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#09c7c4" stop-opacity=".32"/>
+        <stop offset="55%" stop-color="#408cf4" stop-opacity=".16"/>
+        <stop offset="100%" stop-color="#aa67f6" stop-opacity=".03"/>
+      </linearGradient>
+      <linearGradient id="distCurveLine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#09c7c4"/>
+        <stop offset="52%" stop-color="#408cf4"/>
+        <stop offset="100%" stop-color="#aa67f6"/>
+      </linearGradient>
+      <radialGradient id="radialShapeFill" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#09c7c4" stop-opacity=".34"/>
+        <stop offset="55%" stop-color="#408cf4" stop-opacity=".24"/>
+        <stop offset="100%" stop-color="#aa67f6" stop-opacity=".16"/>
+      </radialGradient>
+    </defs>
+  </svg>
+
+  <header class="site-header">
+    <div class="wrap header-inner">
+      <a class="brand" href="#top" aria-label="CHRONA, ir al inicio de la página">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/brand/chrona-logo-mark.png?v=20261213" alt="" width="256" height="256" decoding="async"></span>
+        <span class="brand-word">
+          <strong>CHRONA</strong>
+          <small>Health Tech</small>
+        </span>
+      </a>
+
+      <button class="nav-toggle" id="navToggle" type="button" aria-expanded="false" aria-controls="siteNav" aria-label="Abrir el menú de navegación">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" aria-hidden="true"><path d="M4 7.5h16M4 12h16M4 16.5h16"/></svg>
+      </button>
+
+      <nav class="site-nav" id="siteNav" aria-label="Navegación principal">
+        <ul>
+          <li><a class="nav-link" href="#como-funciona">Cómo funciona</a></li>
+
+          <li class="nav-item-menu">
+            <button class="nav-trigger" id="offerTrigger" type="button" aria-expanded="false" aria-controls="offerMenu">
+              La plataforma
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-menu" id="offerMenu" hidden>
+              <a href="#tu-sesion"><b>Tu sesión</b><small>Recorre la plataforma con un perfil de ejemplo.</small></a>
+              <a href="#biomarcadores"><b>Biomarcadores</b><small>31 exámenes de rutina, en contexto.</small></a>
+              <a href="#sistemas"><b>Sistemas</b><small>Tu cuerpo, leído por sistemas.</small></a>
+              <a href="#trayectoria"><b>Trayectoria</b><small>Tu evolución, examen a examen.</small></a>
+              <a href="#reloj"><b>Reloj Biológico</b><small>Dos ejemplos y una demo con tres métodos.</small></a>
+            </div>
+          </li>
+
+          <li class="nav-item-menu">
+            <button class="nav-trigger" id="audienceTrigger" type="button" aria-expanded="false" aria-controls="audienceMenu">
+              Para quién
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9.5 6 6 6-6"/></svg>
+            </button>
+            <div class="nav-menu" id="audienceMenu" hidden>
+              <a href="#pacientes"><b>Para pacientes</b><small>Qué puedes hacer hoy con tus exámenes.</small></a>
+              <a href="#profesionales"><b>Para profesionales de salud</b><small>Qué llega a la consulta y con qué límites.</small></a>
+              <a href="#clinicas"><b>Para clínicas</b><small>Propuesta para equipos clínicos.</small></a>
+              <a href="#laboratorios"><b>Para laboratorios</b><small>Cómo se revisan los informes.</small></a>
+              <a href="#empresas"><b>Para empresas</b><small>Estado actual del proyecto.</small></a>
+            </div>
+          </li>
+
+          <li><a class="nav-link" href="#filosofia">Filosofía</a></li>
+          <li><a class="nav-link" href="#datos">Tus datos</a></li>
+          <li><a class="nav-link" href="/login">Iniciar sesión</a></li>
+        </ul>
+      </nav>
+
+      <div class="header-actions">
+        <a class="button button-primary button-small" href="#contacto">Lista de espera <span aria-hidden="true">↗</span></a>
+      </div>
+    </div>
+  </header>
+
+  <main id="contenido">
+
+    <section class="hero" id="top">
+      <div class="wrap hero-grid">
+        <div class="hero-copy">
+          <span class="eyebrow"><i></i> Salud preventiva · Chile</span>
+          <h1>Tu bienestar empieza por <em>entender</em> tus exámenes.</h1>
+          <p>Compara tus resultados de laboratorio con los de personas de tu edad y sexo. Sigue tu evolución y prepara tus preguntas para la consulta.</p>
+          <div class="hero-actions">
+            <a class="button primary" href="/demo/">Explorar demo <span aria-hidden="true">→</span></a>
+            <a class="secondary" href="#como-funciona"><span aria-hidden="true">↓</span>Cómo funciona</a>
+          </div>
+          <small>Beta privada de investigación · Usa solo datos ficticios.</small>
+        </div>
+        <div class="art" aria-hidden="true">
+          <canvas width="1440" height="1440"></canvas>
+        </div>
+      </div>
+    </section>
+
+    <section id="como-funciona" class="section">
+      <div class="wrap section-split">
+        <div class="video" data-reveal>
+          <video id="comoFuncionaVideo" poster="assets/video/hero-poster.jpg" src="assets/video/hero-fondo.mp4" muted loop playsinline preload="none" aria-hidden="true"></video>
+        </div>
+        <div class="split-copy" data-reveal>
+          <span class="eyebrow">Cómo funciona</span>
+          <h2>Del laboratorio <em>a la consulta.</em></h2>
+          <ol class="steps">
+            <li><h3>Abre un examen de ejemplo</h3><p>Entra como Carolina y elige una de las cuatro fechas de su historial ficticio.</p></li>
+            <li><h3>Revisa cada resultado</h3><p>Compara cada valor con el informe original. En la cuenta de prueba puedes cargar PDF y fotos o ingresar datos a mano.</p></li>
+            <li><h3>Prepara tus preguntas</h3><p>Lleva a la consulta un resumen de tus valores, cómo han cambiado y qué temas conversar primero.</p></li>
+          </ol>
+          <p class="notice">CHRONA te ayuda a entender tus exámenes y a preparar la conversación con tu médico. Tu profesional de salud diagnostica.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-session" id="tu-sesion" aria-labelledby="sesionTitle">
+      <div class="wrap">
+        <header class="session-head" data-reveal>
+          <span class="eyebrow">TU SESIÓN</span>
+          <h2 id="sesionTitle">Tu sesión, <em class="accent-orange">de principio a fin.</em></h2>
+          <p>Elige un perfil ficticio para recorrer este ejemplo. En la <a href="/demo/">demo de Carolina</a> puedes explorar la aplicación completa con cuatro exámenes.</p>
+        </header>
+
+        <div class="session-layout is-locked">
+          <aside class="session-guide" aria-live="polite">
+            <div class="guide-step" data-guide="tabInicio">
+              <span class="guide-kicker">Inicio</span>
+              <h3>Todo parte con tu examen.</h3>
+              <p>Este recorrido usa informes ficticios preparados de antemano. En la demo de Carolina también puedes comprobar los valores página por página.</p>
+              <p class="guide-how"><span>Pruébalo</span>Presiona <b>Simular lectura</b> y luego <b>Ver resultados</b>.</p>
+              <button type="button" class="guide-next" data-go-tab="tabBiomarcadores">Siguiente: Biomarcadores <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="guide-step" data-guide="tabBiomarcadores" hidden>
+              <span class="guide-kicker">Biomarcadores</span>
+              <h3>Dónde cae cada valor.</h3>
+              <p>Cada resultado se ubica en la curva de personas de tu mismo sexo y edad, con su percentil. El rango impreso por tu laboratorio aparece al lado, sin mezclarse. Cada biomarcador trae su ficha educativa, basada en guías clínicas vigentes y con su fuente citada.</p>
+              <p class="guide-how"><span>Pruébalo</span>Fíjate en el color: 50 % central, fuera del 50 % central o fuera de rango.</p>
+              <button type="button" class="guide-next" data-go-tab="tabSistemas">Siguiente: Sistemas <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="guide-step" data-guide="tabSistemas" hidden>
+              <span class="guide-kicker">Sistemas</span>
+              <h3>Tu cuerpo, en seis sistemas.</h3>
+              <p>Los biomarcadores se agrupan en seis sistemas del cuerpo para ver, de un vistazo, qué área se aparta más de la mediana de tu grupo.</p>
+              <p class="guide-how"><span>Pruébalo</span>Mira qué sistema queda más lejos del centro y qué valores lo explican.</p>
+              <button type="button" class="guide-next" data-go-tab="tabTrayectoria">Siguiente: Trayectoria <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="guide-step" data-guide="tabTrayectoria" hidden>
+              <span class="guide-kicker">Trayectoria</span>
+              <h3>Mira cómo avanzas, examen a examen.</h3>
+              <p>Con dos o más exámenes ves cómo se movió cada valor, y si entró o salió de la banda central de tu grupo.</p>
+              <p class="guide-how"><span>Pruébalo</span>Compara el primer y el último examen de cada perfil.</p>
+              <button type="button" class="guide-next" data-go-tab="tabEdad">Siguiente: Reloj biológico <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="guide-step" data-guide="tabEdad" hidden>
+              <span class="guide-kicker">Reloj biológico</span>
+              <h3>Tus exámenes, expresados en años.</h3>
+              <p>Estos dos ejemplos responden preguntas diferentes. En la demo también puedes consultar Clinical PhenoAge y ver los datos que usa cada método.</p>
+              <p class="guide-how"><span>Pruébalo</span>Cambia de perfil: si falta un biomarcador que un reloj necesita, verás cuál.</p>
+              <button type="button" class="guide-next" data-go-tab="tabPrioridad">Siguiente: Consulta <span aria-hidden="true">→</span></button>
+            </div>
+            <div class="guide-step" data-guide="tabPrioridad" hidden>
+              <span class="guide-kicker">Consulta</span>
+              <h3>Qué conversar primero.</h3>
+              <p>Un resumen ordenado de lo que más se aparta y lo que más cambió, para llegar a tu consulta con preguntas concretas.</p>
+              <p class="guide-how"><span>Pruébalo</span>Llévalo a tu médico: CHRONA no diagnostica, te ayuda a preparar la conversación.</p>
+              <div class="guide-edu">
+                <span class="guide-edu-kicker">Contenido educativo · con respaldo y al día</span>
+                <ul>
+                  <li><b>Guías clínicas vigentes.</b> Cada ficha se basa en guías de práctica clínica y consensos científicos: Ministerio de Salud de Chile, OMS y sociedades de cada especialidad.</li>
+                  <li><b>Fuente citada.</b> Cada ficha indica de qué guía o publicación viene, para revisarla con tu médico.</li>
+                  <li><b>Actualización continua.</b> Si una guía cambia, se revisan sus fichas, con fecha de última revisión visible.</li>
+                  <li><b>Revisión profesional.</b> Profesionales de salud revisan los textos antes de publicarse.</li>
+                </ul>
+              </div>
+              <a class="guide-next" href="#contacto">Ver la lista de espera <span aria-hidden="true">→</span></a>
+            </div>
+          </aside>
+          <div class="app-window" data-reveal>
+          <div class="app-bar" aria-hidden="true"><i></i><i></i><i></i><span>CHRONA · Perfil de ejemplo</span></div>
+          <article class="demo is-locked" aria-label="Ejemplo interactivo de una sesión">
+            <div class="panel-head">
+              <span class="micro-label">Perfil de ejemplo</span>
+                <div class="home-switch is-compact" role="group" aria-label="Cambiar el perfil de ejemplo">
+                  <button type="button" data-perfil-btn="f" aria-pressed="true">Emilia</button>
+                  <button type="button" data-perfil-btn="m" aria-pressed="false">Fernando</button>
+                </div>
+              </div>
+
+            <div class="panel-tabs" role="tablist" aria-label="Vistas de la sesión">
+              <button id="tabInicio" type="button" role="tab" aria-selected="true" aria-controls="viewInicio" data-panel-tab>Inicio</button>
+              <button id="tabBiomarcadores" type="button" role="tab" aria-selected="false" aria-controls="viewBiomarcadores" tabindex="-1" data-panel-tab>Biomarcadores</button>
+              <button id="tabSistemas" type="button" role="tab" aria-selected="false" aria-controls="viewSistemas" tabindex="-1" data-panel-tab>Sistemas</button>
+              <button id="tabTrayectoria" type="button" role="tab" aria-selected="false" aria-controls="viewTrayectoria" tabindex="-1" data-panel-tab>Trayectoria</button>
+              <button id="tabEdad" type="button" role="tab" aria-selected="false" aria-controls="viewEdad" tabindex="-1" data-panel-tab>Reloj biológico</button>
+              <button id="tabPrioridad" type="button" role="tab" aria-selected="false" aria-controls="viewPrioridad" tabindex="-1" data-panel-tab>Consulta</button>
+            </div>
+
+            <div class="panel-body" aria-live="polite">
+              <div class="panel-view" id="viewInicio" role="tabpanel" aria-labelledby="tabInicio" tabindex="0">
+                <div class="welcome-screen" data-perfil="f">
+                  <div class="welcome-id">
+                    <span class="avatar-wrap"><img class="avatar-photo" src="assets/personas/emilia.jpg" alt="Foto del perfil de ejemplo de Emilia" width="120" height="120" decoding="async"><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Ilustración del perfil de Emilia"><defs><linearGradient id="avF" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#c9a6ff"/><stop offset="1" stop-color="#ff9a62"/></linearGradient><clipPath id="avFc"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#avFc)"><rect width="120" height="120" fill="url(#avF)"/><path d="M33 58c0-22 12-36 27-36s27 14 27 36v40H33z" fill="#2b1d4f"/><path d="M18 124c3-24 20-37 42-37s39 13 42 37z" fill="#1b1842"/><path d="M50 70h20v20c-4 4-16 4-20 0z" fill="#e9b996"/><ellipse cx="60" cy="56" rx="18" ry="21" fill="#f3cdb0"/><path d="M41 52c2-15 11-23 21-23 11 0 18 8 19 21-9-7-19-10-27-6-5 3-9 6-13 8z" fill="#2b1d4f"/><path d="M40 112c8-7 17-10 20-10s12 3 20 10" stroke="#ff9a62" stroke-width="3" fill="none" opacity=".8"/></g></svg></span>
+                    <div>
+                      <p class="welcome-hello">Hola, <span>Emilia</span></p>
+                      <p class="welcome-meta">Mujer · 51 años · Examen del 14 jul 2026</p>
+                    </div>
+                  </div>
+                  <p class="welcome-line">Prueba la lectura de un informe <em>con datos ficticios</em>.</p>
+                  <div class="upload" data-state="idle">
+                    <div class="upload-idle">
+                      <div class="upload-drop">
+                        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M28 6v10h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 34V22m-5 5 5-5 5 5" fill="none" stroke="#b84718" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <div><b>PDF de ejemplo</b><span>Este ejemplo ya está listo. No necesitas buscar archivos en tu equipo.</span></div>
+                      </div>
+                      <div class="upload-row">
+                        <span class="upload-file"><i>PDF</i>examen_emilia_14-07-2026.pdf</span>
+                        <button type="button" class="button primary" data-upload>Simular lectura <span aria-hidden="true">↑</span></button>
+                      </div>
+                    </div>
+                    <div class="upload-loading">
+                      <div class="upload-bar" role="progressbar" aria-label="Cargando el examen de Emilia" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+                      <ol class="upload-steps"><li>Leyendo el PDF</li><li>Reconociendo los biomarcadores</li><li>Ubicando cada valor en su referencia</li></ol>
+                    </div>
+                    <div class="upload-done">
+                      <p class="upload-ok"><b aria-hidden="true">✓</b><span>Simulación lista. En la demo puedes comparar las cifras con el informe original.</span></p>
+                      <ul class="welcome-tiles"><li><b>31/31</b><span>biomarcadores leídos</span></li><li><b>2 de 2</b><span>relojes calculados</span></li></ul>
+                      <button type="button" class="button primary welcome-go" data-go-tab="tabBiomarcadores">Ver resultados <span aria-hidden="true">→</span></button>
+                    </div>
+                  </div>
+                </div>
+                <div class="welcome-screen" data-perfil="m" hidden>
+                  <div class="welcome-id">
+                    <span class="avatar-wrap"><img class="avatar-photo" src="assets/personas/fernando.jpg" alt="Foto del perfil de ejemplo de Fernando" width="120" height="120" decoding="async"><svg class="avatar" viewBox="0 0 120 120" role="img" aria-label="Ilustración del perfil de Fernando"><defs><linearGradient id="avM" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#8f7bff"/><stop offset="1" stop-color="#5ee7ff"/></linearGradient><clipPath id="avMc"><circle cx="60" cy="60" r="60"/></clipPath></defs><g clip-path="url(#avMc)"><rect width="120" height="120" fill="url(#avM)"/><path d="M18 124c3-24 20-37 42-37s39 13 42 37z" fill="#1b1842"/><path d="M50 70h20v20c-4 4-16 4-20 0z" fill="#d9a988"/><ellipse cx="60" cy="55" rx="18" ry="21" fill="#e8bf9f"/><path d="M41 50c0-15 9-24 19-24s20 8 19 24c-4-7-11-10-19-10s-15 3-19 10z" fill="#1f2547"/><path d="M47 66c3 7 23 7 26 0-2 10-24 10-26 0z" fill="#1f2547" opacity=".55"/><path d="M48 101l12 9 12-9" stroke="#5ee7ff" stroke-width="3" fill="none"/></g></svg></span>
+                    <div>
+                      <p class="welcome-hello">Hola, <span>Fernando</span></p>
+                      <p class="welcome-meta">Hombre · 52 años · Examen del 28 jul 2026</p>
+                    </div>
+                  </div>
+                  <p class="welcome-line">Prueba la lectura de un informe <em>con datos ficticios</em>.</p>
+                  <div class="upload" data-state="idle">
+                    <div class="upload-idle">
+                      <div class="upload-drop">
+                        <svg viewBox="0 0 48 48" aria-hidden="true"><path d="M14 6h14l10 10v24a2 2 0 0 1-2 2H14a2 2 0 0 1-2-2V8a2 2 0 0 1 2-2z" fill="#fff" stroke="currentColor" stroke-width="2"/><path d="M28 6v10h10" fill="none" stroke="currentColor" stroke-width="2"/><path d="M24 34V22m-5 5 5-5 5 5" fill="none" stroke="#b84718" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+                        <div><b>PDF de ejemplo</b><span>Este ejemplo ya está listo. No necesitas buscar archivos en tu equipo.</span></div>
+                      </div>
+                      <div class="upload-row">
+                        <span class="upload-file"><i>PDF</i>examen_fernando_28-07-2026.pdf</span>
+                        <button type="button" class="button primary" data-upload>Simular lectura <span aria-hidden="true">↑</span></button>
+                      </div>
+                    </div>
+                    <div class="upload-loading">
+                      <div class="upload-bar" role="progressbar" aria-label="Cargando el examen de Fernando" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><i></i></div>
+                      <ol class="upload-steps"><li>Leyendo el PDF</li><li>Reconociendo los biomarcadores</li><li>Ubicando cada valor en su referencia</li></ol>
+                    </div>
+                    <div class="upload-done">
+                      <p class="upload-ok"><b aria-hidden="true">✓</b><span>Examen cargado. Dos biomarcadores no venían en el informe, entre ellos la GGT.</span></p>
+                      <ul class="welcome-tiles"><li><b>29/31</b><span>biomarcadores leídos</span></li><li><b>1 de 2</b><span>relojes calculados</span></li></ul>
+                      <button type="button" class="button primary welcome-go" data-go-tab="tabBiomarcadores">Ver resultados <span aria-hidden="true">→</span></button>
+                    </div>
+                  </div>
+                </div>
+              </div>
+                            <div class="panel-view" id="viewTrayectoria" role="tabpanel" aria-labelledby="tabTrayectoria" tabindex="0" hidden>
+                <div class="panel-context">
+                  <span class="is-lead"><span data-perfil="f">Emilia · 51 años</span><span data-perfil="m" hidden>Fernando · 52 años</span></span>
+                  <span data-perfil="f">LDL · mg/dL</span>
+                  <span data-perfil="m" hidden>Triglicéridos · mg/dL</span>
+                  <span>4 mediciones</span>
+                </div>
+                <div class="history-chart" data-perfil="f"><svg class="trend-chart" viewBox="0 0 760 320" role="img" aria-label="LDL en 4 mediciones, de 12 ago 2025 a 14 jul 2026: 188, 168, 141 y 128 mg/dL"><rect class="trend-band-wide" x="62" y="70.1" width="668" height="193.9"/><line class="trend-limit" x1="62" y1="70.1" x2="730" y2="70.1"/><text class="trend-limit-label" x="730" y="64.1" text-anchor="end">P97,5</text><rect class="trend-band-optimal" x="62" y="157.0" width="668" height="76.1"/><text class="trend-band-label" x="71" y="172.0">Banda · P25–P75</text><line class="trend-median" x1="62" y1="196.8" x2="730" y2="196.8"/><text class="trend-median-label" x="730" y="190.8" text-anchor="end">P50</text><g class="trend-date-group"><line class="trend-guide" x1="62.0" y1="30" x2="62.0" y2="264"/><text class="trend-date" x="62.0" y="288" text-anchor="start">12 ago 2025</text></g><g class="trend-date-group"><line class="trend-guide" x1="298.5" y1="30" x2="298.5" y2="264"/><text class="trend-date" x="298.5" y="288" text-anchor="middle">9 dic 2025</text></g><g class="trend-date-group"><line class="trend-guide" x1="493.3" y1="30" x2="493.3" y2="264"/><text class="trend-date" x="493.3" y="288" text-anchor="middle">17 mar 2026</text></g><g class="trend-date-group"><line class="trend-guide" x1="730.0" y1="30" x2="730.0" y2="264"/><text class="trend-date" x="730.0" y="288" text-anchor="end">14 jul 2026</text></g><line class="trend-axis" x1="62" y1="264" x2="730" y2="264"/><text class="trend-tick" x="52" y="268.0" text-anchor="end">75,9</text><text class="trend-tick" x="52" y="151.0" text-anchor="end">140,5</text><text class="trend-tick" x="52" y="34.0" text-anchor="end">205,1</text><polyline class="trend-line" points="62.0,61.0 298.5,97.2 493.3,146.1 730.0,169.6"/><g class="trend-point outrange"><circle class="trend-point-halo" cx="62.0" cy="61.0" r="11"/><circle cx="62.0" cy="61.0" r="6.5"/><text class="trend-value" x="74" y="43.0" text-anchor="start">188</text><title>12 ago 2025: 188 mg/dL · Fuera de Rango</title></g><g class="trend-point suboptimal"><circle class="trend-point-halo" cx="298.5" cy="97.2" r="11"/><circle cx="298.5" cy="97.2" r="6.5"/><text class="trend-value" x="298.5" y="79.2" text-anchor="middle">168</text><title>9 dic 2025: 168 mg/dL · Fuera de la banda central</title></g><g class="trend-point suboptimal"><circle class="trend-point-halo" cx="493.3" cy="146.1" r="11"/><circle cx="493.3" cy="146.1" r="6.5"/><text class="trend-value" x="493.3" y="128.1" text-anchor="middle">141</text><title>17 mar 2026: 141 mg/dL · Fuera de la banda central</title></g><g class="trend-point optimal"><circle class="trend-point-halo" cx="730.0" cy="169.6" r="11"/><circle cx="730.0" cy="169.6" r="6.5"/><text class="trend-value" x="718" y="151.6" text-anchor="end">128</text><title>14 jul 2026: 128 mg/dL · Dentro de la banda central</title></g><text class="trend-unit" x="52" y="13" text-anchor="end">mg/dL</text></svg>
+                <details class="chart-data">
+                  <summary>Detalle de las mediciones</summary>
+                  <table aria-label="Detalle de las mediciones"><tbody>
+                  <tr><th scope="row">12 ago 2025</th><td>188 mg/dL · Fuera de Rango</td></tr>
+                  <tr><th scope="row">9 dic 2025</th><td>168 mg/dL · Fuera de la banda central</td></tr>
+                  <tr><th scope="row">17 mar 2026</th><td>141 mg/dL · Fuera de la banda central</td></tr>
+                  <tr><th scope="row">14 jul 2026</th><td>128 mg/dL · Dentro de la banda central</td></tr>
+                  </tbody></table>
+                </details></div>
+                <div class="history-chart" data-perfil="m" hidden><svg class="trend-chart" viewBox="0 0 760 320" role="img" aria-label="Triglicéridos en 4 mediciones, de 3 sep 2025 a 28 jul 2026: 112, 148, 176 y 193 mg/dL"><rect class="trend-band-wide" x="62" y="50.1" width="668" height="213.9"/><line class="trend-limit" x1="62" y1="50.1" x2="730" y2="50.1"/><text class="trend-limit-label" x="71" y="44.1" text-anchor="start">P97,5</text><rect class="trend-band-optimal" x="62" y="118.7" width="668" height="101.4"/><text class="trend-band-label" x="71" y="133.7">Banda · P25–P75</text><line class="trend-median" x1="62" y1="175.4" x2="730" y2="175.4"/><text class="trend-median-label" x="730" y="169.4" text-anchor="end">P50</text><g class="trend-date-group"><line class="trend-guide" x1="62.0" y1="30" x2="62.0" y2="264"/><text class="trend-date" x="62.0" y="288" text-anchor="start">3 sep 2025</text></g><g class="trend-date-group"><line class="trend-guide" x1="284.7" y1="30" x2="284.7" y2="264"/><text class="trend-date" x="284.7" y="288" text-anchor="middle">11 ene 2026</text></g><g class="trend-date-group"><line class="trend-guide" x1="507.3" y1="30" x2="507.3" y2="264"/><text class="trend-date" x="507.3" y="288" text-anchor="middle">22 abr 2026</text></g><g class="trend-date-group"><line class="trend-guide" x1="730.0" y1="30" x2="730.0" y2="264"/><text class="trend-date" x="730.0" y="288" text-anchor="end">28 jul 2026</text></g><line class="trend-axis" x1="62" y1="264" x2="730" y2="264"/><text class="trend-tick" x="52" y="268.0" text-anchor="end">44,6</text><text class="trend-tick" x="52" y="153.0" text-anchor="end">121,7</text><text class="trend-tick" x="52" y="38.0" text-anchor="end">198,8</text><polyline class="trend-line" points="62.0,163.5 284.7,109.8 507.3,68.0 730.0,42.6"/><g class="trend-point optimal"><circle class="trend-point-halo" cx="62.0" cy="163.5" r="11"/><circle cx="62.0" cy="163.5" r="6.5"/><text class="trend-value" x="74" y="145.5" text-anchor="start">112</text><title>3 sep 2025: 112 mg/dL · Dentro de la banda central</title></g><g class="trend-point suboptimal"><circle class="trend-point-halo" cx="284.7" cy="109.8" r="11"/><circle cx="284.7" cy="109.8" r="6.5"/><text class="trend-value" x="284.7" y="91.8" text-anchor="middle">148</text><title>11 ene 2026: 148 mg/dL · Fuera de la banda central</title></g><g class="trend-point suboptimal"><circle class="trend-point-halo" cx="507.3" cy="68.0" r="11"/><circle cx="507.3" cy="68.0" r="6.5"/><text class="trend-value" x="507.3" y="50.0" text-anchor="middle">176</text><title>22 abr 2026: 176 mg/dL · Fuera de la banda central</title></g><g class="trend-point outrange"><circle class="trend-point-halo" cx="730.0" cy="42.6" r="11"/><circle cx="730.0" cy="42.6" r="6.5"/><text class="trend-value" x="718" y="24.6" text-anchor="end">193</text><title>28 jul 2026: 193 mg/dL · Fuera de Rango</title></g><text class="trend-unit" x="52" y="13" text-anchor="end">mg/dL</text></svg>
+                <details class="chart-data">
+                  <summary>Detalle de las mediciones</summary>
+                  <table aria-label="Detalle de las mediciones"><tbody>
+                  <tr><th scope="row">3 sep 2025</th><td>112 mg/dL · Dentro de la banda central</td></tr>
+                  <tr><th scope="row">11 ene 2026</th><td>148 mg/dL · Fuera de la banda central</td></tr>
+                  <tr><th scope="row">22 abr 2026</th><td>176 mg/dL · Fuera de la banda central</td></tr>
+                  <tr><th scope="row">28 jul 2026</th><td>193 mg/dL · Fuera de Rango</td></tr>
+                  </tbody></table>
+                </details></div>
+                <p class="panel-note" data-perfil="f">Su LDL bajó de 188 a 128 en once meses y entró a la banda central. La línea une mediciones pasadas sin atribuir causas ni predecir resultados.</p>
+                <p class="panel-note" data-perfil="m" hidden>Sus triglicéridos subieron de 112 a 193 en casi once meses y salieron de la banda. La línea une mediciones pasadas sin atribuir causas ni predecir resultados.</p>
+              </div>
+
+              <div class="panel-view panel-radial" id="viewSistemas" role="tabpanel" aria-labelledby="tabSistemas" tabindex="0" hidden>
+                <div class="panel-context">
+                  <span class="is-lead"><span data-perfil="f">Emilia · 51 años</span><span data-perfil="m" hidden>Fernando · 52 años</span></span>
+                  <span>6 sistemas</span>
+                  <span data-perfil="f">Cobertura 31/31</span>
+                  <span data-perfil="m" hidden>Cobertura 29/31</span>
+                </div>
+                <div data-perfil="f"><svg class="radial-chart" viewBox="-50 0 550 400" role="img" aria-label="Mapa radial de los 6 sistemas; el centro representa cercanía a la mediana poblacional y el borde, mayor distancia"><circle cx="210" cy="200" r="27.6" class="radial-ring"/><text x="214" y="183.4" class="radial-ring-label">10</text><circle cx="210" cy="200" r="55.2" class="radial-ring"/><text x="214" y="155.8" class="radial-ring-label">20</text><circle cx="210" cy="200" r="82.8" class="radial-ring"/><text x="214" y="128.2" class="radial-ring-label">30</text><circle cx="210" cy="200" r="110.4" class="radial-ring"/><text x="214" y="100.6" class="radial-ring-label">40</text><circle cx="210" cy="200" r="138.0" class="radial-ring"/><text x="214" y="73.0" class="radial-ring-label">50</text><line x1="210" y1="200" x2="210.0" y2="62.0" class="radial-spoke"/><line x1="210" y1="200" x2="329.5" y2="131.0" class="radial-spoke"/><line x1="210" y1="200" x2="329.5" y2="269.0" class="radial-spoke"/><line x1="210" y1="200" x2="210.0" y2="338.0" class="radial-spoke"/><line x1="210" y1="200" x2="90.5" y2="269.0" class="radial-spoke"/><line x1="210" y1="200" x2="90.5" y2="131.0" class="radial-spoke"/><polygon class="radial-shape" points="210.0,139.6 253.6,174.8 246.5,221.1 210.0,246.1 164.9,226.1 152.3,166.7"/><g class="radial-dot outside-target"><circle cx="210.0" cy="139.6" r="8"/><title>Metabólico: 21,9 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="253.6" cy="174.8" r="8"/><title>Inmune e inflamatorio: 18,2 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="246.5" cy="221.1" r="8"/><title>Hematológico: 15,3 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="210.0" cy="246.1" r="8"/><title>Renal: 16,7 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="164.9" cy="226.1" r="8"/><title>Hepático: 18,9 puntos percentiles de la mediana</title></g><g class="radial-dot outside-target"><circle cx="152.3" cy="166.7" r="8"/><title>Cardiometabólico: 24,1 puntos percentiles de la mediana</title></g><text x="210.0" y="32.0" text-anchor="middle" class="radial-label outside-target"><tspan x="210.0" dy="0">Metabólico</tspan><tspan x="210.0" dy="15" class="radial-label-value">21,9 pp</tspan></text><text x="355.5" y="116.0" text-anchor="start" class="radial-label within"><tspan x="355.5" dy="0">Inmune e inflamatorio</tspan><tspan x="355.5" dy="15" class="radial-label-value">18,2 pp</tspan></text><text x="355.5" y="284.0" text-anchor="start" class="radial-label within"><tspan x="355.5" dy="0">Hematológico</tspan><tspan x="355.5" dy="15" class="radial-label-value">15,3 pp</tspan></text><text x="210.0" y="368.0" text-anchor="middle" class="radial-label within"><tspan x="210.0" dy="0">Renal</tspan><tspan x="210.0" dy="15" class="radial-label-value">16,7 pp</tspan></text><text x="64.5" y="284.0" text-anchor="end" class="radial-label within"><tspan x="64.5" dy="0">Hepático</tspan><tspan x="64.5" dy="15" class="radial-label-value">18,9 pp</tspan></text><text x="64.5" y="116.0" text-anchor="end" class="radial-label outside-target"><tspan x="64.5" dy="0">Cardiometabólico</tspan><tspan x="64.5" dy="15" class="radial-label-value">24,1 pp</tspan></text><circle cx="210" cy="200" r="5" class="radial-core"/><g class="axis-index"><text x="210.0" y="41.0" text-anchor="middle">1</text><text x="355.5" y="125.0" text-anchor="middle">2</text><text x="355.5" y="293.0" text-anchor="middle">3</text><text x="210.0" y="377.0" text-anchor="middle">4</text><text x="64.5" y="293.0" text-anchor="middle">5</text><text x="64.5" y="125.0" text-anchor="middle">6</text></g></svg>
+                  <ol class="axis-key">
+                    <li>Metabólico <b>21,9 pp</b></li>
+                    <li>Inmune e inflamatorio <b>18,2 pp</b></li>
+                    <li>Hematológico <b>15,3 pp</b></li>
+                    <li>Renal <b>16,7 pp</b></li>
+                    <li>Hepático <b>18,9 pp</b></li>
+                    <li>Cardiometabólico <b>24,1 pp</b></li>
+                  </ol>
+                <details class="chart-data radial-values">
+                  <summary>Distancia por sistema (pp)</summary>
+                  <table aria-label="Distancia por sistema (pp)"><tbody>
+                  <tr><th scope="row">Metabólico</th><td>21,9 pp</td></tr>
+                  <tr><th scope="row">Inmune e inflamatorio</th><td>18,2 pp</td></tr>
+                  <tr><th scope="row">Hematológico</th><td>15,3 pp</td></tr>
+                  <tr><th scope="row">Renal</th><td>16,7 pp</td></tr>
+                  <tr><th scope="row">Hepático</th><td>18,9 pp</td></tr>
+                  <tr><th scope="row">Cardiometabólico</th><td>24,1 pp</td></tr>
+                  </tbody></table>
+                </details></div>
+                <div data-perfil="m" hidden><svg class="radial-chart" viewBox="-50 0 550 400" role="img" aria-label="Mapa radial de los 6 sistemas del perfil de ejemplo de Fernando; el centro representa cercanía a la mediana poblacional y el borde, mayor distancia"><circle cx="210" cy="200" r="27.6" class="radial-ring"/><text x="214" y="169.8" class="radial-ring-label">10</text><circle cx="210" cy="200" r="55.2" class="radial-ring"/><text x="214" y="142.2" class="radial-ring-label">20</text><circle cx="210" cy="200" r="82.8" class="radial-ring"/><text x="214" y="114.6" class="radial-ring-label">30</text><circle cx="210" cy="200" r="110.4" class="radial-ring"/><text x="214" y="87.0" class="radial-ring-label">40</text><circle cx="210" cy="200" r="138.0" class="radial-ring"/><text x="214" y="59.4" class="radial-ring-label">50</text><line x1="210" y1="200" x2="210.0" y2="62.0" class="radial-spoke"/><line x1="210" y1="200" x2="329.5" y2="131.0" class="radial-spoke"/><line x1="210" y1="200" x2="329.5" y2="269.0" class="radial-spoke"/><line x1="210" y1="200" x2="210.0" y2="338.0" class="radial-spoke"/><line x1="210" y1="200" x2="90.5" y2="269.0" class="radial-spoke"/><line x1="210" y1="200" x2="90.5" y2="131.0" class="radial-spoke"/><polygon class="radial-shape" points="210.0,159.2 249.0,177.5 275.5,237.8 210.0,233.4 163.4,226.9 156.0,168.8"/><g class="radial-dot within"><circle cx="210.0" cy="159.2" r="8"/><title>Metabólico: 14,8 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="249.0" cy="177.5" r="8"/><title>Inmune e inflamatorio: 16,3 puntos percentiles de la mediana</title></g><g class="radial-dot outside-target"><circle cx="275.5" cy="237.8" r="8"/><title>Hematológico: 27,4 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="210.0" cy="233.4" r="8"/><title>Renal: 12,1 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="163.4" cy="226.9" r="8"/><title>Hepático: 19,5 puntos percentiles de la mediana</title></g><g class="radial-dot outside-target"><circle cx="156.0" cy="168.8" r="8"/><title>Cardiometabólico: 22,6 puntos percentiles de la mediana</title></g><text x="210.0" y="32.0" text-anchor="middle" class="radial-label within"><tspan x="210.0" dy="0">Metabólico</tspan><tspan x="210.0" dy="15" class="radial-label-value">14,8 pp</tspan></text><text x="355.5" y="116.0" text-anchor="start" class="radial-label within"><tspan x="355.5" dy="0">Inmune e inflamatorio</tspan><tspan x="355.5" dy="15" class="radial-label-value">16,3 pp</tspan></text><text x="355.5" y="284.0" text-anchor="start" class="radial-label outside-target"><tspan x="355.5" dy="0">Hematológico</tspan><tspan x="355.5" dy="15" class="radial-label-value">27,4 pp</tspan></text><text x="210.0" y="368.0" text-anchor="middle" class="radial-label within"><tspan x="210.0" dy="0">Renal</tspan><tspan x="210.0" dy="15" class="radial-label-value">12,1 pp</tspan></text><text x="64.5" y="284.0" text-anchor="end" class="radial-label within"><tspan x="64.5" dy="0">Hepático</tspan><tspan x="64.5" dy="15" class="radial-label-value">19,5 pp</tspan></text><text x="64.5" y="116.0" text-anchor="end" class="radial-label outside-target"><tspan x="64.5" dy="0">Cardiometabólico</tspan><tspan x="64.5" dy="15" class="radial-label-value">22,6 pp</tspan></text><circle cx="210" cy="200" r="5" class="radial-core"/><g class="axis-index"><text x="210.0" y="41.0" text-anchor="middle">1</text><text x="355.5" y="125.0" text-anchor="middle">2</text><text x="355.5" y="293.0" text-anchor="middle">3</text><text x="210.0" y="377.0" text-anchor="middle">4</text><text x="64.5" y="293.0" text-anchor="middle">5</text><text x="64.5" y="125.0" text-anchor="middle">6</text></g></svg>
+                  <ol class="axis-key">
+                    <li>Metabólico <b>14,8 pp</b></li>
+                    <li>Inmune e inflamatorio <b>16,3 pp</b></li>
+                    <li>Hematológico <b>27,4 pp</b></li>
+                    <li>Renal <b>12,1 pp</b></li>
+                    <li>Hepático <b>19,5 pp</b></li>
+                    <li>Cardiometabólico <b>22,6 pp</b></li>
+                  </ol>
+                <details class="chart-data radial-values">
+                  <summary>Distancia por sistema (pp)</summary>
+                  <table aria-label="Distancia por sistema (pp)"><tbody>
+                  <tr><th scope="row">Metabólico</th><td>14,8 pp</td></tr>
+                  <tr><th scope="row">Inmune e inflamatorio</th><td>16,3 pp</td></tr>
+                  <tr><th scope="row">Hematológico</th><td>27,4 pp</td></tr>
+                  <tr><th scope="row">Renal</th><td>12,1 pp</td></tr>
+                  <tr><th scope="row">Hepático</th><td>19,5 pp</td></tr>
+                  <tr><th scope="row">Cardiometabólico</th><td>22,6 pp</td></tr>
+                  </tbody></table>
+                </details></div>
+                <p class="panel-note" data-perfil="f">El sistema cardiometabólico es el que más se aparta de la mediana de su grupo. La distancia a la mediana no mide el riesgo.</p>
+                <p class="panel-note" data-perfil="m" hidden>El sistema hematológico es el que más se aparta, lo que va en línea con su hemoglobina en el percentil 12. La distancia a la mediana no mide el riesgo.</p>
+              </div>
+
+              <div class="panel-view" id="viewEdad" role="tabpanel" aria-labelledby="tabEdad" tabindex="0" hidden>
+                <div class="panel-context">
+                  <span class="is-lead"><span data-perfil="f">Emilia</span><span data-perfil="m" hidden>Fernando</span></span>
+                  <span>Edad cronológica: <b data-perfil="f">51 años</b><b data-perfil="m" hidden>52 años</b></span><span>2 relojes de ejemplo</span>
+                </div>
+
+                <div class="panel-clocks" data-perfil="f">
+                  <div class="panel-clock">
+                    <span class="micro-label">CHRONA BLOOD AGE</span>
+                    <span class="clock-what">Edad que reflejan tus exámenes de sangre</span>
+                    <div class="clock-gauge is-age-635">
+                      <div class="clock-inner"><strong>63,5</strong><small>años</small></div>
+                    </div>
+                    <p class="clock-delta is-up"><b>+12,5 años</b> sobre su edad (51)</p>
+                    <em>Error absoluto medio del modelo · 8,8 años</em>
+                  </div>
+                  <div class="panel-clock is-chile">
+                    <span class="micro-label">CHRONA AGE · CHILE</span>
+                    <span class="clock-what">Edad de riesgo, calibrada con población chilena</span>
+                    <div class="clock-gauge is-age-539">
+                      <div class="clock-inner"><strong>53,9</strong><small>años</small></div>
+                    </div>
+                    <p class="clock-delta is-up"><b>+2,9 años</b> sobre su edad (51)</p>
+                    <em>Referencia: población chilena</em>
+                  </div>
+                </div>
+
+                <div class="panel-clocks" data-perfil="m" hidden>
+                  <div class="panel-clock">
+                    <span class="micro-label">CHRONA BLOOD AGE</span>
+                    <span class="clock-what">Edad que reflejan tus exámenes de sangre</span>
+                    <div class="clock-gauge is-age-498">
+                      <div class="clock-inner"><strong>49,8</strong><small>años</small></div>
+                    </div>
+                    <p class="clock-delta is-down"><b>−2,2 años</b> bajo su edad (52)</p>
+                    <em>Error absoluto medio del modelo · 8,8 años</em>
+                  </div>
+                  <div class="panel-clock is-chile is-unavailable">
+                    <span class="micro-label">CHRONA AGE · CHILE</span>
+                    <span class="clock-what">Edad de riesgo, calibrada con población chilena</span>
+                    <div class="clock-gauge is-empty">
+                      <div class="clock-inner"><strong>—</strong><small>sin cálculo</small></div>
+                    </div>
+                    <p class="clock-delta">No se calcula: falta un biomarcador</p>
+                    <em>Falta la GGT</em>
+                  </div>
+                </div>
+
+                <p class="panel-note" data-perfil="f">Los dos números no coinciden, y eso es esperable: cada método responde una pregunta distinta y tiene su propio error. Por eso se muestran aparte y nunca se promedian.</p>
+                <p class="panel-note" data-perfil="m" hidden>Chrona Age no se calcula porque falta un biomarcador que necesita, y CHRONA nunca inventa valores faltantes. CHRONA Blood Age sí se calcula.</p>
+              </div>
+              <div class="panel-view" id="viewBiomarcadores" role="tabpanel" aria-labelledby="tabBiomarcadores" tabindex="0" hidden>
+                <div class="panel-context">
+                  <span class="is-lead"><span data-perfil="f">Emilia · 51 años</span><span data-perfil="m" hidden>Fernando · 52 años</span></span>
+                  <span><span data-perfil="f">Referencia femenina</span><span data-perfil="m" hidden>Referencia masculina</span></span>
+                  <span>50–59 años</span>
+                </div>
+
+                <div class="panel-title">
+                  <div>
+                    <span class="micro-label">HEMOGLOBINA</span>
+                    <div class="panel-figure"><strong>13,8</strong><span>g/dL</span></div>
+                  </div>
+                  <span class="data-badge is-optimal" data-perfil="f">Banda central</span>
+                  <span class="data-badge is-warn" data-perfil="m" hidden>Bajo la banda</span>
+                </div>
+
+                <div data-perfil="f">
+                  <div class="distribution-curve optimal curve-hemoglobina-f5059" aria-hidden="true"><div class="curve-plot"><svg class="curve-svg" viewBox="0 0 100 46" preserveAspectRatio="none" focusable="false"><path class="curve-fill" fill="url(#distCurveArea)" d="M 0.00 46.00 C 1.81 44.80, 5.98 42.23, 10.87 38.80 C 15.76 35.37, 23.55 29.23, 29.35 25.43 C 35.14 21.63, 40.40 19.24, 45.65 16.00 C 50.91 12.76, 55.98 4.43, 60.87 6.00 C 65.76 7.57, 69.93 20.26, 75.00 25.43 C 80.07 30.60, 87.14 33.57, 91.30 37.00 C 95.47 40.43, 98.55 44.50, 100.00 46.00 L 100 46 L 0 46 Z"/><path class="curve-stroke" fill="none" stroke="url(#distCurveLine)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M 0.00 46.00 C 1.81 44.80, 5.98 42.23, 10.87 38.80 C 15.76 35.37, 23.55 29.23, 29.35 25.43 C 35.14 21.63, 40.40 19.24, 45.65 16.00 C 50.91 12.76, 55.98 4.43, 60.87 6.00 C 65.76 7.57, 69.93 20.26, 75.00 25.43 C 80.07 30.60, 87.14 33.57, 91.30 37.00 C 95.47 40.43, 98.55 44.50, 100.00 46.00"/></svg><span class="curve-band"></span><i class="curve-anchor a1"></i><i class="curve-anchor a2"></i><i class="curve-anchor a3"></i><i class="curve-anchor a4 is-median"></i><i class="curve-anchor a5"></i><i class="curve-anchor a6"></i><i class="curve-anchor a7"></i><b class="curve-marker optimal"><span>P58</span></b></div><div class="curve-axis" aria-hidden="true"><span class="a1">P2,5</span><span class="a2">P10</span><span class="a3">P25</span><span class="a4">P50</span><span class="a5">P75</span><span class="a6">P90</span><span class="a7">P97,5</span></div></div>
+                  <p class="band-note">Banda central · el 50 % de las mujeres de 50 a 59 años</p>
+                </div>
+
+                <div data-perfil="m" hidden>
+                  <div class="distribution-curve suboptimal curve-hemoglobina-m5059" aria-hidden="true"><div class="curve-plot"><svg class="curve-svg" viewBox="0 0 100 46" preserveAspectRatio="none" focusable="false"><path class="curve-fill" fill="url(#distCurveArea)" d="M 0.00 46.00 C 1.81 44.80, 5.98 42.23, 10.87 38.80 C 15.76 35.37, 23.55 29.23, 29.35 25.43 C 35.14 21.63, 40.40 19.24, 45.65 16.00 C 50.91 12.76, 55.98 4.43, 60.87 6.00 C 65.76 7.57, 69.93 20.26, 75.00 25.43 C 80.07 30.60, 87.14 33.57, 91.30 37.00 C 95.47 40.43, 98.55 44.50, 100.00 46.00 L 100 46 L 0 46 Z"/><path class="curve-stroke" fill="none" stroke="url(#distCurveLine)" stroke-width="2.2" stroke-linecap="round" vector-effect="non-scaling-stroke" d="M 0.00 46.00 C 1.81 44.80, 5.98 42.23, 10.87 38.80 C 15.76 35.37, 23.55 29.23, 29.35 25.43 C 35.14 21.63, 40.40 19.24, 45.65 16.00 C 50.91 12.76, 55.98 4.43, 60.87 6.00 C 65.76 7.57, 69.93 20.26, 75.00 25.43 C 80.07 30.60, 87.14 33.57, 91.30 37.00 C 95.47 40.43, 98.55 44.50, 100.00 46.00"/></svg><span class="curve-band"></span><i class="curve-anchor a1"></i><i class="curve-anchor a2"></i><i class="curve-anchor a3"></i><i class="curve-anchor a4 is-median"></i><i class="curve-anchor a5"></i><i class="curve-anchor a6"></i><i class="curve-anchor a7"></i><b class="curve-marker suboptimal is-edge-low"><span>P12</span></b></div><div class="curve-axis" aria-hidden="true"><span class="a1">P2,5</span><span class="a2">P10</span><span class="a3">P25</span><span class="a4">P50</span><span class="a5">P75</span><span class="a6">P90</span><span class="a7">P97,5</span></div></div>
+                  <p class="band-note">Banda central · el 50 % de los hombres de 50 a 59 años</p>
+                </div>
+
+                <p class="panel-note panel-note-swap" data-perfil="f">Emilia está en el percentil 58. Con la referencia masculina, el mismo valor queda en el percentil 12.</p>
+                <p class="panel-note panel-note-swap" data-perfil="m" hidden>Fernando está en el percentil 12. Con la referencia femenina, el mismo valor queda en el percentil 58.</p>
+              </div>
+              <div class="panel-view" id="viewPrioridad" role="tabpanel" aria-labelledby="tabPrioridad" tabindex="0" hidden>
+                <div class="panel-context">
+                  <span class="is-lead"><span data-perfil="f">Emilia · 51 años</span><span data-perfil="m" hidden>Fernando · 52 años</span></span>
+                  <span>Ordenado por distancia a la mediana</span>
+                </div>
+
+                <div class="prio-block">
+                  <span class="micro-label">QUÉ CONVERSAR CON TU MÉDICO</span>
+                  <ul class="prio-list is-talk">
+                    <li data-perfil="f"><b>Sistema cardiometabólico.</b> Es el que más se aparta de la mediana de su grupo, 24,1 puntos percentiles. Vale la pena abrir qué biomarcadores lo explican.</li>
+                    <li data-perfil="f"><b>El LDL bajó de 188 a 128 en once meses</b> y entró a la banda central. Confirmar si conviene sostener lo que se está haciendo.</li>
+                    <li data-perfil="m" hidden><b>Hemoglobina en el percentil 12.</b> Queda bajo la banda central de los hombres de su edad, y el sistema hematológico es el más alejado del conjunto.</li>
+                    <li data-perfil="m" hidden><b>Los triglicéridos subieron de 112 a 193</b> en once meses y salieron de la banda de referencia. Es el cambio más marcado del perfil.</li>
+                    <li data-perfil="m" hidden><b>Faltan 2 de 31 biomarcadores, entre ellos la GGT.</b> Vale la pena preguntar si conviene incluirlos en el próximo examen.</li>
+                  </ul>
+                </div>
+
+                <div class="prio-block">
+                  <span class="micro-label">HÁBITOS QUE PUEDES AJUSTAR</span>
+                  <ul class="prio-list is-habit">
+                    <li>Sueño y actividad física regulares son los dos factores con más respaldo en la literatura para varios de los biomarcadores de este perfil.</li>
+                    <li>Repetir los mismos exámenes en el mismo laboratorio hace que la trayectoria sea comparable.</li>
+                    <li>Registrar medicamentos y suplementos que ya se toman evita leer un valor fuera de contexto.</li>
+                  </ul>
+                </div>
+
+                <p class="panel-note">CHRONA ordena por distancia a la mediana. No indica tratamientos ni establece causas. Qué hacer con cada punto se decide en la consulta.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+        </div>
+        <p class="tiny-note session-note">Perfiles de ejemplo. En la plataforma, el análisis parte de tu propio informe y cada valor se confirma antes de calcular.</p>
+      </div>
+    </section>
+
+    <section class="section" id="biomarcadores" aria-labelledby="biomarcadoresTitle">
+      <div class="wrap">
+        <div class="section-split">
+          <div class="split-copy" data-reveal>
+            <span class="eyebrow">BIOMARCADORES</span>
+            <h2 id="biomarcadoresTitle">Tus exámenes de rutina, <em class="accent-orange">leídos en contexto.</em></h2>
+            <ul class="reloj-facts">
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M7 3h10M8.5 3v14.5a3.5 3.5 0 0 0 7 0V3M8.5 11h7M13 7h2.5"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">QUÉ ES</span>
+                  <h3>31 biomarcadores en contexto</h3>
+                  <p>La lectura de 31 biomarcadores de tus exámenes de rutina, cada uno ubicado entre personas de tu mismo sexo y edad.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M2 20h20M2 17c6 0 5-13 10-13s4 13 10 13M16.125 10.5V20"/>
+                    <circle cx="16.125" cy="10.5" r="1.6" fill="currentColor" stroke="none"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">PARA QUÉ SIRVE</span>
+                  <h3>Ver qué se aleja del centro</h3>
+                  <p>Ver de un vistazo qué valores están en el centro de tu grupo y cuáles se alejan, con el rango de tu laboratorio al lado.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8ZM14 2v6h6"/>
+                    <path d="M12 18v-8m-3 3 3-3 3 3"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">CÓMO USARLO</span>
+                  <h3>Sube, confirma y explora</h3>
+                  <p>Abre un resultado de ejemplo para ver su posición en el grupo, la unidad y las fuentes de referencia disponibles.</p>
+                </div>
+              </li>
+            </ul>
+            <dl class="bio-stats">
+              <div><dt>31</dt><dd>biomarcadores de rutina</dd></div>
+              <div><dt>+5</dt><dd>de tiroides y micronutrientes</dd></div>
+              <div><dt>2</dt><dd>referencias poblacionales: ENS Chile y NHANES</dd></div>
+            </dl>
+            <div class="persistent-note">
+              <span aria-hidden="true">i</span>
+              <p>El percentil describe una posición poblacional por edad y sexo. No es un intervalo clínico ni una recomendación, y P50 es la mediana, no un objetivo.</p>
+            </div>
+          </div>
+
+          <article class="bio-card bio-explore surface" aria-label="Explorador de biomarcadores por sistema" data-reveal>
+            <header class="bx-head">
+              <span class="micro-label">Ejemplo · Hemoglobina</span>
+              <p>Así se ve un biomarcador en la plataforma: su curva por edad y sexo, y qué significa.</p>
+            </header>
+            <div class="bio-detail" id="bioDetail" aria-live="polite">
+              <div id="bioDetailHead"></div>
+              <figure class="bx-chart">
+                <figcaption class="bx-chart-head">
+                  <span class="bx-label">Distribución de referencia</span>
+                  <span class="bx-controls">
+                    <span class="bx-seg" role="group" aria-label="Sexo de la referencia"><button type="button" data-sex="f" aria-pressed="true">Mujer</button><button type="button" data-sex="m" aria-pressed="false">Hombre</button></span>
+                    <label class="bx-age"><span class="bx-age-label">Edad</span><select id="bxAge" aria-label="Rango de edad de la referencia"></select></label>
+                  </span>
+                </figcaption>
+                <svg class="bx-svg" id="bxSvg" viewBox="0 0 600 214" role="img" aria-label="Distribución de referencia del biomarcador"></svg>
+                <p class="bx-chart-meta" id="bxMeta"></p>
+              </figure>
+              <div id="bioDetailBody"></div>
+            </div>
+          </article>
+          <script type="application/json" id="bioRef">{"hemoglobin":{"f|20–29":[[10.9,12.2,12.8,13.5,14.2,14.8,15.2],419,"ENS 2016-2017","Solo mujeres de 15 a 49 años fueron medidas (examen M1)."],"f|30–39":[[11.1,12.2,12.9,13.5,14.1,14.7,15.2],471,"ENS 2016-2017","Solo mujeres de 15 a 49 años fueron medidas (examen M1)."],"f|40–49":[[11.0,12.2,12.9,13.5,14.2,14.9,15.7],511,"ENS 2016-2017","Solo mujeres de 15 a 49 años fueron medidas (examen M1)."],"f|50–59":[[11.1,12.1,12.8,13.6,14.2,14.9,15.7],2867,"NHANES 2005-2018",""],"f|60–69":[[10.9,11.9,12.7,13.4,14.1,14.8,15.6],2970,"NHANES 2005-2018",""],"f|70+":[[10.4,11.6,12.4,13.3,14.1,14.7,15.6],3016,"NHANES 2005-2018",""],"m|20–29":[[13.3,14.1,14.7,15.4,16.0,16.6,17.3],2829,"NHANES 2005-2018",""],"m|30–39":[[13.2,14.0,14.6,15.3,16.0,16.6,17.3],2874,"NHANES 2005-2018",""],"m|40–49":[[12.8,13.7,14.5,15.1,15.8,16.5,17.3],2821,"NHANES 2005-2018",""],"m|50–59":[[12.1,13.5,14.3,15.0,15.8,16.4,17.3],2797,"NHANES 2005-2018",""],"m|60–69":[[11.4,12.9,13.9,14.7,15.5,16.2,17.1],2974,"NHANES 2005-2018",""],"m|70+":[[10.6,12.2,13.2,14.3,15.2,16.1,17.0],2998,"NHANES 2005-2018",""]}}</script>
+          <script type="application/json" id="bioData">{"bm": {"hemoglobin": {"l": "Hemoglobina", "u": "g/dL", "s": ["hematological"], "x": true, "w": "Es la proteína que va dentro de los glóbulos rojos, se une al oxígeno y lo lleva a los tejidos.", "y": "Es el marcador más usado del hemograma para describir el transporte de oxígeno.", "c": "Se interpreta junto a eritrocitos, hematocrito, VCM y RDW."}}, "sys": {"metabolic": "Metabólico", "immune_inflammatory": "Inmune e inflamatorio", "hematological": "Hematológico", "renal": "Renal", "hepatic": "Hepático", "cardiometabolic": "Cardiometabólico"}, "first": "hemoglobin", "groups": [{"id": "hematological", "l": "Hematológico", "d": "", "k": ["hemoglobin"]}], "firstSys": "hematological"}</script>
+        </div>
+
+        <div class="level-legend" data-reveal>
+          <h3>Cómo se clasifica cada valor</h3>
+          <ul>
+            <li class="optimal"><i aria-hidden="true"></i><b>50 % central</b><small>Entre P25 y P75: la mitad central de las personas de tu edad y sexo.</small></li>
+            <li class="suboptimal"><i aria-hidden="true"></i><b>Fuera del 50 % central</b><small>Fuera de P25–P75, pero dentro de la banda de referencia P2,5–P97,5.</small></li>
+            <li class="outrange"><i aria-hidden="true"></i><b>Fuera de rango</b><small>Fuera de P2,5–P97,5, los extremos medidos de la referencia.</small></li>
+          </ul>
+          <p class="tiny-note">Son posiciones dentro de una distribución poblacional, no categorías clínicas. Ninguna es un óptimo, y estar fuera del 50 % central no significa que algo esté mal.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="section section-alt" id="sistemas" aria-labelledby="sistemasTitle">
+      <div class="wrap">
+        <div class="section-split">
+          <div class="split-copy" data-reveal>
+            <span class="eyebrow">ANÁLISIS DE SISTEMAS</span>
+            <h2 id="sistemasTitle">Tu cuerpo, <em>en seis sistemas.</em></h2>
+            <ul class="reloj-facts">
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3l8 4.5v9L12 21l-8-4.5v-9ZM12 3v18M4 7.5l16 9M4 16.5l16-9"/>
+                    <circle cx="12" cy="3" r="1.6" fill="currentColor" stroke="none"/>
+                    <circle cx="20" cy="7.5" r="1.6" fill="currentColor" stroke="none"/>
+                    <circle cx="20" cy="16.5" r="1.6" fill="currentColor" stroke="none"/>
+                    <circle cx="12" cy="21" r="1.6" fill="currentColor" stroke="none"/>
+                    <circle cx="4" cy="16.5" r="1.6" fill="currentColor" stroke="none"/>
+                    <circle cx="4" cy="7.5" r="1.6" fill="currentColor" stroke="none"/>
+                    <circle cx="12" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">QUÉ ES</span>
+                  <h3>Seis sistemas, un mapa</h3>
+                  <p>Un mapa que agrupa tus biomarcadores en seis sistemas: metabólico, cardiometabólico, inmune e inflamatorio, hematológico, renal y hepático.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="9.5"/>
+                    <circle cx="12" cy="12" r="5.5"/>
+                    <circle cx="12" cy="12" r="1.5"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">PARA QUÉ SIRVE</span>
+                  <h3>Saber dónde mirar primero</h3>
+                  <p>Saber qué área se aparta más de la mediana de tu grupo sin perderte entre 31 números.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <circle cx="10.5" cy="10.5" r="7.5"/>
+                    <path d="M16 16l5 5"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">CÓMO USARLO</span>
+                  <h3>Parte por el punto más lejano</h3>
+                  <p>Fíjate en el punto más lejos del centro y ábrelo para ver qué biomarcadores explican esa distancia.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="persistent-note">
+              <span aria-hidden="true">i</span>
+              <p>No es un puntaje de riesgo, ni de severidad, ni una nota de salud. No establece causas ni indica ninguna conducta.</p>
+            </div>
+          </div>
+
+          <div class="split-visual" data-reveal>
+            <section class="radial-panel surface" aria-labelledby="radialTitle">
+              <h3 id="radialTitle" class="micro-label">Ejemplo · Distancia a la mediana</h3>
+              <div class="radial-wrap">
+                <svg class="radial-chart" viewBox="-50 0 550 400" role="img" aria-label="Mapa radial de los 6 sistemas de un perfil de ejemplo; el centro representa cercanía a la mediana poblacional y el borde, mayor distancia"><circle cx="210" cy="200" r="27.6" class="radial-ring"/><text x="214" y="183.4" class="radial-ring-label">10</text><circle cx="210" cy="200" r="55.2" class="radial-ring"/><text x="214" y="155.8" class="radial-ring-label">20</text><circle cx="210" cy="200" r="82.8" class="radial-ring"/><text x="214" y="128.2" class="radial-ring-label">30</text><circle cx="210" cy="200" r="110.4" class="radial-ring"/><text x="214" y="100.6" class="radial-ring-label">40</text><circle cx="210" cy="200" r="138.0" class="radial-ring"/><text x="214" y="73.0" class="radial-ring-label">50</text><line x1="210" y1="200" x2="210.0" y2="62.0" class="radial-spoke"/><line x1="210" y1="200" x2="329.5" y2="131.0" class="radial-spoke"/><line x1="210" y1="200" x2="329.5" y2="269.0" class="radial-spoke"/><line x1="210" y1="200" x2="210.0" y2="338.0" class="radial-spoke"/><line x1="210" y1="200" x2="90.5" y2="269.0" class="radial-spoke"/><line x1="210" y1="200" x2="90.5" y2="131.0" class="radial-spoke"/><polygon class="radial-shape" points="210.0,139.6 253.6,174.8 246.5,221.1 210.0,246.1 164.9,226.1 152.3,166.7"/><g class="radial-dot outside-target"><circle cx="210.0" cy="139.6" r="8"/><title>Metabólico: 21,9 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="253.6" cy="174.8" r="8"/><title>Inmune e inflamatorio: 18,2 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="246.5" cy="221.1" r="8"/><title>Hematológico: 15,3 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="210.0" cy="246.1" r="8"/><title>Renal: 16,7 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="164.9" cy="226.1" r="8"/><title>Hepático: 18,9 puntos percentiles de la mediana</title></g><g class="radial-dot outside-target"><circle cx="152.3" cy="166.7" r="8"/><title>Cardiometabólico: 24,1 puntos percentiles de la mediana</title></g><text x="210.0" y="32.0" text-anchor="middle" class="radial-label outside-target"><tspan x="210.0" dy="0">Metabólico</tspan><tspan x="210.0" dy="15" class="radial-label-value">21,9 pp</tspan></text><text x="355.5" y="116.0" text-anchor="start" class="radial-label within"><tspan x="355.5" dy="0">Inmune e inflamatorio</tspan><tspan x="355.5" dy="15" class="radial-label-value">18,2 pp</tspan></text><text x="355.5" y="284.0" text-anchor="start" class="radial-label within"><tspan x="355.5" dy="0">Hematológico</tspan><tspan x="355.5" dy="15" class="radial-label-value">15,3 pp</tspan></text><text x="210.0" y="368.0" text-anchor="middle" class="radial-label within"><tspan x="210.0" dy="0">Renal</tspan><tspan x="210.0" dy="15" class="radial-label-value">16,7 pp</tspan></text><text x="64.5" y="284.0" text-anchor="end" class="radial-label within"><tspan x="64.5" dy="0">Hepático</tspan><tspan x="64.5" dy="15" class="radial-label-value">18,9 pp</tspan></text><text x="64.5" y="116.0" text-anchor="end" class="radial-label outside-target"><tspan x="64.5" dy="0">Cardiometabólico</tspan><tspan x="64.5" dy="15" class="radial-label-value">24,1 pp</tspan></text><circle cx="210" cy="200" r="5" class="radial-core"/><g class="axis-index"><text x="210.0" y="41.0" text-anchor="middle">1</text><text x="355.5" y="125.0" text-anchor="middle">2</text><text x="355.5" y="293.0" text-anchor="middle">3</text><text x="210.0" y="377.0" text-anchor="middle">4</text><text x="64.5" y="293.0" text-anchor="middle">5</text><text x="64.5" y="125.0" text-anchor="middle">6</text></g></svg>
+                  <ol class="axis-key">
+                    <li>Metabólico <b>21,9 pp</b></li>
+                    <li>Inmune e inflamatorio <b>18,2 pp</b></li>
+                    <li>Hematológico <b>15,3 pp</b></li>
+                    <li>Renal <b>16,7 pp</b></li>
+                    <li>Hepático <b>18,9 pp</b></li>
+                    <li>Cardiometabólico <b>24,1 pp</b></li>
+                  </ol>
+                <details class="chart-data radial-values">
+                  <summary>Distancia por sistema (pp)</summary>
+                  <table aria-label="Distancia por sistema (pp)"><tbody>
+                  <tr><th scope="row">Metabólico</th><td>21,9 pp</td></tr>
+                  <tr><th scope="row">Inmune e inflamatorio</th><td>18,2 pp</td></tr>
+                  <tr><th scope="row">Hematológico</th><td>15,3 pp</td></tr>
+                  <tr><th scope="row">Renal</th><td>16,7 pp</td></tr>
+                  <tr><th scope="row">Hepático</th><td>18,9 pp</td></tr>
+                  <tr><th scope="row">Cardiometabólico</th><td>24,1 pp</td></tr>
+                  </tbody></table>
+                </details>
+                <ul class="radial-legend">
+                  <li class="within"><i></i>Dentro de la referencia del ejemplo</li>
+                  <li class="outside-target"><i></i>Fuera del criterio de referencia del ejemplo</li>
+                </ul>
+              </div>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section" id="trayectoria" aria-labelledby="trayectoriaTitle">
+      <div class="wrap">
+        <div class="section-split is-reversed">
+          <div class="split-copy" data-reveal>
+            <span class="eyebrow">TRAYECTORIA</span>
+            <h2 id="trayectoriaTitle">Mira cómo avanzas, <em>examen a examen.</em></h2>
+            <ul class="reloj-facts">
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <rect x="3" y="5" width="18" height="16" rx="2"/>
+                    <path d="M7 3v4m10-4v4M3 10h18M7 14h1m3.5 0h1m3.5 0h1M7 17h1m3.5 0h1"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">QUÉ ES</span>
+                  <h3>Tu historial, examen a examen</h3>
+                  <p>Tus exámenes ordenados en el tiempo, con la banda de tu grupo fija como referencia.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M3 3v18h18M6 15l5-6 4 3 6-7"/>
+                    <circle cx="6" cy="15" r="1.6" fill="currentColor" stroke="none"/>
+                    <circle cx="11" cy="9" r="1.6" fill="currentColor" stroke="none"/>
+                    <circle cx="15" cy="12" r="1.6" fill="currentColor" stroke="none"/>
+                    <circle cx="21" cy="5" r="1.6" fill="currentColor" stroke="none"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">PARA QUÉ SIRVE</span>
+                  <h3>Ver hacia dónde se mueve un valor</h3>
+                  <p>Ver si un valor se acerca o se aleja del centro de tu grupo entre un examen y otro.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M12 3 2 8l10 5 10-5ZM2 12l10 5 10-5M2 16l10 5 10-5"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">CÓMO USARLO</span>
+                  <h3>Más exámenes, más claridad</h3>
+                  <p>Cada examen que subes queda en tu historial. Con varias mediciones ves la línea de tu evolución, sin proyecciones hacia el futuro.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="persistent-note">
+              <span aria-hidden="true">!</span>
+              <p>La trayectoria describe lo ya observado. No es una proyección hacia el futuro ni una estimación de lo que ocurrirá si no cambias nada.</p>
+            </div>
+          </div>
+          <div class="split-visual" data-reveal>
+            <section class="trend-panel surface" aria-labelledby="trendTitle">
+              <header class="radial-head">
+                <span class="eyebrow">EJEMPLO · LDL EN EL TIEMPO</span>
+                <h3 id="trendTitle">Cuatro mediciones de LDL</h3>
+                <p>Mujer de 45 años · mg/dL</p>
+              </header>
+              <div class="history-chart"><svg class="trend-chart" viewBox="0 0 760 320" role="img" aria-label="LDL en 4 mediciones, de 12 ago 2025 a 14 jul 2026: 188, 168, 141 y 128 mg/dL"><rect class="trend-band-wide" x="62" y="70.1" width="668" height="193.9"/><line class="trend-limit" x1="62" y1="70.1" x2="730" y2="70.1"/><text class="trend-limit-label" x="730" y="64.1" text-anchor="end">P97,5</text><rect class="trend-band-optimal" x="62" y="157.0" width="668" height="76.1"/><text class="trend-band-label" x="71" y="172.0">Banda · P25–P75</text><line class="trend-median" x1="62" y1="196.8" x2="730" y2="196.8"/><text class="trend-median-label" x="730" y="190.8" text-anchor="end">P50</text><g class="trend-date-group"><line class="trend-guide" x1="62.0" y1="30" x2="62.0" y2="264"/><text class="trend-date" x="62.0" y="288" text-anchor="start">12 ago 2025</text></g><g class="trend-date-group"><line class="trend-guide" x1="298.5" y1="30" x2="298.5" y2="264"/><text class="trend-date" x="298.5" y="288" text-anchor="middle">9 dic 2025</text></g><g class="trend-date-group"><line class="trend-guide" x1="493.3" y1="30" x2="493.3" y2="264"/><text class="trend-date" x="493.3" y="288" text-anchor="middle">17 mar 2026</text></g><g class="trend-date-group"><line class="trend-guide" x1="730.0" y1="30" x2="730.0" y2="264"/><text class="trend-date" x="730.0" y="288" text-anchor="end">14 jul 2026</text></g><line class="trend-axis" x1="62" y1="264" x2="730" y2="264"/><text class="trend-tick" x="52" y="268.0" text-anchor="end">75,9</text><text class="trend-tick" x="52" y="151.0" text-anchor="end">140,5</text><text class="trend-tick" x="52" y="34.0" text-anchor="end">205,1</text><polyline class="trend-line" points="62.0,61.0 298.5,97.2 493.3,146.1 730.0,169.6"/><g class="trend-point outrange"><circle class="trend-point-halo" cx="62.0" cy="61.0" r="11"/><circle cx="62.0" cy="61.0" r="6.5"/><text class="trend-value" x="74" y="43.0" text-anchor="start">188</text><title>12 ago 2025: 188 mg/dL · Fuera de Rango</title></g><g class="trend-point suboptimal"><circle class="trend-point-halo" cx="298.5" cy="97.2" r="11"/><circle cx="298.5" cy="97.2" r="6.5"/><text class="trend-value" x="298.5" y="79.2" text-anchor="middle">168</text><title>9 dic 2025: 168 mg/dL · Fuera de la banda central</title></g><g class="trend-point suboptimal"><circle class="trend-point-halo" cx="493.3" cy="146.1" r="11"/><circle cx="493.3" cy="146.1" r="6.5"/><text class="trend-value" x="493.3" y="128.1" text-anchor="middle">141</text><title>17 mar 2026: 141 mg/dL · Fuera de la banda central</title></g><g class="trend-point optimal"><circle class="trend-point-halo" cx="730.0" cy="169.6" r="11"/><circle cx="730.0" cy="169.6" r="6.5"/><text class="trend-value" x="718" y="151.6" text-anchor="end">128</text><title>14 jul 2026: 128 mg/dL · Dentro de la banda central</title></g><text class="trend-unit" x="52" y="13" text-anchor="end">mg/dL</text></svg>
+                <details class="chart-data">
+                  <summary>Detalle de las mediciones</summary>
+                  <table aria-label="Detalle de las mediciones"><tbody>
+                  <tr><th scope="row">12 ago 2025</th><td>188 mg/dL · Fuera de Rango</td></tr>
+                  <tr><th scope="row">9 dic 2025</th><td>168 mg/dL · Fuera de la banda central</td></tr>
+                  <tr><th scope="row">17 mar 2026</th><td>141 mg/dL · Fuera de la banda central</td></tr>
+                  <tr><th scope="row">14 jul 2026</th><td>128 mg/dL · Dentro de la banda central</td></tr>
+                  </tbody></table>
+                </details></div>
+              <p class="series">188 → 168 → 141 → 128 mg/dL</p>
+              <ul class="trend-legend">
+                <li class="optimal"><i></i>En la banda central</li>
+                <li class="suboptimal"><i></i>Fuera de la banda central</li>
+                <li class="outrange"><i></i>Fuera de rango</li>
+              </ul>
+            </section>
+          </div>
+        </div>
+      </div>
+    </section>
+    <section class="section reloj-light" id="reloj" aria-labelledby="relojTitle">
+      <div class="wrap">
+        <div class="section-split">
+          <div class="split-visual" data-reveal>
+            <section class="reloj-panel surface" aria-label="Ejemplo con dos relojes biológicos">
+              <header class="radial-head">
+                <span class="eyebrow">EJEMPLO · MUJER DE 51 AÑOS</span>
+              </header>
+              <div class="signals-grid is-two">
+          <article class="signal-card signal-chrona">
+            <header>
+              <span class="method-tag is-innovation">Exámenes de sangre</span>
+              <h3>CHRONA Blood Age</h3>
+              <p>Comparado con personas de todas las edades</p>
+            </header>
+            <p class="signal-question"><b>Qué edad indica:</b> la edad que reflejan tus exámenes de sangre, comparada con personas de todas las edades.</p>
+            <div class="signal-result">
+              <div class="clock-gauge is-age-635">
+                <div class="clock-inner"><strong>63,5</strong><small>años</small></div>
+              </div>
+              <div class="age-compare" aria-label="Edad cronológica 51 años; este reloj estima 63,5 años, 12,5 años más">
+                <span><small>Edad</small><b>51</b></span><i aria-hidden="true">→</i><span><small>Este reloj estima</small><b>63,5</b></span><span class="delta is-up">+12,5 años</span>
+              </div>
+              <div class="error-visual" role="group" aria-label="Error absoluto medio del método en la evaluación interna de CHRONA Blood Age">
+                <span>Error absoluto medio</span>
+                <strong>8,8 años</strong>
+              </div>
+            </div>
+            <footer>Esta cifra resume el error del modelo en una evaluación interna con 8.392 personas. El error de una estimación individual puede ser distinto.</footer>
+          </article>
+
+          <article class="signal-card signal-chronaage">
+            <header>
+              <span class="method-tag is-chile">Población chilena</span>
+              <h3>Chrona Age</h3>
+              <p>Calibrado con la ENS de Chile</p>
+            </header>
+            <p class="signal-question"><b>Qué edad indica:</b> la edad a la que corresponde tu nivel de riesgo, calibrada con la población chilena.</p>
+            <div class="signal-result">
+              <div class="clock-gauge is-age-539">
+                <div class="clock-inner"><strong>53,9</strong><small>años</small></div>
+              </div>
+              <div class="age-compare" aria-label="Edad cronológica 51 años; este reloj estima 53,9 años de riesgo, 2,9 años más">
+                <span><small>Edad</small><b>51</b></span><i aria-hidden="true">→</i><span><small>Edad de riesgo</small><b>53,9</b></span><span class="delta is-up">+2,9 años</span>
+              </div>
+              <div class="error-visual" role="group" aria-label="Chrona Age usa como referencia la Encuesta Nacional de Salud de Chile">
+                <span>Referencia</span>
+                <strong>Encuesta Nacional de Salud</strong>
+              </div>
+            </div>
+            <footer>Se calcula solo con datos completos: CHRONA nunca inventa valores faltantes. Si falta alguno, te dice cuál.</footer>
+          </article>
+              </div>
+              <p class="tiny-note separation-note">Los dos números responden preguntas distintas y <b>nunca se promedian ni se combinan en una sola cifra</b>.</p>
+            </section>
+          </div>
+          <div class="split-copy" data-reveal>
+            <span class="eyebrow">RELOJ BIOLÓGICO</span>
+            <h2 id="relojTitle">Dos ejemplos, <em>dos preguntas.</em></h2>
+            <ul class="reloj-facts">
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                    <path d="M8 3C6 6 2 10.5 2 14a6 6 0 0 0 12 0C14 10.5 10 6 8 3Z"/>
+                    <path d="M18.5 7C17 9.5 15 12 15 14a3.5 3.5 0 0 0 7 0c0-2-2-4.5-3.5-7Z"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">QUÉ ES</span>
+                  <h3>Dos lecturas complementarias</h3>
+                  <p>Uno lee tu sangre comparándola con personas de todas las edades; el otro está calibrado con la población chilena.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                    <circle cx="12" cy="12" r="10"/>
+                    <path d="m17 7-3 7-7 3 3-7Z"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">PARA QUÉ SIRVE</span>
+                  <h3>Sumar contexto, sin mezclar métodos</h3>
+                  <p>La demo incluye estos dos métodos y Clinical PhenoAge. Puedes revisar sus datos, fuentes y limitaciones por separado.</p>
+                </div>
+              </li>
+              <li>
+                <span class="fact-tile" aria-hidden="true">
+                  <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linejoin="round">
+                    <path d="M3 7a2 2 0 0 1 2-2h3V4a2.5 2.5 0 0 1 5 0v1h3a2 2 0 0 1 2 2v3h1a2.5 2.5 0 0 1 0 5h-1v4a2 2 0 0 1-2 2h-3v-1a2.5 2.5 0 0 0-5 0v1H5a2 2 0 0 1-2-2v-4h1a2.5 2.5 0 0 0 0-5H3Z"/>
+                  </svg>
+                </span>
+                <div>
+                  <span class="fact-label">CÓMO USARLO</span>
+                  <h3>Se calcula según tus datos</h3>
+                  <p>Cada reloj necesita biomarcadores específicos. CHRONA solo calcula con datos completos y te avisa si falta alguno.</p>
+                </div>
+              </li>
+            </ul>
+            <div class="persistent-note">
+              <span aria-hidden="true">!</span>
+              <p>Son estimaciones de investigación. Consulta los alcances de cada método en <a href="/demo/">la demo</a>.</p>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+
+    <section class="section publicos-dark" id="publicos" aria-labelledby="publicosTitle">
+      <div class="wrap">
+        <header class="section-heading" data-reveal>
+          <span class="eyebrow">PARA QUIÉN</span>
+          <h2 id="publicosTitle">¿Cómo puedes <em>usar CHRONA?</em></h2>
+          <figure class="arbol-card is-abstract is-bleed" id="arbol">
+            <div class="arbol-art">
+              <canvas id="arbolCanvas" width="1000" height="780" role="img" aria-label="Ilustración abstracta de un árbol de luz."></canvas>
+            </div>
+          </figure>
+        </header>
+        <div class="audience-grid">
+          <details id="pacientes" open>
+            <summary>Para pacientes</summary>
+            <p>Explora los resultados ficticios de Carolina y compara distintas fechas. Prueba cómo preparar una ficha para la consulta.</p>
+            <p class="honest-line">No entrega diagnósticos, no indica tratamientos y no reemplaza a tu profesional de salud.</p>
+          </details>
+          <details id="profesionales">
+            <summary>Para profesionales de salud</summary>
+            <p>La ficha reúne resultados, referencias del laboratorio, cambios entre fechas y preguntas que la persona elige compartir.</p>
+            <p class="honest-line">La beta permite mostrar o descargar la ficha. No hay una bandeja profesional y un PDF descargado queda fuera de la aplicación.</p>
+          </details>
+          <details id="clinicas">
+            <summary>Para clínicas</summary>
+            <p>Estamos explorando cómo podría un equipo revisar un historial con permiso de la persona.</p>
+            <p class="honest-line">En esta etapa solo están disponibles las vistas individuales de prueba.</p>
+          </details>
+          <details id="laboratorios">
+            <summary>Para laboratorios</summary>
+            <p>La beta permite revisar la lectura de informes de ejemplo y corregir los datos antes de confirmarlos.</p>
+            <p class="honest-line">La conexión directa con los sistemas de un laboratorio queda fuera de esta versión.</p>
+          </details>
+          <details id="empresas">
+            <summary>Para empresas</summary>
+            <p>La demo permite explorar cómo se preparan los resultados para una consulta.</p>
+            <p class="honest-line">La beta no incluye cuentas de empresa ni acceso a los resultados de un equipo.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+    <section class="section philosophy trust-band" id="filosofia" aria-labelledby="filosofiaTitle">
+      <div class="wrap">
+        <div class="philo-grid">
+          <div class="philo-main" data-reveal>
+            <span class="eyebrow">NUESTRA FILOSOFÍA</span>
+            <h2 id="filosofiaTitle">Entender tu salud <em class="accent-orange">no debería ser un privilegio.</em></h2>
+            <p class="philo-statement">Las decisiones siguen siendo tuyas, <em>pero esta vez las tomas con consciencia.</em></p>
+          </div>
+          <figure class="founder-note" data-reveal>
+            <blockquote class="founder-bubble">
+              <p>Durante años, tus exámenes han hablado un idioma que no era el tuyo. En CHRONA creemos que el conocimiento sobre tu propio cuerpo te pertenece. Por eso traducimos tus resultados en información clara, comparada con personas como tú y pensada desde nuestra realidad.</p>
+              <p>Queremos democratizar el entendimiento de la salud para que cada persona llegue a su consulta informada, haga las preguntas acertadas y sea dueña de su propio destino.</p>
+            </blockquote>
+            <figcaption class="founder-sig">
+              <span class="founder-photo"><img src="assets/equipo/sinay-vicencio.jpg?v=3" alt="Sinay Vicencio" width="320" height="320" loading="lazy" decoding="async"><span class="founder-initials" aria-hidden="true">SV</span></span>
+              <span class="founder-name"><b>Sinay Vicencio</b><small>Bioquímico<br>PhD (c) en Fisiología<br>Cofundadora y CEO de CHRONA</small></span>
+            </figcaption>
+          </figure>
+        </div>
+        <ul class="pillars">
+          <li class="pillar" data-reveal>
+            <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M4 16a12 12 0 1 0 24 0 12 12 0 1 0-24 0M16 1v7m0 16v7M1 16h7m16 0h7M12 16a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg></span>
+            <span class="pillar-kicker">01 · Personalizado</span>
+            <h3>Resultados hechos a tu medida</h3>
+            <p>No te comparamos con un promedio general. Cada biomarcador se compara con personas de tu mismo sexo y rango de edad, para mostrarte dónde estás respecto de gente como tú.</p>
+            <ul class="pillar-chips" aria-label="Con qué se compara cada resultado"><li>Sexo</li><li>Rango de edad</li><li>Tu percentil</li></ul>
+            <p class="pillar-tag">Precisión a tu medida.</p>
+          </li>
+          <li class="pillar" data-reveal>
+            <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 30S5 19 5 13a11 11 0 1 1 22 0c0 6-11 17-11 17ZM12 13a4 4 0 1 0 8 0 4 4 0 1 0-8 0"/></svg></span>
+            <span class="pillar-kicker">02 · Chile</span>
+            <h3>Biología con identidad local</h3>
+            <p>La mayoría de las plataformas de salud usa referencias extranjeras. CHRONA usa datos de la Encuesta Nacional de Salud de Chile donde existen y está construyendo una referencia poblacional chilena. Siempre te mostramos qué referencia usamos.</p>
+            <ul class="pillar-chips" aria-label="Referencias poblacionales"><li>ENS Chile</li><li>Fuente siempre visible</li></ul>
+            <p class="pillar-tag">Pioneros en salud local.</p>
+          </li>
+          <li class="pillar" data-reveal>
+            <span class="pillar-icon" aria-hidden="true"><svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M16 2 4 7v8q0 10 12 15 12-5 12-15V7ZM10 16l4 4 8-9"/></svg></span>
+            <span class="pillar-kicker">03 · Privacidad</span>
+            <h3>Tú eliges qué guardar</h3>
+            <p>Puedes probar la lectura sin guardar el historial. En la cuenta de prueba también puedes activar una copia cifrada en este navegador.</p>
+            <ul class="pillar-chips" aria-label="Tus derechos"><li>Acceder</li><li>Corregir</li><li>Eliminar</li></ul>
+            <p class="pillar-tag"><a href="privacidad.html">Cómo funciona la privacidad</a></p>
+          </li>
+        </ul>
+      </div>
+    </section>
+  <section class="section datos-section" id="datos" aria-labelledby="datosTitle">
+    <div class="wrap">
+      <div class="datos-grid">
+        <header class="datos-head" data-reveal>
+          <span class="eyebrow">TUS DATOS</span>
+          <h2 id="datosTitle">Qué guardas y <em>qué compartes.</em></h2>
+          <p>Usa solo datos ficticios en esta beta privada. La demo se puede recorrer sin crear una cuenta.</p>
+          <ul class="datos-promise">
+            <li>El servidor privado procesa los exámenes de prueba.</li>
+            <li>El historial es temporal hasta que actives el guardado local.</li>
+            <li>Puedes llevarte una copia cifrada de los resultados confirmados.</li>
+          </ul>
+        </header>
+
+        <div class="datos-cards">
+          <article class="datos-card" data-reveal>
+            <span class="datos-tag">Cuenta de prueba</span>
+            <h3>En tu navegador</h3>
+            <p>Los resultados se mantienen en la pestaña. Si activas el historial cifrado, necesitarás una clave distinta de la contraseña de acceso.</p>
+            <p>Tu respaldo .chrona incluye las tomas confirmadas y las notas que elegiste guardar. Conserva su clave por separado.</p>
+          </article>
+
+          <article class="datos-card is-research" data-reveal>
+            <span class="datos-tag">Para la consulta</span>
+            <h3>Antes de compartir</h3>
+            <p>Revisa la vista previa y elige qué incluir. La ficha con datos reducidos omite el nombre, el centro, el método, las fechas exactas y las preguntas.</p>
+            <p><b>El PDF se descarga sin cifrar.</b> Todavía contiene resultados personales, incluso en la versión reducida.</p>
+            <p>Los archivos que descargues quedan bajo tu control. Eliminar una cuenta no retira los documentos que ya compartiste.</p>
+            <p><a href="privacidad.html">Ver el alcance de la beta</a></p>
+          </article>
+        </div>
+      </div>
+
+      <div class="datos-rights" data-reveal>
+        <h3>Información sobre la <a href="https://www.bcn.cl/leychile/navegar?f=2026-12-01&amp;i=1209272" rel="noopener noreferrer" target="_blank">Ley 21.719</a></h3>
+        <ul>
+          <li><b>Acceso</b><span>Saber qué datos tuyos tenemos.</span></li>
+          <li><b>Rectificación</b><span>Corregir lo que esté mal.</span></li>
+          <li><b>Supresión</b><span>Pedir que los eliminemos.</span></li>
+          <li><b>Oposición</b><span>Negarte a un uso específico.</span></li>
+          <li><b>Portabilidad</b><span>Llevarte tus datos.</span></li>
+          <li><b>Bloqueo</b><span>Suspender su tratamiento.</span></li>
+        </ul>
+      </div>
+    </div>
+  </section>
+  <section class="section alianzas-section" id="alianzas" aria-labelledby="alianzasTitle">
+    <div class="wrap">
+      <header class="section-heading alianzas-head" data-reveal>
+        <h2 id="alianzasTitle">Alianzas</h2>
+      </header>
+
+      <ul class="alianzas-row is-single" data-reveal>
+        <li class="alianza">
+          <figure>
+            <figcaption>
+              <b>Women in AI</b>
+            </figcaption>
+          </figure>
+        </li>
+      </ul>
+    </div>
+  </section>
+  <section class="section contact-section" id="contacto" aria-labelledby="contactoTitle">
+    <div class="wrap">
+      <div class="contact-card" data-reveal>
+        <div class="contact-copy">
+          <span class="eyebrow">LISTA DE ESPERA</span>
+          <h2 id="contactoTitle">Avísame cuando <em class="accent-orange">CHRONA abra.</em></h2>
+          <p>La lista de espera está pensada para enviarte un aviso cuando la plataforma abra. Mientras tanto puedes recorrer la demo sin registrarte.</p>
+          <ul class="contact-points">
+            <li>Un solo aviso de apertura.</li>
+            <li>Sin boletines ni publicidad.</li>
+            <li>La demo está disponible en la red privada.</li>
+          </ul>
+        </div>
+        <div class="surface signup">
+          <h3>Lista de espera</h3>
+          <p id="waitlistPreview" role="status">En esta vista previa la lista aún no recibe inscripciones. Puedes <a href="/demo/">explorar la demo</a> sin dejar tu correo.</p>
+          <form class="contact-form"
+                action="https://docs.google.com/forms/d/e/PEGAR_ID_DEL_FORMULARIO/formResponse"
+                method="post"
+                target="hiddenFormTarget"
+                id="waitlistForm">
+            <div class="field">
+              <label for="correo">Tu correo</label>
+              <input disabled type="email" id="correo" name="PEGAR_ENTRY_CORREO" required autocomplete="email" placeholder="nombre@correo.cl" inputmode="email">
+            </div>
+            <div class="field">
+              <label for="perfil">Me sumo como</label>
+              <select disabled id="perfil" name="PEGAR_ENTRY_PERFIL" required>
+                <option value="" disabled selected>Elige una opción</option>
+                <option>Persona que quiere entender sus exámenes</option>
+                <option>Profesional de salud</option>
+                <option>Clínica</option>
+                <option>Laboratorio</option>
+                <option>Empresa</option>
+              </select>
+            </div>
+            <div class="field field-check">
+              <input disabled type="checkbox" id="consentimiento" name="PEGAR_ENTRY_CONSENTIMIENTO" value="Acepto" required>
+              <label for="consentimiento">Acepto que CHRONA guarde mi correo para avisarme cuando la plataforma esté disponible, según las <a href="privacidad.html">políticas de privacidad</a>.</label>
+            </div>
+            <button disabled class="button primary" type="submit">Sumarme a la lista <span aria-hidden="true">→</span></button>
+            <p class="form-status" id="formStatus" role="status" aria-live="polite"></p>
+            <p class="form-fineprint">Este formulario solo solicita correo, perfil y autorización para el aviso. Nunca adjuntes exámenes.</p>
+          </form>
+        </div>
+      </div>
+    </div>
+  </section>
+  </main>
+  <!-- Destino del POST del formulario. Evita que el navegador salga de la
+       página hacia la pantalla de confirmación de Google. -->
+  <iframe name="hiddenFormTarget" id="hiddenFormTarget" title="Destino oculto del formulario" aria-hidden="true" tabindex="-1" hidden></iframe>
+
+  <footer class="site-footer">
+    <div class="wrap footer-inner">
+      <div class="footer-brand">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/brand/chrona-logo-mark.png?v=20261213" alt="" width="256" height="256" decoding="async" loading="lazy"></span>
+        <div>
+          <strong>CHRONA</strong>
+          <p>Plataforma educativa investigacional de salud preventiva. No entrega diagnósticos ni indica tratamientos.</p>
+        </div>
+      </div>
+
+      <nav class="footer-nav" aria-label="Pie de página">
+        <a href="#filosofia">Filosofía</a>
+        <a href="#como-funciona">Cómo funciona</a>
+        <a href="#tu-sesion">Tu sesión</a>
+        <a href="#biomarcadores">Biomarcadores</a>
+        <a href="#sistemas">Sistemas</a>
+        <a href="#trayectoria">Trayectoria</a>
+        <a href="#reloj">Reloj Biológico</a>
+        <a href="#publicos">Para quién</a>
+        <a href="#datos">Tus datos</a>
+        <a href="#alianzas">Alianzas</a>
+        <a href="privacidad.html">Políticas de privacidad</a>
+      </nav>
+
+      <p class="footer-legal">CHRONA es una plataforma educativa investigacional. La información que entrega describe la posición de tus resultados dentro de una distribución poblacional y no constituye un acto médico. Consulta siempre a tu profesional de salud.</p>
+    </div>
+  </footer>
+  <div class="mascot" data-mascot>
+    <div id="mascotPanel" role="dialog" aria-label="Asistente de CHRONA" hidden>
+      <div class="mascot-head">
+        <span class="neb-orb is-mini"><canvas class="neb-canvas neb-mini" width="96" height="96"></canvas>
+        <svg class="neb-face" viewBox="0 0 64 64" aria-hidden="true">
+          <g class="mascot-eyes">
+            <ellipse cx="25" cy="31" rx="4.4" ry="5.4" fill="#fff"/>
+            <ellipse cx="39" cy="31" rx="4.4" ry="5.4" fill="#fff"/>
+            <g class="mascot-pupils">
+              <ellipse cx="25.4" cy="31.4" rx="2.3" ry="3" fill="#0b1030"/>
+              <ellipse cx="38.6" cy="31.4" rx="2.3" ry="3" fill="#0b1030"/>
+              <circle cx="26.3" cy="30" r=".8" fill="#fff"/><circle cx="39.5" cy="30" r=".8" fill="#fff"/>
+            </g>
+          </g>
+          <path d="M29 39.5Q32 42 35 39.5" stroke="#9ff3ea" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        </svg></span>
+        <div><strong>Chroni</strong><small>Asistente virtual de CHRONA</small></div>
+        <button type="button" class="mascot-close" aria-label="Cerrar el asistente">×</button>
+      </div>
+      <div class="mascot-chat">
+        <ol class="mascot-messages" aria-live="polite" aria-label="Conversación"></ol>
+        <div class="mascot-chips" role="group" aria-label="Preguntas sugeridas"></div>
+      </div>
+      <form class="mascot-form" novalidate>
+        <input type="text" name="q" maxlength="200" autocomplete="off" placeholder="Escribe tu pregunta…" aria-label="Escribe tu pregunta al asistente">
+        <button type="submit" aria-label="Enviar pregunta"><span aria-hidden="true">↑</span></button>
+      </form>
+      <p class="mascot-note">Chroni responde preguntas generales sobre CHRONA, exámenes de rutina y biomarcadores. No diagnostica ni reemplaza a tu profesional de salud.</p>
+    </div>
+    <div class="mascot-hint" hidden>
+      <button type="button" class="mascot-prompt" aria-controls="mascotPanel"></button>
+      <button type="button" class="mascot-close" aria-label="Cerrar pista">×</button>
+    </div>
+    <button type="button" class="mascot-btn" aria-expanded="false" aria-controls="mascotPanel" aria-label="Abrir a Chroni, el asistente virtual de CHRONA. También puedes arrastrarlo para moverlo." title="Chroni · arrástrame para moverme">
+      <span class="neb-orb">
+        <canvas class="neb-canvas" width="160" height="160"></canvas><svg class="neb-face" viewBox="0 0 64 64" aria-hidden="true">
+          <g class="mini-eyes">
+            <ellipse cx="25" cy="31" rx="4.4" ry="5.4" fill="#fff"/>
+            <ellipse cx="39" cy="31" rx="4.4" ry="5.4" fill="#fff"/>
+            <g class="mini-pupils">
+              <ellipse cx="25.4" cy="31.4" rx="2.3" ry="3" fill="#0b1030"/>
+              <ellipse cx="38.6" cy="31.4" rx="2.3" ry="3" fill="#0b1030"/>
+              <circle cx="26.3" cy="30" r=".8" fill="#fff"/><circle cx="39.5" cy="30" r=".8" fill="#fff"/>
+            </g>
+          </g>
+          <path d="M29 39.5Q32 42 35 39.5" stroke="#9ff3ea" stroke-width="1.6" stroke-linecap="round" fill="none"/>
+        </svg>
+      </span>
+    </button>
+  </div>
+</body>
+</html>

@@ -1,0 +1,36 @@
+/* A personal document with a short reading path and optional preparation. */
+.document-brand #consultationPersonName { margin: .25rem 0 0; font-size: clamp(1.25rem, 1rem + .5vw, 1.625rem); line-height: 1.3; letter-spacing: -.025em; overflow-wrap: anywhere; }
+.document-brand .document-mark { flex-shrink: 0; }
+.summary-highlights > .highlight-list > li { justify-content: space-between; align-items: baseline; gap: .75rem 1.5rem; padding-block: 1rem; }
+.summary-highlights > .highlight-list > li > div { display: grid; gap: .35rem; min-width: 0; }
+.summary-highlights > .highlight-list > li > div > span { font-size: .875rem; color: var(--muted); }
+.summary-highlights > .highlight-list > li > b { font-size: 1.125rem; font-weight: 600; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.summary-highlights > .highlight-list > li > b > span { font-size: .875rem; font-weight: 400; }
+.summary-population-notes, .summary-question-editor { border-bottom: 1px solid var(--line); }
+.summary-population-notes > summary, .summary-question-editor > summary { min-height: 56px; padding-block: .875rem; font-size: .875rem; }
+.summary-population-notes > div { padding-bottom: 1rem; }
+.summary-population-notes > div > p { color: var(--muted); font-size: .875rem; max-width: 70ch; }
+.summary-question-editor { margin-top: 1rem; }
+.summary-question-editor > summary { display: flex; align-items: center; flex-wrap: wrap; gap: .25rem .75rem; }
+.summary-question-editor > summary > small { font-size: .75rem; font-weight: 400; color: var(--muted); margin-left: auto; }
+.summary-question-editor > div { padding-bottom: 1.25rem; }
+.summary-question-editor fieldset { min-width: 0; border: 0; padding: 0; margin: 1.5rem 0; }
+.summary-question-editor legend, .summary-question-editor form > label { font-size: .875rem; font-weight: 600; margin-bottom: .75rem; }
+.summary-question-option { display: flex; align-items: flex-start; gap: .75rem; padding: .875rem 0; border-bottom: 1px solid var(--line); cursor: pointer; font-size: .875rem; font-weight: 400; line-height: 1.7; }
+.summary-question-option input { flex: 0 0 20px; width: 20px; min-height: 20px; height: 20px; margin: .15rem 0 0; accent-color: var(--accent); }
+.summary-question-option > span { min-width: 0; overflow-wrap: anywhere; }
+.summary-question-option small { display: block; font-size: .75rem; color: var(--muted); }
+.summary-question-editor form { max-width: 70ch; }
+.summary-question-editor form > label { display: block; }
+.summary-question-editor textarea { display: block; width: 100%; min-width: 0; padding: .875rem; font: inherit; resize: vertical; }
+.summary-question-editor form > div { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem 1rem; margin-top: .75rem; }
+.summary-question-editor form > div p { margin: 0; }
+.summary-questions #consultationQuestionsEmpty { font-size: .875rem; color: var(--muted); }
+.summary-questions .question-list li { overflow-wrap: anywhere; }
+@media print {
+  .summary-population-notes > summary { font-size: 10pt; min-height: 0; padding-block: 3mm; }
+  .summary-population-notes > summary::after { display: none; }
+  .summary-population-notes > div > p, .summary-population-notes .highlight-list li > span { font-size: 9pt; }
+  .summary-highlights > .highlight-list > li { break-inside: avoid; padding-block: 2mm; }
+  .summary-population-notes .highlight-list li, .summary-questions .question-list li { break-inside: avoid; }
+}

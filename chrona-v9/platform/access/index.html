@@ -1,0 +1,52 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fa">
+  <title>Iniciar sesión · CHRONA</title>
+  <script src="/app/ui/theme.js?v=4d8e61af545c"></script>
+  <script src="/app/ui/accessibility.js?v=0f2a5d0d9b2c"></script>
+  <link rel="icon" href="/app/assets/brand/chrona-logo-mark.png?v=6f1b67098ec1">
+  <link rel="stylesheet" href="/access/styles.css?v=593f9593ceeb">
+  <script src="/access/access.js?v=19742a6ecfcf" defer></script>
+  <link rel="stylesheet" href="/app/ui/chrona-v3.css?v=a6e14dd1959c">
+  <script defer src="/app/ui/brand-art.js?v=40a61a99ee48"></script>
+</head>
+<body class="entry-page">
+  <a class="skip-link" href="#accessTitle">Saltar al acceso</a>
+  <header class="access-header">
+    <a class="access-brand" id="publicHome" href="/"><img src="/app/assets/brand/chrona-logo-mark.png?v=6f1b67098ec1" width="72" height="72" alt=""><strong>CHRONA</strong></a>
+    <div class="access-tools"><button class="icon-button" type="button" data-accessibility-open hidden aria-label="Abrir accesibilidad"><svg class="ui-icon" aria-hidden="true"><use href="/app/ui/icons.svg?v=6af35d762a31#accessibility"></use></svg></button><button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Cambiar apariencia"><span class="theme-toggle-icons" aria-hidden="true"><span data-theme-icon="light"><svg class="ui-icon"><use href="/app/ui/icons.svg?v=6af35d762a31#sun"></use></svg></span><span data-theme-icon="dark"><svg class="ui-icon"><use href="/app/ui/icons.svg?v=6af35d762a31#moon"></use></svg></span></span></button></div>
+  </header>
+  <main class="access-main">
+    <section class="access-intro" aria-labelledby="introTitle"><p class="access-eyebrow">Salud preventiva · Chile</p><h2 id="introTitle">Tus exámenes, <em>en contexto.</em></h2><p>Explora tus resultados, compara fechas y prepara tu próxima consulta.</p><p class="access-scope">CHRONA está en investigación. No realiza diagnósticos ni reemplaza una consulta.</p></section>
+    <section class="access-panel" aria-labelledby="accessTitle" aria-busy="true" id="accessPanel">
+      <div id="accessLoading" role="status">Preparando tu acceso…</div>
+      <div id="accessContent" hidden>
+        <header class="access-heading"><h1 id="accessTitle" tabindex="-1">Tu espacio en CHRONA</h1><p id="accessLead">Inicia sesión para consultar tus exámenes.</p></header>
+        <form id="accountForm" hidden>
+          <div id="nameField" hidden><label for="accountName">Tu nombre</label><input id="accountName" name="name" autocomplete="name" maxlength="80"></div>
+          <div><label for="accountEmail">Correo electrónico</label><input id="accountEmail" name="email" type="email" autocomplete="username" maxlength="254" required></div>
+          <div><label for="accountPassword">Contraseña</label><div class="password-control"><input id="accountPassword" name="password" type="password" autocomplete="current-password" maxlength="128" required><button id="showPassword" type="button" aria-label="Mostrar contraseña" aria-pressed="false">Mostrar</button></div><p id="passwordHelp" class="field-note" hidden>Al menos 15 caracteres. Puedes usar una frase.</p></div>
+          <div id="otpField" hidden><label for="accountOtp">Código de verificación</label>
+            <input id="accountOtp" type="text" name="code" maxlength="40" autocomplete="one-time-code" spellcheck="false" autocapitalize="none" aria-describedby="otpHelp">
+            <small id="otpHelp">Usa los seis dígitos de tu aplicación o un código de recuperación sin usar.</small></div>
+          <p class="access-error" id="formError" role="alert" tabindex="-1"></p>
+          <button class="button button-primary access-submit" id="submitAccount" type="submit">Iniciar sesión <span aria-hidden="true">→</span></button>
+          <p class="account-switch"><span id="switchPrompt">¿Es tu primera vez?</span> <button id="switchMode" type="button">Crear una cuenta</button></p>
+          <p class="access-storage">Versión privada de prueba. Usa datos ficticios y una contraseña exclusiva.</p>
+        </form>
+        <section id="profileAccess" hidden aria-label="Cuenta disponible">
+          <div class="profile-choice"><span class="profile-avatar" aria-hidden="true">CM<img src="/app/assets/people/carolina-munoz.webp?v=80dcc0b8a4c0" width="56" height="56" alt="" loading="lazy" decoding="async"></span><div><strong id="profileName">Carolina Muñoz</strong><span>Tu cuenta en CHRONA</span></div></div>
+          <p class="access-error" id="profileError" role="alert" tabindex="-1"></p>
+          <button class="button button-primary access-submit" type="button" id="enterProfile">Entrar como Carolina <span aria-hidden="true">→</span></button>
+        </section>
+        <a id="alternateAccess" class="alternate-access" href="/demo/">Explorar la demo</a>
+      </div>
+      <p class="access-error" id="connectionError" role="alert" tabindex="-1" hidden>No pudimos preparar el acceso. Recarga la página para volver a intentarlo.</p>
+    </section>
+  </main>
+  <footer class="access-footer"><a id="backHome" href="/">Volver al inicio</a><span>CHRONA</span></footer>
+</body>
+</html>

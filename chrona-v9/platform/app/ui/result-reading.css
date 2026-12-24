@@ -1,0 +1,18 @@
+/* Context belongs to its comparison; walking the list should keep one's place. */
+.result-detail-navigation { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .5rem; padding-bottom: 1rem; margin-bottom: 1.5rem; border-bottom: 1px solid var(--line); }
+.result-detail-navigation .button { min-width: 0; padding: .55rem .65rem; font-size: .8125rem; font-weight: 500; }
+.result-detail-navigation > span { font-size: .75rem; color: var(--muted); font-variant-numeric: tabular-nums; }
+.result-identity .result-collection-date { max-width: 28ch; }
+.comparison-panel-body > .reference-details { border-top: 1px solid var(--line); margin: 1.25rem 0 0; }
+.comparison-panel-body > :is(.reference-details,.laboratory-source-details) > summary { display: flex; align-items: center; min-height: 56px; font-size: .8125rem; }
+.comparison-panel-body > .reference-details > p { font-size: .8125rem; color: var(--muted); }
+.comparison-panel-body > .reference-details .accessible-table-wrap { margin-top: 1rem; }
+.laboratory-source-details { border-top: 1px solid var(--line); margin-top: 1.25rem; }
+.laboratory-source-details dl { display: grid; gap: 1rem; margin: 1rem 0; }
+.laboratory-source-details dl > div { min-width: 0; }
+.laboratory-source-details dt { font-size: .75rem; font-weight: 450; color: var(--muted); }
+.laboratory-source-details dd { margin: .25rem 0 0; font-size: .875rem; line-height: 1.7; overflow-wrap: anywhere; }
+@media(max-width:360px) {
+  .result-detail-navigation .button { padding-inline: .5rem; }
+}
+@media print { .result-detail-navigation { display: none; } }

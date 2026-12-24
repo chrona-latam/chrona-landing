@@ -1,0 +1,27 @@
+/* Identity is personal context, separate from exam values and navigation. */
+.has-account .active-profile { display: none; }
+.has-account .home-heading > div > p { display: block; color: var(--muted); margin-top: .5rem; }
+.has-account .home-heading { margin-bottom: 2rem; }
+.account-menu { position: relative; flex-shrink: 0; }
+.account-menu > summary { display: flex; align-items: center; gap: .55rem; min-height: 44px; padding: 0 .25rem; border-radius: var(--r-sm); color: var(--ink); font-size: .875rem; font-weight: 500; list-style: none; }
+.account-menu > summary::-webkit-details-marker { display: none; }
+.account-menu[open] > summary { margin: 0; }
+.account-avatar { position: relative; display: grid; place-items: center; flex-shrink: 0; width: 38px; height: 38px; background: var(--accent-soft); color: var(--accent); border-radius: 50%; font-size: .8125rem; font-weight: 600; }
+.account-avatar img { position: absolute; inset: 0; display: block; width: 100%; height: 100%; object-fit: cover; border-radius: inherit; }
+.account-menu > summary { transition: background-color 160ms ease-out, box-shadow 160ms ease-out; }
+.account-menu > summary:hover, .account-menu[open] > summary { background: var(--surface-strong); }
+.account-popover { position: absolute; right: 0; top: calc(100% + .75rem); z-index: 60; min-width: 15rem; max-width: calc(100vw - 2rem); padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-card); background: var(--surface); box-shadow: var(--shadow); }
+.account-popover > strong { display: block; font-size: .9375rem; font-weight: 600; padding-bottom: .75rem; border-bottom: 1px solid var(--line); margin-bottom: .5rem; overflow-wrap: anywhere; }
+.account-popover :is(a,button) { display: flex; align-items: center; width: 100%; min-height: 44px; padding: .5rem 0; text-align: start; background: transparent; color: var(--ink); font-size: .875rem; text-decoration: none; }
+.account-popover :is(a,button):hover { color: var(--accent); text-decoration: underline; }
+.legacy-history-notice { padding-top: 1.5rem; margin-top: 1.5rem; border-top: 1px solid var(--line); max-width: 60ch; }
+.legacy-history-notice p { color: var(--muted); font-size: .9375rem; }
+.is-example-demo .demo-exams-action { display: none; }
+@media(max-width:760px) {
+  #accountFirstName { display: none; }
+  .account-menu > summary { width: 44px; padding: 0; justify-content: center; }
+  .account-popover { min-width: min(16rem,calc(100vw - 2rem)); }
+  .has-account .home-heading { margin-bottom: 1.5rem; }
+  .has-account .home-heading > div > p { font-size: .9375rem; }
+}
+@media(max-width:360px) { .has-account .mobile-help { display: none; } }

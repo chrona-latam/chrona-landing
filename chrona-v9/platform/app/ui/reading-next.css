@@ -1,0 +1,217 @@
+/* The exam is the primary workspace. Keep labels, units and sources attached to values. */
+@media screen {
+  :root {
+    --sheet-line: color-mix(in oklch,var(--line) 82%,transparent);
+    --action-bg: color-mix(in oklch,var(--accent) 7%,var(--surface));
+    --ease-reading:cubic-bezier(.22,.76,.32,1);
+  }
+  body {-webkit-font-smoothing:antialiased}
+  :is(h1,h2,h3,h4) {text-wrap:balance}
+  p {text-wrap:pretty}
+  .platform-view,dialog {font-variant-numeric:tabular-nums}
+  #view-inicio .home-heading {margin:0 0 1.7rem}
+  #view-inicio .home-heading h1 {font-size:2.65rem}
+  #view-inicio .home-heading p {font-size:.95rem}
+  .desk-picker {display:flex;align-items:center;gap:.6rem;min-width:0;max-width:100%}
+  #visitPicker {min-width:0;flex:1}
+  #deskTune {border:1px solid var(--line);background:var(--surface);color:var(--ink);width:48px;height:48px;flex-shrink:0;border-radius:16px}
+  #deskTune:hover {background:var(--action-bg);color:var(--accent)}
+  #searchDesk,.topbar .icon-button {min-width:42px;min-height:42px}
+  .topbar-tools {gap:.22rem}
+  .topbar .brand {min-width:0}
+  .exam-spread {padding-block:2rem;box-shadow:0 7px 30px color-mix(in oklch,var(--ink) 2.5%,transparent)}
+  .visit-label {margin-bottom:.75rem;letter-spacing:.09em}
+  .visit-report h2 {font-size:2.15rem}
+  .visit-report .lab-reading {width:100%;margin:.85rem 0 1.4rem}
+  .lab-jump {font-size:.93rem}
+  .desk-flags {display:grid;gap:0;align-items:center}
+  .desk-flags button {display:flex;flex-wrap:wrap;gap:.15rem .75rem;align-items:center;padding:.6rem 0;min-height:46px;border-bottom:1px solid var(--sheet-line);border-radius:0}
+  .desk-flags button span {flex:1;min-width:min(7rem,100%);font-weight:550}
+  .desk-flags strong {color:var(--ink);font-weight:600}
+  .desk-flags small {background:var(--warn-soft);color:var(--warn);border-radius:6px;font-size:.8rem;line-height:1.4;padding:.15rem .5rem}
+  .desk-flags button svg {transform:none}
+  .desk-flags button:hover {text-decoration:none}
+  .desk-flags button:hover span {text-decoration:underline;text-underline-offset:.23em}
+  .visit-chart {display:flex;flex-direction:column;justify-content:center;gap:.6rem}
+  .visit-chart>a {align-self:flex-start}
+  .visit-reference {display:block;font-size:.8rem;color:var(--muted);line-height:1.5;margin-top:1rem;text-align:center}
+  .visit-plot {margin-top:1.35rem;height:8.8rem}
+  .visit-plot button {width:min(22%,5rem)}
+  .visit-plot .visit-value {background:var(--surface);border-radius:4px;padding:.12rem .3rem}
+  .visit-plot.visit-dense {display:flex;flex-wrap:wrap;margin:1rem 0;height:auto;gap:.25rem}
+  .visit-plot.visit-dense :is(svg,.visit-dot){display:none}
+  .visit-plot.visit-dense :is(button,.visit-value,.visit-date){position:static;height:auto;width:auto;transform:none;margin:0;white-space:normal;display:block}
+  .visit-plot.visit-dense button {min-height:44px;padding:.4rem .5rem;flex-grow:1}
+  .visit-plot.visit-dense button[aria-pressed=true]{background:var(--action-bg)}
+  .visit-tools {padding:1.25rem 0;margin-top:.8rem}
+  .visit-tools a {border:none;background:none;padding:1rem;min-height:60px;gap:.85rem}
+  .visit-tools a small {display:none}
+  .visit-tools .tool-symbol {background:var(--surface);color:var(--accent);border:1px solid var(--line)}
+  [data-summary=quick] .exam-spread {grid-template-columns:1fr;max-width:44rem}
+  [data-summary=quick] :is(.visit-chart,.visit-guide) {display:none}
+  [data-summary=quick] #view-inicio.has-report {max-width:44rem;margin:auto}
+  .desk-query,.desk-form>label {display:grid;gap:.45rem;min-width:0;font-size:.94rem;color:var(--ink)}
+  .desk-query input,.desk-form select {width:100%;min-height:46px;font-size:1rem;min-width:0;max-width:100%}
+  .desk-query input {border-radius:14px;padding-inline:1rem}
+  .desk-query {margin-bottom:.9rem}
+  .desk-hits,.desk-book,.desk-form {display:grid;grid-template-columns:minmax(0,1fr)}
+  .desk-book {margin-bottom:1rem}
+  .desk-book summary {padding-block:.8rem;min-height:44px;font-weight:560}
+  .desk-hits button {min-height:52px;display:flex;align-items:center;gap:.7rem;padding:.7rem .65rem;background:none;color:var(--ink);text-align:left;font-weight:550;border-radius:12px}
+  .desk-hits button:hover,.desk-hits button:focus-visible {background:var(--action-bg);color:var(--accent)}
+  .desk-hits button small {margin-left:auto;text-align:right;font-size:.79rem;font-weight:450}
+  .desk-hits button svg {width:1rem}
+  .desk-form {gap:1.05rem}
+  .desk-form .desk-check {display:flex;align-items:flex-start;gap:.8rem;font-weight:500}
+  .desk-form .desk-check input {flex:none;width:20px;height:20px;accent-color:var(--accent);margin-top:2px}
+  #guideDialog .desk-form h3 {margin:.1rem 0 .65rem}
+  .desk-order {display:flex;align-items:center;gap:.22rem;flex-wrap:wrap}
+  .desk-order b {font-weight:540;margin-right:auto}
+  .desk-order button {background:none;color:var(--accent);min-height:44px;font-size:.86rem;padding:0 .5rem}
+  .desk-order button:hover {background:var(--quiet)}
+  .desk-order button:disabled {color:var(--muted);opacity:.55}
+  .desk-submit {display:flex;justify-content:flex-end;padding:.75rem 0}
+  #guideDialog .desk-book details {border-bottom:1px solid var(--sheet-line)}
+  #guideDialog .desk-book summary {cursor:pointer}
+  #guideDialog .desk-book p {font-size:.96rem;margin:.6rem 0 1rem}
+  #guideDialog {scrollbar-gutter:stable}
+  .biomarker-detail .desk-about {font-size:.96rem;line-height:1.55;color:var(--muted);max-width:62ch;margin:.75rem 0 1rem}
+  .desk-change {display:flex;gap:.65rem;justify-content:space-between;align-items:center;flex-wrap:wrap;padding:.9rem 1.15rem;border-radius:15px;background:color-mix(in oklch,var(--inside-soft) 68%,var(--surface));color:var(--teal);font-size:.9rem}
+  .desk-change strong {font-weight:620;font-size:1.03rem}
+  .desk-change small {display:block;margin-top:.25rem;font-size:.84rem;color:var(--muted)}
+  .desk-change svg.mini-trend {width:6.5rem;height:2.6rem;max-width:100%}
+  #biomarkerDetail .desk-no-pair {color:var(--muted);font-size:.85rem}
+  .biomarker-detail .detail-heading {gap:1rem;flex-wrap:wrap}
+  .biomarker-detail .detail-heading h2 {font-weight:580;font-size:1.72rem;letter-spacing:-.035em}
+  .biomarker-detail .detail-heading .micro-label {font-size:.83rem;letter-spacing:0;text-transform:none}
+  .biomarker-detail .comparison-switch {margin-top:.35rem;flex-wrap:wrap;gap:0;border-radius:14px}
+  .comparison-switch button {flex:1 0 auto;min-width:fit-content}
+  .biomarker-detail .comparison-panel-body>.desk-section {font-size:1.08rem;letter-spacing:-.02em;margin:.5rem 0 .7rem;font-weight:610;line-height:1.4}
+  .biomarker-detail .comparison-switch button[aria-pressed=true] {color:var(--accent);font-weight:620;border-radius:11px;box-shadow:0 1px 4px color-mix(in srgb,var(--ink) 5%,transparent)}
+  #biomarkerCards .biomarker-card {border-radius:16px;background:transparent;box-shadow:none;border:1px solid transparent;padding:1rem;position:relative;margin:0}
+  #biomarkerCards .biomarker-card:hover {background:var(--surface)}
+  #biomarkerCards .biomarker-card.is-selected {background:var(--action-bg);border-color:var(--sheet-line)}
+  #biomarkerCards .biomarker-card > header {padding-right:2.3rem;flex-wrap:wrap}
+  #biomarkerCards .biomarker-card > header strong {font-size:1.19rem}
+  #biomarkerCards .biomarker-card .card-source {font-size:.76rem}
+  #biomarkerCards .row-actions {min-height:0;margin:0}
+  #biomarkerCards .row-actions [data-pin] {position:absolute;right:.5rem;top:.45rem}
+  #biomarkerCards .row-actions .mini-trend {position:absolute;right:.7rem;bottom:.6rem;width:3.85rem}
+  #biomarkerCards .card-source {margin-right:4.9rem;min-height:1.45rem}
+  #biomarkerCards .biomarker-card footer svg {display:none}
+  #biomarkerCards .biomarker-card footer {margin:0}
+  #biomarkerCards .biomarker-card .result-position {margin:.35rem 0 0}
+  #biomarkerCards .biomarker-card .lab-reference-line {margin:.35rem 0 0}
+  [data-density=compact] #biomarkerCards .biomarker-card {padding:.75rem}
+  [data-density=compact] #biomarkerCards .biomarker-card :is(.result-position,.card-source,.marker-fullname,.mini-trend){display:none}
+  [data-density=compact] #biomarkerCards .biomarker-card .lab-reference-line {margin:.18rem 0 0;padding-right:2.3rem}
+  @media (min-width:961px) {
+    html:not([data-a11y-text="150"],[data-a11y-text="200"]) .biomarker-browser {position:sticky;top:calc(var(--topbar-h) + 1rem);max-height:calc(100dvh - var(--topbar-h) - 2rem);display:flex;flex-direction:column;min-height:0}
+    .biomarker-browser .biomarker-cards {overflow-y:auto;overscroll-behavior-y:auto;scrollbar-width:thin;padding:.25rem;scroll-padding:10px}
+    .biomarker-browser:has(.result-filter-options[open]) {overflow:auto}
+    .biomarker-browser:has(.result-filter-options[open]) .biomarker-cards {overflow:visible}
+    html:is([data-a11y-text="150"],[data-a11y-text="200"]) .biomarker-browser .biomarker-cards {overflow:visible}
+  }
+  @media(max-width:1100px) {
+    .session-nav a.nav-item {padding-inline:.65rem}
+    .session-nav {gap:.1rem}
+    .topbar {gap:.45rem}
+  }
+  @media(max-width:760px) {
+    .topbar .icon-button {width:40px;height:40px;padding:0;min-width:40px;min-height:40px}
+    .topbar-tools {gap:0}
+    .topbar #accountMenuTrigger {padding:1px 0}
+    #accountMenuTrigger::after {display:none}
+    #view-inicio .home-heading h1 {font-size:2.1rem}
+    #view-inicio .home-heading {gap:1rem;margin-bottom:1.15rem}
+    .home-heading .desk-picker {width:100%}
+    .desk-picker #visitPicker select {width:100%;min-height:46px}
+    #deskTune {height:46px;width:46px}
+    .visit-report h2 {font-size:1.82rem}
+    .visit-report .lab-reading {margin:.6rem 0 .95rem}
+    .desk-flags button {font-size:.86rem;gap:.3rem .55rem}
+    .visit-chart {gap:.35rem}
+    .desk-flags button svg {display:none}
+    .visit-tools {padding:0;margin:1rem 0}
+    .visit-tools a {padding:.5rem .1rem}
+    .visit-report .visit-label {margin-bottom:.65rem}
+    .visit-reference {font-size:.78rem;margin-top:.75rem}
+    .exam-spread {padding-block:1.4rem}
+    .comparison-switch button {font-size:.8rem}
+    .biomarker-card .result-position .position-strip {flex-basis:3.5rem}
+    .desk-hits button {flex-wrap:wrap}
+  }
+  @media(max-width:375px) {
+    .topbar-tools .mobile-help {display:none}
+    .desk-hits button small {width:100%;text-align:left}
+    .desk-hits button svg {display:none}
+    .desk-flags button span {min-width:100%}
+  }
+  @media(min-width:961px) and (max-height:650px) {
+    html:not([data-a11y-text="150"],[data-a11y-text="200"]) .biomarker-browser {position:static;max-height:none}
+    .biomarker-browser .biomarker-cards {overflow:visible}
+  }
+  @media (prefers-reduced-motion:no-preference) {
+    html:not([data-a11y-motion="reduce"]) :is(.desk-hits button,.desk-flags button,#deskTune,.scope-tools button,.reading-actions button,.biomarker-card,.visit-tools a) {transition:background-color 170ms var(--ease-reading),color 170ms var(--ease-reading),scale 150ms var(--ease-reading)}
+    html:not([data-a11y-motion="reduce"]) :is(#deskTune,.scope-tools button,.reading-actions button,.desk-hits button):active {scale:.96}
+  }
+}
+@media screen {
+  .visit-report .lab-reading .desk-flags {display:grid;grid-template-columns:minmax(0,1fr);width:100%;justify-items:stretch}
+  .visit-report .desk-flags button {display:grid;grid-template-columns:minmax(0,1fr) auto auto 1.1rem;text-align:left;width:100%;max-width:none}
+  .visit-report .desk-flags button span {min-width:0}
+  .visit-report .desk-flags button .ui-icon {transform:none}
+  .visit-tools a {align-items:center}
+  .visit-tools a>.ui-icon {margin:0}
+  #biomarkerDetail .range-caption {display:none}
+  @media(max-width:760px){.visit-report .desk-flags button{grid-template-columns:minmax(0,1fr) auto auto}}
+  @media(max-width:365px){.visit-report .desk-flags button{grid-template-columns:minmax(0,1fr) auto;align-items:start}.desk-flags button small {grid-column:2;justify-self:end}}
+  html:is([data-a11y-text="150"],[data-a11y-text="200"]) .visit-report .desk-flags button {display:flex}
+}
+@media screen {
+  html:is([data-a11y-text="150"],[data-a11y-text="200"]) {
+    #deskTune {padding:0}
+    #deskTune .ui-icon {width:23px;height:23px;flex:none}
+    .desk-picker {flex-wrap:wrap}
+    .desk-picker #visitPicker {flex:1 1 15rem;max-width:100%}
+    .desk-picker select {padding-left:46px;padding-right:42px}
+    .desk-picker #visitPicker .ui-icon {width:20px;left:auto;right:12px}
+    .desk-picker #visitPicker .ui-icon:first-child {left:12px;right:auto}
+    #view-inicio .visit-report h2 {font-size:1.26rem;letter-spacing:-.04em;line-height:1.2}
+    .visit-report .desk-flags button {align-items:center}
+    .desk-flags button span {flex-basis:100%}
+    .visit-chart .trend-number small {margin-left:0}
+    .visit-plot {margin:.5rem 0}
+    .bottom-nav a b {font-size:.6rem;letter-spacing:-.015em}
+    .visit-select select {width:100%;font-size:.8rem}
+    .visit-report .visit-meta {display:block}
+    .desk-hits button {flex-wrap:wrap}
+    .desk-hits button small {margin-left:0}
+    .desk-hits button svg {display:none}
+    .comparison-switch button {min-width:0;flex:1 1 8rem}
+  }
+  @media (max-width:480px){
+    html:is([data-a11y-text="150"],[data-a11y-text="200"]) {
+      .platform-shell .main-content {padding-inline:14px}
+      #view-inicio .visit-report,#view-inicio .visit-chart,#view-inicio .visit-guide {padding-inline:14px}
+      #view-inicio .home-heading h1 {font-size:1.45rem}
+      .exam-spread {padding-block:1rem}
+      #guideDialog {padding-inline:14px}
+      .visit-select select {padding-inline:38px}
+      #view-inicio .visit-report h2 {font-size:1.16rem}
+      .visit-plot {grid-template-columns:1fr}
+    }
+  }
+}
+@media screen {html:not([data-a11y-text="200"],[data-a11y-text="150"]) .desk-date-context{display:none}}
+@media screen { #visitPicker .visit-select #visitDate{min-width:0;max-width:100%;width:100%;overflow:hidden;text-overflow:ellipsis} }
+@media screen{
+ #activeExample:not([hidden]){display:flex;align-items:center;justify-content:space-between;gap:1rem;flex-wrap:wrap;padding:.8rem 0 1rem;border-bottom:1px solid var(--sheet-line);margin-bottom:1.45rem}
+ #activeExample p{font-size:.93rem;color:var(--muted);line-height:1.5;margin:.3rem 0 0}
+ #activeExample strong {font-size:1rem;font-weight:600}
+ a.profile-card{border-radius:var(--r-md);text-decoration:none;color:var(--ink);font-size:.95rem;line-height:1.5;text-align:left}
+ a.profile-card:hover{color:var(--accent)}
+ a.profile-card:focus-visible{outline-offset:2px}
+ #guideDialog .practice-list{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,15rem),1fr));gap:.7rem;margin-top:1rem}
+ #guideDialog a.profile-card:first-child{background:var(--quiet)}
+}

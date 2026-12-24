@@ -1,0 +1,96 @@
+@media screen {
+  #seriesNav,.series-mode {display:flex;gap:.25rem;align-items:center;flex-wrap:wrap}
+  #seriesNav {margin:.5rem 0 1.45rem;gap:.45rem}
+  #seriesNav button,.series-mode button,.series-nav button {display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px;background:none;padding:.6rem 1rem;border-radius:24px;color:var(--muted);font-size:.875rem;font-weight:530;text-align:left}
+  #seriesNav button:hover,.series-nav button:hover,.series-mode button:hover {background:var(--surface-strong)}
+  #seriesNav button[aria-pressed=true],.series-mode button[aria-pressed=true] {color:var(--accent);background:var(--action-bg);font-weight:650}
+  #view-trayectoria[data-mode]:not([data-mode=one]) #historyDashboard,
+  #view-trayectoria[data-mode]:not([data-mode=clocks]) #clockTrendPanel,
+  #view-trayectoria[data-mode]:not([data-mode=pair]) #historyComparisonPanel {display:none}
+  #view-trayectoria[data-mode] :is(#historyComparisonPanel,#clockTrendPanel)>summary {display:none}
+  #seriesPanel,#matrixPanel {padding:clamp(1rem,3vw,2.25rem);min-width:0;border-radius:24px}
+  #seriesPanel h2,#matrixPanel h2 {margin:0;font-size:1.46rem;font-weight:585;letter-spacing:-.035em}
+  .series-header,.series-controls,.series-controls>div,.series-time>div,.shared-date,.series-nav,.track-foot,.track-name,.track-date,.series-footer {display:flex;align-items:center;flex-wrap:wrap;gap:.6rem 1rem}
+  .series-header,.track-foot,.track-name,.track-date,.series-footer {justify-content:space-between}
+  .series-header,.series-controls {margin-bottom:1.1rem}
+  .series-controls {align-items:flex-end;margin-top:1.35rem}
+  .series-controls>div {flex:1 1 15rem;align-items:flex-end;gap:.25rem;min-width:0}
+  .series-controls .icon-button {flex:none;min-width:42px;height:46px;border:none;background:var(--paper);border-radius:14px}
+  :is(.series-controls,.series-time,.shared-date,.cohort-choices,.series-header) label {display:grid;gap:.35rem;color:var(--muted);font-size:.8rem;font-weight:500;min-width:0;max-width:100%}
+  .series-controls label {flex:1}
+  :is(.series-controls,.series-time,.shared-date,.cohort-choices,.series-header) :is(select,input) {font-size:.94rem;min-height:46px;min-width:0;max-width:100%;width:100%;border-color:var(--control-border);color:var(--ink);border-radius:12px}
+  .series-time summary {width:fit-content;min-height:44px;cursor:pointer;font-size:.9rem;color:var(--accent);padding:.6rem 0}
+  .series-time>div {align-items:end;margin:0 0 1.25rem}
+  .series-headline {font-size:.92rem;margin:.95rem 0;font-weight:550;color:var(--muted)}
+  .shared-date {position:sticky;top:var(--topbar-h);z-index:2;background:var(--surface);border-bottom:1px solid var(--line);justify-content:space-between;padding:.8rem 0;gap:.65rem}
+  .series-nav {gap:.25rem}
+  .series-nav button {background:var(--paper);padding:.4rem .8rem;color:var(--ink)}
+  .series-nav button[data-move] {font-size:1.4rem}
+  .series-nav button:disabled {opacity:.55;pointer-events:none}
+  .synced {margin:0;padding:1.4rem 0;border-bottom:1px solid var(--sheet-line)}
+  .track-chart {display:block;width:100%;height:auto;cursor:crosshair;touch-action:pan-y;user-select:none}
+  .track-chart text,.cohort-figure text {font:500 14px var(--body)}
+  .track-name h3 {font-size:1.06rem;font-weight:560;margin:0}
+  .track-name strong {font-size:1.3rem;letter-spacing:-.03em;font-weight:610;color:var(--accent)}
+  .track-date {font-size:.77rem;color:var(--muted);padding-left:7%;padding-right:1.5%;margin-top:-.35rem}
+  .track-foot {font-size:.82rem;margin-top:.7rem;color:var(--muted)}
+  .track-foot span {flex:1 1 14rem}
+  .track-foot button {flex:none}
+  .series-footer {margin:1.5rem 0}
+  .series-footer small {color:var(--muted);max-width:44ch}
+  .track-table summary {font-weight:550;cursor:pointer;color:var(--accent)}
+  #matrix .accessible-table-wrap,.track-table .accessible-table-wrap {width:100%;max-width:100%;overflow:auto;border-radius:14px;padding:0}
+  #matrix table,.track-table table {min-width:100%;font-size:.91rem}
+  #matrix :is(th,td),.track-table :is(th,td) {padding:1rem;min-width:9rem;line-height:1.4}
+  #matrix :is(th,td):first-child {position:sticky;left:0;z-index:1;background:var(--surface);max-width:14rem;min-width:8rem;color:var(--ink)}
+  #matrix tbody tr:hover :is(th,td) {background:var(--quiet)}
+  .history-comparison-table .pair-lab {display:block;line-height:1.5;margin-top:.35rem;font-size:.79rem;font-weight:450;color:var(--muted)}
+  #journalArea {margin-top:1.4rem;display:grid;grid-template-columns:minmax(0,1fr);justify-items:start}
+  #journalArea small {display:block;color:var(--muted)}
+  .journal-line {text-align:left;font-size:.91rem;white-space:pre-wrap;overflow-wrap:anywhere;max-width:100%;line-height:1.5;padding:.8rem .9rem;margin-top:.85rem;color:var(--ink);background:var(--surface);border-radius:13px}
+  #noteEditor textarea {width:100%;padding:.9rem;resize:vertical}
+  .cohort-link {margin:.65rem 0 0}
+  #guideDialog:has(.cohort) {width:min(48rem,94vw)}
+  .cohort-choices {display:grid;grid-template-columns:1.1fr .8fr 1.45fr;gap:.8rem;margin:1.25rem 0 1.5rem}
+  .cohort-source {display:grid;gap:.3rem;font-size:1.02rem}
+  .cohort-source small {font-size:.86rem}
+  #guideDialog .cohort-own {font-size:.88rem;color:var(--accent);font-weight:560;margin:.6rem 0}
+  .cohort-figure {margin:.9rem 0 1rem}
+  .cohort-figure svg {width:100%;display:block;cursor:crosshair;color:var(--muted)}
+  .cohort-figure text {font-size:16px;fill:currentColor}
+  .cohort-figure figcaption,.mini-caption {color:var(--muted);font-size:.86rem;line-height:1.55}
+  .cohort-figure figcaption {margin-top:.5rem;text-align:center}
+  .cohort-read {font-size:.95rem;min-height:2.8em;margin-bottom:.55rem}
+  .cohort-picks {display:grid;grid-template-columns:repeat(auto-fit,minmax(min(4.55rem,100%),1fr));gap:.35rem;margin:0 0 1rem}
+  .cohort-picks button {color:var(--muted);font-size:.81rem;line-height:1.6;background:var(--paper);padding:.5rem .25rem;border-radius:12px;min-height:44px}
+  .cohort-picks button b {display:block;color:var(--ink);font-size:1rem;font-weight:540}
+  .cohort-picks button[aria-pressed=true] {background:var(--accent-soft);outline:1px solid var(--accent);color:var(--accent)}
+  .cohort-picks button:hover {box-shadow:var(--soft-shadow)}
+  .series-controls input,.series-controls select,.series-time input {scroll-margin-block:14rem 6rem}
+  @media(max-width:760px){
+    #seriesNav {gap:.2rem;margin-bottom:1rem}
+    #seriesNav button,.series-mode button {font-size:.84rem;padding-inline:.75rem}
+    .series-header {gap:.8rem}
+    .series-controls {gap:.5rem}
+    .series-controls>div {flex-basis:100%}
+    .series-nav button {padding:.35rem .55rem;font-size:.84rem}
+    .series-nav {width:100%;justify-content:space-between}
+    .shared-date label {width:100%}
+    .shared-date {position:static}
+    .cohort-choices {grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+    .cohort-choices label:last-child {grid-column:1/-1}
+    .cohort-figure text {font-size:23px}
+    #matrix :is(th,td):first-child {position:static}
+    #matrix :is(th,td),.track-table :is(th,td) {font-size:.85rem;padding:.75rem}
+    .track-date {padding:0;gap:.4rem}
+    .track-foot {gap:.1rem;align-items:flex-start}
+    .synced {padding:1rem 0}
+  }
+  html:is([data-a11y-text="150"],[data-a11y-text="200"]) {
+    .cohort-choices {grid-template-columns:minmax(0,1fr)}
+    .shared-date {position:static}
+    .series-nav {flex-wrap:wrap}
+    #matrix :is(th,td):first-child {position:static}
+  }
+}
+@media screen { #historyChart,.trend-panel,.history-plot {min-width:0;max-width:100%} .trend-panel .history-plot {overflow:clip} }

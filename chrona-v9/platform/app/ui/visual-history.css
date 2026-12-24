@@ -1,0 +1,63 @@
+/* Let the measurement and the passage of time carry the chart. */
+.history-dashboard { grid-template-columns: minmax(0,1fr) 15rem; align-items: start; gap: 1.5rem; }
+.trend-panel { padding: 1.75rem; min-width: 0; }
+.trend-panel .panel-toolbar { margin-bottom: .75rem; }
+.trend-panel .panel-toolbar > div, .trend-identity h3 { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.trend-panel .panel-toolbar > label { display: flex; align-items: center; gap: .75rem; max-width: 100%; min-width: 0; }
+.trend-panel .panel-toolbar select { width: auto; min-width: 0; max-width: 100%; }
+.timeline-panel { padding: 1.25rem; min-width: 0; }
+.history-reading-note { display: flex; align-items: start; gap: .75rem; padding-block: .25rem 1.5rem; max-width: 72ch; color: var(--muted); font-size: .875rem; }
+.history-reading-note > span { flex-shrink: 0; }
+.trend-headline { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: start; gap: .75rem; background: transparent; border: 0; padding: .5rem 0 1rem; margin: 0; border-radius: 0; }
+.trend-system { font-family: var(--body); font-size: .75rem; font-weight: 450; letter-spacing: 0; text-transform: none; color: var(--muted); }
+.trend-identity h3 { font-family: var(--body); font-size: 1.5rem; font-weight: 550; margin: .35rem 0; color: var(--ink); }
+.trend-identity small { font-size: .8125rem; color: var(--muted); }
+.trend-identity > small { font-weight: 450; }
+.trend-figure { align-items: end; }
+.trend-figure > strong { font-family: var(--body); font-size: 2rem; font-weight: 550; color: var(--ink); }
+.trend-figure > strong > span { font-size: .8125rem; font-weight: 450; color: var(--muted); }
+.trend-figure .reference-chip { display: none; }
+.trend-delta { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem .75rem; padding: .75rem 0 0; margin-left: 0; border: 0; border-top: 1px solid var(--line); }
+.trend-delta b { font-size: .9375rem; font-weight: 500; color: var(--ink); }
+.trend-delta:is(.is-down,.is-up,.is-flat) b { color: var(--ink); }
+.trend-delta { width: 100%; max-width: none; justify-self: stretch; text-align: start; }
+.trend-delta small { font-size: .8125rem; font-weight: 450; max-width: 58ch; line-height: 1.5; color: var(--muted); text-align: start; }
+.history-plot-meta { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem 1rem; font-size: .75rem; color: var(--muted); margin-bottom: .25rem; }
+.history-plot { position: relative; }
+.history-plot .trend-chart { display: block; width: 100%; height: auto; overflow: visible; }
+.history-plot .trend-band-optimal { fill: color-mix(in oklch,var(--teal) 10%,var(--surface)); stroke: none; rx: 0; }
+.history-plot .trend-median { stroke: var(--teal); stroke-width: 1; stroke-dasharray: 3 4; opacity: .6; }
+.history-plot .trend-grid-line { stroke: var(--line); stroke-width: 1; }
+.history-plot .trend-line { fill: none; stroke: var(--accent); stroke-width: 2; stroke-linecap: round; }
+.history-plot .trend-point-dot { fill: var(--accent); stroke: var(--surface); stroke-width: 2; }
+.history-plot .trend-point-halo { fill: var(--accent-soft); opacity: 0; }
+.history-plot .trend-point.is-selected .trend-point-halo { opacity: 1; }
+.history-plot .trend-value { display: none; fill: var(--ink); font: 550 13px var(--body); font-variant-numeric: tabular-nums; }
+.history-plot .trend-point.is-selected .trend-value { display: block; }
+.history-plot .trend-date, .history-plot .trend-tick { fill: var(--muted); font: 400 12px var(--body); font-variant-numeric: tabular-nums; }
+.trend-point-control { position: absolute; width: 44px; height: 44px; min-height: 44px; padding: 0; border-radius: 50%; background: transparent; transform: translate(-50%,-50%); }
+.trend-point-control:hover { box-shadow: inset 0 0 0 1px var(--accent); }
+.trend-point-control:focus-visible { outline: 2px solid var(--focus); outline-offset: -4px; }
+.history-plot-key { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1.25rem; padding-block: .5rem; color: var(--muted); font-size: .75rem; }
+.history-plot-key > span { display: inline-flex; align-items: center; gap: .5rem; }
+.history-plot-key i { display: inline-block; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); }
+.history-plot-key .key-reference { width: 18px; border-radius: 2px; background: color-mix(in oklch,var(--teal) 35%,var(--surface)); }
+.history-plot-hint { color: var(--muted); font-size: .8125rem; margin: .5rem 0 1.25rem; }
+.history-reference-caption { color: var(--muted); font-size: .75rem; overflow-wrap: anywhere; margin: .5rem 0; }
+.history-point-readout { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 1rem; padding: 1rem 1.25rem; background: var(--paper); border-radius: var(--r-sm); }
+.history-point-readout > div { display: grid; gap: .15rem; min-width: 0; }
+.history-point-readout span, .history-point-readout small { color: var(--muted); font-size: .8125rem; }
+.history-point-readout strong { font-size: 1.375rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+.history-point-readout .button { font-size: .8125rem; background: var(--surface); }
+.history-unit-readings { list-style: none; padding: 0; }
+.history-unit-readings li { display: flex; flex-wrap: wrap; justify-content: space-between; gap: .5rem; padding: 1rem 0; border-bottom: 1px solid var(--line); }
+#historyTrendRule { padding: 1rem 0 0; margin-top: 1.25rem; border-top: 1px solid var(--line); border-radius: 0; background: transparent; color: var(--muted); font-size: .8125rem; }
+.history-timeline li button { padding: .8rem; }
+.history-timeline li button > strong { font-size: .875rem; }
+.history-timeline li button > span { font-size: .8125rem; }
+.timeline-panel > header h2 { font-size: 1rem; }
+@media(max-width:1080px) { .history-dashboard { grid-template-columns: minmax(0,1fr); } .timeline-panel { order: 2; } .history-timeline { display: grid; grid-template-columns: repeat(2,minmax(0,1fr)); gap: .75rem; } }
+@media(max-width:760px) { .trend-panel { padding: 1.25rem; } .trend-headline { grid-template-columns: minmax(0,1fr); } .trend-figure { align-items: start; } .trend-figure > strong { font-size: 1.75rem; } .history-timeline { grid-template-columns: minmax(0,1fr); } .history-point-readout { padding: 1rem; } }
+html:is([data-a11y-text='150'],[data-a11y-text='200']) .history-dashboard { grid-template-columns: minmax(0,1fr); }
+html:is([data-a11y-text='150'],[data-a11y-text='200']) .trend-headline { grid-template-columns: minmax(0,1fr); }
+@media print { .trend-point-control,.history-point-readout button,.history-plot-hint { display: none; } }

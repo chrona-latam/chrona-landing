@@ -1,0 +1,48 @@
+/* Compare actual readings without repeating the same explanation in every row. */
+#historyComparisonPanel > .panel-toolbar { display: block; margin: 1.25rem 0; }
+#historyComparisonPanel .compare-selects { display: grid; grid-template-columns: minmax(0,1fr) auto minmax(0,1fr); align-items: end; gap: 1rem; }
+#historyComparisonPanel .compare-selects label { max-width: none; min-width: 0; font-size: .8125rem; }
+#historyComparisonPanel .compare-selects select { display: block; width: 100%; margin-top: .5rem; }
+#historySwapDates { font-size: .75rem; font-weight: 500; }
+.history-comparison-intro { font-size: .875rem; color: var(--muted); margin-block: 1.5rem; }
+.history-comparison-tools { display: flex; align-items: end; flex-wrap: wrap; gap: 1rem 2rem; margin-block: 1.5rem 1rem; }
+.history-comparison-tools > label:first-child { display: grid; gap: .5rem; min-width: 0; width: min(100%,23rem); font-size: .8125rem; }
+.history-comparison-toggle { display: flex; align-items: center; gap: .6rem; min-height: 44px; font-size: .8125rem; font-weight: 400; }
+.history-comparison-toggle input { flex: 0 0 20px; width: 20px; height: 20px; min-height: 20px; margin: 0; accent-color: var(--accent); }
+.history-comparison-table { table-layout: fixed; width: 100%; }
+.history-comparison-table :is(th,td) { font-size: .875rem; padding: 1rem .75rem; vertical-align: top; overflow-wrap: anywhere; }
+.history-comparison-table thead th { font-size: .8125rem; font-weight: 550; }
+.history-comparison-table thead th:first-child { width: 26%; }
+.history-comparison-table thead th:last-child { width: 30%; }
+.history-comparison-table small { display: block; font-size: .75rem; font-weight: 400; color: var(--muted); margin-top: .4rem; line-height: 1.6; }
+.history-comparison-table th[scope=row] { padding-block: .5rem; }
+.history-comparison-table th[scope=row] > button { display: inline-flex; align-items: center; min-height: 44px; padding: .5rem 0; background: transparent; color: var(--accent); font: inherit; font-weight: 500; text-align: start; text-decoration: underline; text-underline-offset: .25em; white-space: normal; overflow-wrap: anywhere; }
+.history-comparison-table :is(td,strong) { font-variant-numeric: tabular-nums; }
+.history-comparison-table td > strong { font-weight: 550; }
+.comparison-cell-label { display: none; }
+.history-comparison-empty { padding-block: 1.5rem; }
+.history-comparison-empty h3 { font-size: 1.125rem; }
+.history-comparison-empty p { font-size: .875rem; color: var(--muted); }
+#historyComparisonMethod { margin-top: 1.5rem; padding-top: 1rem; border-top: 1px solid var(--line); font-size: .8125rem; color: var(--muted); }
+#historyBiomarkerSelect { scroll-margin-top: calc(var(--topbar-h) + 1.5rem); }
+.trend-panel .panel-toolbar > label { flex-wrap: wrap; }
+.trend-panel .panel-toolbar select { width: min(100%,19rem); }
+.history-unit-readings li > div { display: grid; gap: .35rem; min-width: 0; }
+.history-unit-readings li > div > strong { overflow-wrap: anywhere; }
+#historyEmpty .button { margin-top: .5rem; }
+@media(max-width:760px) {
+  #historyComparisonPanel .compare-selects { grid-template-columns: minmax(0,1fr); }
+  #historySwapDates { justify-self: start; }
+  .history-comparison-table, .history-comparison-table tbody { display: block; width: 100%; }
+  .history-comparison-table thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .history-comparison-table tr { display: grid; gap: .875rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+  .history-comparison-table :is(th[scope=row],td) { display: block; padding: 0; border: 0; min-width: 0; }
+  .history-comparison-table th[scope=row] > button { padding-block: 0; font-size: 1rem; }
+  .history-comparison-table td[data-comparison-cell] { display: grid; grid-template-columns: minmax(0,5.5rem) minmax(0,1fr); gap: .25rem .75rem; }
+  .comparison-cell-label { display: block; font-size: .8125rem; color: var(--muted); }
+  .history-comparison-table small { grid-column: 2; margin: 0; }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .history-comparison-table td { grid-template-columns: minmax(0,1fr); }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .history-comparison-table small { grid-column: 1; }
+}
+html:is([data-a11y-text='150'],[data-a11y-text='200']) #historyComparisonPanel .compare-selects { grid-template-columns: minmax(0,1fr); }
+html:is([data-a11y-text='150'],[data-a11y-text='200']) #historySwapDates { justify-self: start; }

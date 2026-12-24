@@ -1,0 +1,13 @@
+var/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+*.key
+*.pem
+*.chrona
+*.sqlite*
+*.log
+.env
+.env.*
+.DS_Store

@@ -1,0 +1,10 @@
+Aviso de copyright de LOINC (copiado textual de LoincLicense_5.8.txt, sección 10.1, de la distribución LOINC 2.83).
+Chrona usa en platform/backend/catalogo_marcadores.json solo los códigos LOINC de sus marcadores, con su LONG_COMMON_NAME.
+La tabla LOINC no se distribuye con este repositorio; la licencia completa está en http://loinc.org/license.
+
+"This material contains content from LOINC (http://loinc.org).
+LOINC is copyright © Regenstrief Institute, Inc. and the Logical
+Observation Identifiers Names and Codes (LOINC) Committee and is
+available at no cost under the license at
+http://loinc.org/license. LOINC® is a registered United States
+trademark of Regenstrief Institute, Inc."

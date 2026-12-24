@@ -1,0 +1,233 @@
+{
+ "09_formato_unidad_primero": {
+  "age": 39,
+  "sex": "male",
+  "glucose": 91,
+  "ast": 24,
+  "alt": 31,
+  "ggt": 22,
+  "alkaline_phosphatase": 72,
+  "total_cholesterol": 198,
+  "bilirubin": 0.71,
+  "albumin": 4.4,
+  "bun": 13.2,
+  "uric_acid": 6.2,
+  "calcium": 9.6,
+  "phosphorus": 3.4,
+  "creatinine": 0.94,
+  "triglycerides": 168,
+  "hdl": 52,
+  "ldl": 112,
+  "tsh": 1.85,
+  "free_t4": 1.21,
+  "vitamin_d_25oh": 27.3,
+  "rbc": 5.12,
+  "hemoglobin": 15.1,
+  "hematocrit": 45.2,
+  "mcv": 87.6,
+  "rdw": 12.7,
+  "wbc": 7.4,
+  "neutrophil_pct": 58.2,
+  "lymphocyte_pct": 31.1,
+  "monocyte_pct": 7.6,
+  "platelets": 250,
+  "fecha_toma": "2025-03-03",
+  "fecha_nacimiento": "1985-06-14",
+  "rango_laboratorio": {
+   "glucose": {
+    "texto": "70 - 99",
+    "min": 70,
+    "max": 99,
+    "tipo": "intervalo"
+   },
+   "ast": {
+    "texto": "Hasta 50",
+    "min": null,
+    "max": 50,
+    "tipo": "hasta"
+   },
+   "alt": {
+    "texto": "Hasta 50",
+    "min": null,
+    "max": 50,
+    "tipo": "hasta"
+   },
+   "ggt": {
+    "texto": "Hasta 60",
+    "min": null,
+    "max": 60,
+    "tipo": "hasta"
+   },
+   "alkaline_phosphatase": {
+    "texto": "45 - 115",
+    "min": 45,
+    "max": 115,
+    "tipo": "intervalo"
+   },
+   "total_cholesterol": {
+    "texto": "Menor a 200",
+    "min": null,
+    "max": 200,
+    "tipo": "menor_a"
+   },
+   "bilirubin": {
+    "texto": "Hasta 1.0",
+    "min": null,
+    "max": 1.0,
+    "tipo": "hasta"
+   },
+   "albumin": {
+    "texto": "3.5 - 5.0",
+    "min": 3.5,
+    "max": 5.0,
+    "tipo": "intervalo"
+   },
+   "bun": {
+    "texto": "8.0 - 25.0",
+    "min": 8.0,
+    "max": 25.0,
+    "tipo": "intervalo"
+   },
+   "uric_acid": {
+    "texto": "3.6 - 8.5",
+    "min": 3.6,
+    "max": 8.5,
+    "tipo": "intervalo"
+   },
+   "calcium": {
+    "texto": "8.5 - 10.5",
+    "min": 8.5,
+    "max": 10.5,
+    "tipo": "intervalo"
+   },
+   "phosphorus": {
+    "texto": "2.5 - 4.5",
+    "min": 2.5,
+    "max": 4.5,
+    "tipo": "intervalo"
+   },
+   "creatinine": {
+    "texto": "0.70 - 1.20",
+    "min": 0.7,
+    "max": 1.2,
+    "tipo": "intervalo"
+   },
+   "triglycerides": null,
+   "hdl": null,
+   "ldl": null,
+   "tsh": {
+    "texto": "0.27 - 4.20",
+    "min": 0.27,
+    "max": 4.2,
+    "tipo": "intervalo"
+   },
+   "free_t4": {
+    "texto": "0.93 - 1.70",
+    "min": 0.93,
+    "max": 1.7,
+    "tipo": "intervalo"
+   },
+   "vitamin_d_25oh": {
+    "texto": "20 - 50",
+    "min": 20,
+    "max": 50,
+    "tipo": "intervalo"
+   },
+   "rbc": {
+    "texto": "4.50 - 5.90",
+    "min": 4.5,
+    "max": 5.9,
+    "tipo": "intervalo"
+   },
+   "hemoglobin": {
+    "texto": "13.5 - 17.5",
+    "min": 13.5,
+    "max": 17.5,
+    "tipo": "intervalo"
+   },
+   "hematocrit": {
+    "texto": "41.0 - 53.0",
+    "min": 41.0,
+    "max": 53.0,
+    "tipo": "intervalo"
+   },
+   "mcv": {
+    "texto": "80.0 - 100.0",
+    "min": 80.0,
+    "max": 100.0,
+    "tipo": "intervalo"
+   },
+   "rdw": {
+    "texto": "11.6 - 14.6",
+    "min": 11.6,
+    "max": 14.6,
+    "tipo": "intervalo"
+   },
+   "wbc": {
+    "texto": "4.5 - 11.0",
+    "min": 4.5,
+    "max": 11.0,
+    "tipo": "intervalo"
+   },
+   "neutrophil_pct": {
+    "texto": "50.0 - 70.0",
+    "min": 50.0,
+    "max": 70.0,
+    "tipo": "intervalo"
+   },
+   "lymphocyte_pct": {
+    "texto": "25.0 - 40.0",
+    "min": 25.0,
+    "max": 40.0,
+    "tipo": "intervalo"
+   },
+   "monocyte_pct": {
+    "texto": "4.0 - 12.0",
+    "min": 4.0,
+    "max": 12.0,
+    "tipo": "intervalo"
+   },
+   "platelets": {
+    "texto": "140 - 400",
+    "min": 140,
+    "max": 400,
+    "tipo": "intervalo"
+   }
+  },
+  "bandera_laboratorio": {
+   "triglycerides": "↑",
+   "ldl": "↑"
+  },
+  "adicionales": {
+   "ldh": 180,
+   "total_proteins": 7.1,
+   "direct_bilirubin": 0.21,
+   "inr": 1,
+   "vldl": 34
+  }
+ },
+ "10_numeros_en_etiqueta": {
+  "age": null,
+  "sex": null,
+  "free_t4": 1.21,
+  "vitamin_d_25oh": 27.3,
+  "hba1c": 5.4,
+  "rbc": 5.12,
+  "platelets": 250,
+  "wbc": 7.4,
+  "fecha_toma": null,
+  "fecha_nacimiento": null,
+  "rango_laboratorio": {
+   "free_t4": null,
+   "vitamin_d_25oh": null,
+   "hba1c": null,
+   "rbc": null,
+   "platelets": null,
+   "wbc": null
+  },
+  "bandera_laboratorio": {},
+  "adicionales": {
+   "vitamin_b12": 450
+  }
+ }
+}

@@ -1,0 +1,156 @@
+@media (min-width: 1700px) { .main-content { padding-inline: 4rem; } }
+@media (max-width: 1240px) {
+  :root { --sidebar-w: 12.375rem; }
+  .main-content { padding-inline: 1.75rem; }
+  .topbar { gap: 1rem; }
+  .privacy-indicator { max-width: 9rem; }
+  .topbar-tools .icon-button b { display: none; }
+  .analysis-layout { grid-template-columns: minmax(0,1fr) 270px; }
+  .signals-grid, .clock-trend-grid { grid-template-columns: 1fr; }
+  .signal-card { display: grid; grid-template-columns: 1fr 1fr; gap: 0 2rem; }
+  .signal-card > header, .signal-card > footer, .signal-card > .signal-plain { grid-column: 1/-1; }
+  .signal-card .signal-result { margin-top: .5rem; }
+  .view-heading { gap: 1rem; }
+  .step-indicator b { display: none; }
+  .filter-bar { grid-template-columns: 1fr 1fr; }
+}
+@media (max-width: 960px) {
+  .analysis-layout { grid-template-columns: 1fr; }
+  .coverage-panel { position: static; }
+  .biomarker-layout { grid-template-columns: 1fr; }
+  .biomarker-detail { position: static; order: -1; }
+  .biomarker-detail:not([data-has-detail]) { display: none; }
+  .home-actions { grid-template-columns: 1fr; gap: 1.5rem; }
+  .home-secondary { display: grid; grid-template-columns: 1fr 1fr; gap: 1.25rem; }
+  .history-dashboard { grid-template-columns: 1fr; }
+  .history-timeline { grid-template-columns: repeat(2,minmax(0,1fr)); max-height: 250px; }
+  .document-profile { grid-template-columns: 1fr 1fr; }
+  .privacy-indicator { display: none; }
+}
+@media (max-width: 760px) {
+  :root { --topbar-h: 4.25rem; }
+  .platform-shell { display: block; }
+  .topbar { padding: .65rem 1rem; height: var(--topbar-h); gap: .6rem; }
+  .topbar-tools { gap: .4rem; }
+  .brand-word small, .active-profile, .topbar-tools #exportAllBtn, .topbar-tools #clearAllBtn { display: none; }
+  .brand-mark, .brand-mark img { width: 30px; height: 30px; }
+  .brand-word strong { font-size: .95rem; }
+  .sidebar { display: none; }
+  .main-content { padding: 1.75rem 1.25rem 7rem; }
+  h1, .home-heading h1 { font-size: 1.75rem; }
+  .home-heading { margin-bottom: 1.5rem; }
+  .workspace-tag { display: none; }
+  .home-start { padding: 1.4rem; }
+  .home-secondary { grid-template-columns: 1fr; gap: .75rem; }
+  .journey-grid { grid-template-columns: 1fr; gap: .25rem; }
+  .home-section-head { align-items: flex-start; gap: .75rem; }
+  .home-section-head span { display: none; }
+  .home-actions { margin-bottom: 2rem; }
+  .view-heading { flex-wrap: wrap; margin-bottom: 1.5rem; }
+  .view-heading .mono-summary, .view-heading .coverage-summary { display: flex; align-items: center; gap: .7rem; width: 100%; }
+  .coverage-summary .coverage-meter { flex: 1; }
+  .step-indicator { width: 100%; justify-content: flex-start; }
+  .step-indicator b { display: inline; }
+  .consent-gate, .profile-context, .ingest-workspace, .coverage-panel, .biomarker-detail, .radial-panel, .method-table, .gender-comparison, .context-module, .privacy-section { padding: 1.15rem; }
+  .context-grid { grid-template-columns: 1fr; }
+  .tab-list { display: grid; grid-template-columns: 1fr 1fr; }
+  .tab-button { font-size: .8125rem; padding-inline: .4rem; }
+  .panel-intro { flex-wrap: wrap; }
+  .panel-intro > .data-badge { display: none; }
+  .field-editor { grid-template-columns: minmax(0,1fr) auto; }
+  .field-confirm { font-size: .75rem; gap: .4rem; padding-inline: 0; }
+  .priority-list, .systems-grid, .method-grid, .scope-grid, .gender-intro, .context-card-grid, .privacy-grid { grid-template-columns: 1fr; }
+  .filter-bar { gap: .75rem; }
+  .filter-bar .search-field { grid-column: 1/-1; }
+  .filter-count { grid-column: 1/-1; padding-bottom: 0; }
+  .biomarker-card > header { gap: .5rem; }
+  .biomarker-card .reference-chip { max-width: 9rem; font-size: .75rem; }
+  .system-card > header { flex-wrap: wrap; }
+  .signal-card { display: block; padding: 1.25rem; }
+  .history-gate { flex-wrap: wrap; padding: 1.15rem; }
+  .history-gate > div { flex-basis: 80%; }
+  .history-gate > button { width: 100%; }
+  .panel-toolbar { flex-wrap: wrap; }
+  .panel-toolbar > label { width: 100%; max-width: none; }
+  .compare-selects { width: 100%; min-width: 0; }
+  .compare-selects label { min-width: 0; flex: 1; }
+  .history-timeline { grid-template-columns: 1fr; }
+  .consultation-document { padding: 1rem; }
+  .export-actions { display: grid; grid-template-columns: 1fr 1fr; width: 100%; }
+  .document-profile { grid-template-columns: 1fr; }
+  .document-head p { font-size: .8125rem; }
+  .bottom-nav { position: fixed; inset: auto 0 0; z-index: 45; display: grid; grid-template-columns: repeat(5,minmax(0,1fr)); background: var(--surface); border-top: 1px solid var(--line); padding: .35rem .3rem max(.35rem, env(safe-area-inset-bottom)); }
+  .bottom-nav > a, .more-menu > summary { display: flex; flex-direction: column; justify-content: center; align-items: center; gap: .25rem; min-height: 56px; padding: .3rem .15rem; color: var(--muted); text-decoration: none; border-radius: var(--r-sm); font-size: .75rem; }
+  .bottom-nav > a.is-active, .more-menu[open] > summary { color: var(--accent); background: var(--accent-soft); }
+  .bottom-nav b { font-weight: 550; line-height: 1.35; }
+  .bottom-nav [data-icon] { display: inline-flex; align-items: center; justify-content: center; width: 24px; height: 24px; flex: 0 0 24px; }
+  .bottom-nav .ui-icon { width: 22px; height: 22px; }
+  .more-menu { min-width: 0; }
+  .more-menu.has-active-route > summary { color: var(--accent); }
+  .more-menu > summary { list-style: none; }
+  .more-menu > summary::-webkit-details-marker { display: none; }
+  .more-popover { position: absolute; right: .7rem; bottom: calc(100% + .6rem); width: min(300px, calc(100vw - 1.4rem)); padding: 8px; border: 0; border-radius: 16px; background: var(--surface); box-shadow: var(--shadow); max-height: calc(100dvh - 12rem); overflow: auto; }
+  .more-popover a, .more-information > summary { display: flex; align-items: center; min-height: 52px; gap: 12px; padding: 12px; border-radius: 8px; text-decoration: none; font-size: .875rem; line-height: 1.5; color: var(--ink); }
+  .more-popover a > span:last-child, .more-information > summary > span:nth-child(2) { min-width: 0; overflow-wrap: normal; word-break: normal; }
+  .more-heading { margin: 4px 12px 8px; font-size: .75rem; color: var(--muted); font-weight: 600; }
+  .more-information { margin-top: 8px; border-top: 1px solid var(--line); padding-top: 8px; }
+  .more-information > summary { list-style: none; cursor: pointer; }
+  .more-information > summary::-webkit-details-marker { display: none; }
+  .more-information > summary > span:last-child { margin-left: auto; }
+  .more-information > summary > span:last-child .ui-icon { width: 16px; height: 16px; transition: transform 160ms cubic-bezier(.2,0,0,1); }
+  .more-information[open] > summary > span:last-child .ui-icon { transform: rotate(180deg); }
+  .more-information > summary:hover, .more-popover a.is-active { background: var(--accent-soft); color: var(--accent); }
+  /* Fixed gutters leave room for enlarged words instead of enlarging empty space. */
+  .main-content { padding-inline: 16px; }
+  .home-start, .consent-gate, .profile-context, .ingest-workspace, .coverage-panel, .biomarker-detail, .radial-panel, .method-table, .gender-comparison, .context-module, .privacy-section, .signal-card, .history-gate, .consultation-document { padding: 16px; }
+  .empty-state { padding: 24px 0; }
+  .home-actions, .home-secondary { min-width: 0; }
+  .home-option > div, .panel-intro > div, .gate-heading > div { min-width: 0; flex: 1 1 220px; }
+  .home-option > [data-icon] { flex: 0 0 22px; }
+  .gate-heading { flex-wrap: wrap; gap: 12px; }
+  .persistent-note, .scope-band { flex-wrap: wrap; padding: 16px; gap: 12px; }
+  .persistent-note > p, .scope-band > p { flex: 1 1 220px; min-width: 0; }
+  .check-row { gap: 12px; }
+  .check-row > span { min-width: 0; }
+  .a11y-header > div { min-width: 0; }
+
+  .more-popover a:hover { background: var(--surface-strong); }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .bottom-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .bottom-nav > a,
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .more-menu > summary { flex-direction: row; flex-wrap: wrap; gap: 4px 8px; padding: 8px 2px; }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .bottom-nav b { overflow-wrap: normal; word-break: normal; }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .more-menu { grid-column: 1 / -1; }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .main-content { padding-bottom: calc(260px + env(safe-area-inset-bottom)); }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) { scroll-padding-bottom: 260px; }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .toast-region { bottom: calc(240px + env(safe-area-inset-bottom)); }
+
+  .toast-region { inset: auto 1rem calc(5rem + env(safe-area-inset-bottom)) 1rem; max-width: none; }
+}
+/* Texto ampliado desde el navegador o el sistema (las media queries en em siguen la letra
+   predeterminada): mismas reglas que el control propio de 150/200 %. 19,5em = 312px al 100 %. */
+@media (max-width: 760px) and (max-width: 19.5em) {
+  .bottom-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  .bottom-nav > a, .more-menu > summary { flex-direction: row; flex-wrap: wrap; gap: 4px 8px; padding: 8px 2px; }
+  .bottom-nav b { overflow-wrap: normal; word-break: normal; }
+  .more-menu { grid-column: 1 / -1; }
+  .main-content { padding-bottom: calc(260px + env(safe-area-inset-bottom)); }
+  html { scroll-padding-bottom: 260px; }
+  .toast-region { bottom: calc(240px + env(safe-area-inset-bottom)); }
+  .topbar .brand-word small, .privacy-indicator { display: none; }
+}
+@media (max-width: 360px) {
+  .main-content { padding-inline: 16px; }
+  .brand { gap: .4rem; }
+  .brand-word strong { font-size: .8125rem; }
+  .topbar { padding-inline: .7rem; }
+  .context-flags { display: grid; }
+  .field-editor { grid-template-columns: 1fr; }
+  .field-confirm { justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { animation: none !important; transition: none !important; scroll-behavior: auto !important; }
+}
+@media (forced-colors: active) {
+  .button, .nav-item.is-active, input, select, .reference-chip { border: 1px solid ButtonText; }
+  .coverage-meter i { background: Highlight; }
+}

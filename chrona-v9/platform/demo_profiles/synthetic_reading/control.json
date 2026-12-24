@@ -1,0 +1,271 @@
+{
+  "synthetic": true,
+  "pages": [
+    "Glucosa y lípidos",
+    "Hígado y proteínas",
+    "Riñones y minerales",
+    "Glóbulos rojos y plaquetas",
+    "Defensas e inflamación",
+    "Tiroides y vitaminas"
+  ],
+  "person": {
+    "name": "Carolina Muñoz",
+    "sex": "female",
+    "age": 45,
+    "lab_date": "2026-07-14"
+  },
+  "rows": [
+    [
+      1,
+      "Glucosa",
+      "100",
+      "mg/dL",
+      "70 - 99"
+    ],
+    [
+      1,
+      "HbA1c",
+      "5.6",
+      "%",
+      "4 - 5.6"
+    ],
+    [
+      1,
+      "Colesterol total",
+      "204",
+      "mg/dL",
+      "Menor o igual a 200"
+    ],
+    [
+      1,
+      "HDL",
+      "61",
+      "mg/dL",
+      "Mayor o igual a 40"
+    ],
+    [
+      1,
+      "LDL",
+      "129",
+      "mg/dL",
+      "Menor o igual a 130"
+    ],
+    [
+      1,
+      "Triglicéridos",
+      "110",
+      "mg/dL",
+      "Menor o igual a 150"
+    ],
+    [
+      2,
+      "Albúmina",
+      "4.4",
+      "g/dL",
+      ""
+    ],
+    [
+      2,
+      "ALT",
+      "18",
+      "U/L",
+      ""
+    ],
+    [
+      2,
+      "AST",
+      "20",
+      "U/L",
+      ""
+    ],
+    [
+      2,
+      "GGT",
+      "16",
+      "U/L",
+      ""
+    ],
+    [
+      2,
+      "Fosfatasa alcalina",
+      "70",
+      "U/L",
+      ""
+    ],
+    [
+      2,
+      "Bilirrubina total",
+      "0.7",
+      "mg/dL",
+      ""
+    ],
+    [
+      3,
+      "Creatinina",
+      "0.79",
+      "mg/dL",
+      "0.5 - 1.1"
+    ],
+    [
+      3,
+      "Nitrógeno ureico",
+      "14",
+      "mg/dL",
+      ""
+    ],
+    [
+      3,
+      "Ácido úrico",
+      "4.2",
+      "mg/dL",
+      ""
+    ],
+    [
+      3,
+      "Calcio",
+      "9.5",
+      "mg/dL",
+      ""
+    ],
+    [
+      3,
+      "Fósforo",
+      "3.6",
+      "mg/dL",
+      ""
+    ],
+    [
+      3,
+      "Sodio",
+      "140",
+      "mmol/L",
+      ""
+    ],
+    [
+      3,
+      "Potasio",
+      "4.2",
+      "mmol/L",
+      ""
+    ],
+    [
+      3,
+      "Cloro",
+      "103",
+      "mmol/L",
+      ""
+    ],
+    [
+      4,
+      "Eritrocitos",
+      "4.7",
+      "M/µL",
+      ""
+    ],
+    [
+      4,
+      "Hemoglobina",
+      "13.7",
+      "g/dL",
+      "12 - 16"
+    ],
+    [
+      4,
+      "Hematocrito",
+      "41",
+      "%",
+      ""
+    ],
+    [
+      4,
+      "VCM",
+      "88",
+      "fL",
+      ""
+    ],
+    [
+      4,
+      "RDW",
+      "13.3",
+      "%",
+      ""
+    ],
+    [
+      4,
+      "Plaquetas",
+      "260",
+      "k/µL",
+      ""
+    ],
+    [
+      5,
+      "Leucocitos",
+      "6.2",
+      "k/µL",
+      ""
+    ],
+    [
+      5,
+      "Linfocitos",
+      "32",
+      "%",
+      ""
+    ],
+    [
+      5,
+      "Monocitos",
+      "6",
+      "%",
+      ""
+    ],
+    [
+      5,
+      "Neutrófilos",
+      "58",
+      "%",
+      ""
+    ],
+    [
+      5,
+      "PCR/CRP",
+      "0.12",
+      "mg/dL",
+      ""
+    ],
+    [
+      6,
+      "TSH",
+      "2.32",
+      "uUI/mL",
+      "0.4 - 4"
+    ],
+    [
+      6,
+      "T4 libre",
+      "1.2",
+      "ng/dL",
+      "0.8 - 1.8"
+    ],
+    [
+      6,
+      "Anti-TPO",
+      "1",
+      "UI/mL",
+      ""
+    ],
+    [
+      6,
+      "25-OH vitamina D",
+      "23",
+      "ng/mL",
+      "20 - 50"
+    ],
+    [
+      6,
+      "Folato sérico",
+      "13.7",
+      "ng/mL",
+      ""
+    ]
+  ]
+}

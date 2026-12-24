@@ -1,0 +1,60 @@
+/* CHRONA privacy, account and recovery controls */
+body.is-leaving,body.is-covered > *:not(#privacyCurtain){visibility:hidden!important}
+body.is-covered > dialog:not(#privacyCurtain){opacity:0!important}
+body.is-covered > #privacyCurtain {visibility:visible}
+#privacyCurtain::backdrop {background:var(--paper);opacity:1}
+html:has(.privacy-box[open]){overflow:hidden}
+@media screen {
+ .privacy-box{background:var(--surface);color:var(--ink);width:min(94vw,30rem);max-width:94vw;max-height:90dvh;border:1px solid var(--sheet-line);border-radius:1.4rem;padding:clamp(1.1rem,3vw,1.8rem);overflow:auto;overscroll-behavior:contain}
+ .privacy-box::backdrop{background:#11153663;backdrop-filter:blur(6px)}
+ .privacy-box h2{font-size:1.5rem;letter-spacing:-.035em;line-height:1.2;margin:0}
+ .safe-form{display:grid;gap:1rem;min-width:0;grid-template-columns:minmax(0,1fr)}
+ .safe-form label{font-size:.96rem;font-weight:550}
+ .safe-form label input:not([type=checkbox]){margin-top:.35rem;font-size:1rem}
+ .safe-form p,.safe-form small,.security-settings p,.privacy-line p{font-size:.92rem;line-height:1.54;color:var(--muted);margin:0}
+ .safe-form small{display:block}
+ .safe-form p:empty{display:none}
+ .safe-form .safe-check{font-size:.93rem;font-weight:460;display:flex;align-items:flex-start;gap:.7rem;min-height:44px;cursor:pointer;line-height:1.5}
+ .safe-form .safe-check input{margin-top:.15rem}
+ .safe-form :is(code,b){word-break:break-word}
+ .restore-list{max-height:39vh;overflow-y:auto}
+ .restore-list .safe-check{border-bottom:1px solid var(--sheet-line);padding:.7rem 0}
+ .safe-actions{display:flex;align-items:center;gap:.65rem;flex-wrap:wrap}
+ .safe-actions button{white-space:normal}
+ .security-settings section{padding:1rem 0;display:grid;justify-items:start;gap:.95rem}
+ .security-settings section:first-child{padding-top:0}
+ .security-settings section+section,.security-settings details{border-block-start:1px solid var(--sheet-line)}
+ .security-settings details{border-block-end:1px solid var(--sheet-line);padding-block:.4rem}
+ .safe-form summary,.security-settings summary{font-size:.96rem;min-height:44px;padding:.7rem 0;cursor:pointer;font-weight:560}
+ .security-settings #deleteAccount{color:var(--ink)}
+ #guideDialog .security-settings h3,.privacy-line h3{font-size:1.07rem;font-weight:610;margin:0;letter-spacing:-.02em}
+ #guideDialog .device-list{width:100%;margin:0;padding:0;list-style:none}
+ .device-list li{display:flex;align-items:center;justify-content:space-between;gap:.55rem;padding:.6rem 0;font-size:.92rem;flex-wrap:wrap}
+ .device-list button{min-height:44px}
+ .device-list small{display:block;line-height:1.55}
+ .account-qr{width:min(88%,225px);height:auto;justify-self:center;border-radius:.6rem}
+ #manualSeed{display:block;border-radius:10px;padding:.7rem;background:var(--paper);overflow-wrap:anywhere;user-select:all}
+ #recoveryList{padding:1rem 1rem 1rem 3rem;background:var(--paper);border-radius:12px;margin:0}
+ #recoveryList li{margin:.5rem 0;font-size:.9rem}
+ #recoveryList code{user-select:all}
+ #safetyCenter{margin-top:1.25rem}
+ #view-mas .privacy-line{display:flex;justify-content:space-between;align-items:center;gap:1rem 1.3rem;flex-wrap:wrap;border-top:1px solid var(--sheet-line);padding-block:1.2rem}
+ .privacy-line:last-child{padding-bottom:0}
+ .privacy-line>div:first-child{flex:1 1 23rem}
+ #view-mas .privacy-line p{margin:.35rem 0 0;max-width:59ch}
+ #view-mas #vaultState{color:var(--accent);font-weight:530}
+ #privacySaveNote{overflow-wrap:anywhere}
+ .account-popover{max-height:min(80dvh,39rem);overflow-y:auto;overscroll-behavior:contain}
+ @media(max-width:560px){
+   .safe-actions button,.privacy-line button,.privacy-line .safe-actions{width:100%;max-width:100%;white-space:normal}
+   .privacy-box .safe-form{gap:.8rem}
+ }
+}
+@media print{#privacyCurtain,.privacy-box{display:none!important}body.is-covered *{visibility:hidden!important}}
+@media screen{
+ #localHint:not([hidden]){display:flex;min-height:44px;align-items:center;width:fit-content;max-width:100%;font-size:.93rem;line-height:1.4;margin:-.6rem 0 .7rem;white-space:normal}
+ .key-help{margin:.35rem 0 .8rem}
+ .key-help summary{font-size:.96rem;padding-block:.75rem;min-height:44px;cursor:pointer;color:var(--accent)}
+ .key-help dt{font-weight:620;margin:.9rem 0 .25rem}
+ .key-help dd,.key-help p{margin:0;max-width:62ch;font-size:.96rem;color:var(--muted);line-height:1.5}
+}

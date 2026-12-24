@@ -1,0 +1,11 @@
+# Keep checksums reproducible across Git clients.
+* text=auto eol=lf
+*.joblib binary
+*.pdf binary
+*.ttf binary
+*.pfb binary
+*.woff2 binary
+*.jpg binary
+*.webp binary
+*.png binary
+*.mp4 binary

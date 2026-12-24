@@ -1,0 +1,93 @@
+/* Full groups and independent research methods, at a comfortable reading size. */
+.systems-grid { gap: 1.5rem 2.5rem; align-items: start; }
+.system-card > header h2 { font-size: 1.125rem; margin: 0; }
+.system-card > header { display: block; }
+.system-coverage { color: var(--muted); font-size: .8125rem; margin: .4rem 0 0; }
+.system-levels { display: flex; flex-wrap: wrap; gap: .5rem 1rem; margin: 1.25rem 0; padding: 0; }
+.system-levels li { display: flex; align-items: baseline; gap: .5rem; font-size: .75rem; max-width: 24ch; color: var(--muted); }
+.system-levels strong { font-size: 1rem; color: var(--ink); }
+.system-evidence > ul { margin: 0; }
+.system-evidence li { display: block; padding: 0; }
+.system-result { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; column-gap: 1rem; row-gap: .5rem; width: 100%; text-align: start; background: transparent; color: var(--ink); border-radius: var(--r-xs); padding: 1rem .35rem; }
+.system-result:hover { background: var(--surface-strong); }
+.system-result:hover .system-result-name { color: var(--accent); }
+.system-result-name { font-size: .875rem; font-weight: 550; }
+.system-result > strong { font-size: 1rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+.system-result > strong small { font-size: .75rem; font-weight: 450; color: var(--muted); }
+.system-result-position { display: flex; align-items: center; gap: .75rem; grid-column: 1 / -1; min-width: 0; }
+.system-result-position .position-strip { width: 5rem; min-width: 3rem; flex-shrink: 0; margin: .25rem 0; }
+.system-result-position > small { color: var(--muted); font-size: .75rem; }
+.system-result-source { grid-column: 1 / -1; color: var(--muted); font-size: .75rem; }
+.system-target-note { color: var(--muted); font-size: .8125rem; }
+.system-card > footer { display: none; }
+.system-comparison > summary { color: var(--accent); font-weight: 550; font-size: .875rem; display: flex; align-items: center; }
+.system-comparison > p { color: var(--muted); font-size: .875rem; max-width: 72ch; margin-block: 1rem; }
+.system-distance-chart { padding-block: 1rem; }
+.system-distance-row, .system-distance-axis { display: grid; grid-template-columns: minmax(0,1fr) minmax(0,1.5fr) 5rem; gap: 1rem; align-items: center; font-size: .8125rem; margin-block: 1rem; }
+.system-distance-row strong { font-weight: 500; text-align: end; font-variant-numeric: tabular-nums; }
+.system-distance-track { position: relative; height: 2px; background: var(--line); margin-inline: 4px; }
+.system-distance-track i { position: absolute; top: 50%; width: 8px; height: 8px; border-radius: 50%; background: var(--accent); transform: translate(-50%,-50%); }
+.system-distance-axis { color: var(--muted); font-size: .75rem; }
+.system-distance-axis > div { display: flex; justify-content: space-between; }
+.system-distance-axis > span:last-child { text-align: end; }
+
+.signals-grid { grid-template-columns: minmax(0,1fr); gap: 0; }
+.signal-card { display: grid; grid-template-columns: minmax(0,1.1fr) minmax(0,.9fr); gap: .75rem 3rem; padding: 2rem 0; border: 0; border-radius: 0; border-bottom: 1px solid var(--line); background: transparent; }
+.signal-card header { grid-column: 1; grid-row: 1 / span 2; }
+.signal-card header h2 { margin: .6rem 0; font-size: 1.25rem; }
+.signal-card .signal-plain { max-width: 48ch; }
+.signal-card .signal-result { grid-column: 2; grid-row: 1; margin: 0; }
+.signal-card .signal-unavailable { grid-column: 2; margin: 0; }
+.signal-card .clock-reading strong { font-size: 2.75rem; font-weight: 550; letter-spacing: -.04em; }
+.signal-card .clock-context { margin: .6rem 0 0; }
+.signal-card .clock-error { grid-column: 2; margin: 0; font-size: .875rem; max-width: 52ch; }
+.clock-history-link { grid-column: 2; justify-self: start; display: inline-flex; align-items: center; gap: .75rem; background: transparent; color: var(--accent); font-size: .875rem; font-weight: 500; min-height: 44px; padding: .5rem 0; }
+.signal-card .clock-technical { grid-column: 1 / -1; margin-top: .5rem; }
+.signal-card .clock-technical-body { max-width: 72ch; }
+.clock-trend-panel { padding: 1.5rem; }
+.clock-trend-grid { grid-template-columns: minmax(0,1fr); gap: 2rem; }
+.clock-trend-card { padding-top: 1.75rem; scroll-margin-top: calc(var(--topbar-h) + 1rem); }
+.clock-trend-card > header { display: grid; grid-template-columns: minmax(0,1fr) auto; gap: 1.5rem; align-items: start; }
+.clock-trend-card header h3 { font-size: 1.125rem; }
+.clock-trend-card header p { color: var(--muted); font-size: .875rem; max-width: 50ch; margin: .5rem 0; }
+.clock-latest { display: grid; gap: .35rem; text-align: end; }
+.clock-latest > span { font-size: .75rem; color: var(--muted); }
+.clock-latest strong { font-size: 1.75rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+.clock-latest small { display: block; font-size: .8125rem; font-weight: 450; color: var(--muted); }
+.clock-plot-host { margin-block: 1.5rem 1rem; min-width: 0; }
+.clock-trend-svg { display: block; width: 100%; height: auto; margin: 0; }
+.clock-trend-svg .axis { font: 400 12px var(--body); font-variant-numeric: tabular-nums; }
+.clock-trend-svg .clock-line { stroke-linecap: round; }
+.clock-trend-card.is-investigational .clock-line { stroke-dasharray: none; }
+.clock-trend-svg .clock-dot { stroke: var(--surface); stroke-width: 2; }
+.clock-point-halo { fill: var(--accent-soft); opacity: 0; }
+.clock-point.is-selected .clock-point-halo { opacity: 1; }
+.history-plot-key .key-chronological { background: transparent; border-radius: 0; height: 0; width: 20px; border-top: 2px dashed var(--muted); }
+.clock-date-controls { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.clock-date-controls button { min-height: 44px; padding: .55rem .8rem; border: 1px solid var(--line); border-radius: var(--r-xs); color: var(--muted); background: transparent; font-size: .8125rem; font-variant-numeric: tabular-nums; }
+.clock-date-controls button[aria-pressed='true'] { background: var(--accent-soft); color: var(--accent); border-color: var(--accent); }
+.clock-date-controls button:hover { color: var(--accent); }
+.clock-point-reading { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: .3rem 1rem; background: var(--paper); padding: 1rem 1.25rem; border-radius: var(--r-sm); }
+.clock-point-reading > span { font-size: .8125rem; color: var(--muted); }
+.clock-point-reading > span:last-of-type { grid-column: 1 / -1; }
+.clock-point-reading > strong { font-size: 1.375rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+.clock-point-reading strong small { font-size: .8125rem; font-weight: 450; color: var(--muted); }
+.clock-point-reading > p { grid-column: 1 / -1; }
+@media(max-width:1080px) { .systems-grid { grid-template-columns: minmax(0,1fr); } }
+@media(max-width:760px) {
+  .signal-card { grid-template-columns: minmax(0,1fr); gap: 1rem; }
+  .signal-card > header, .signal-card .signal-result, .signal-card .signal-unavailable, .signal-card .clock-error, .clock-history-link, .signal-card .clock-technical { grid-column: 1; grid-row: auto; }
+  .signal-card .clock-reading strong { font-size: 2.25rem; }
+  .clock-trend-panel { padding: 1.25rem; }
+  .clock-trend-card > header { grid-template-columns: minmax(0,1fr); gap: .75rem; }
+  .clock-latest { text-align: start; }
+  .clock-latest small { display: inline; }
+  .clock-point-reading { grid-template-columns: minmax(0,1fr); padding: 1rem; }
+  .system-distance-row, .system-distance-axis { grid-template-columns: minmax(0,1fr) 4rem; gap: .75rem; }
+  .system-distance-row > span { grid-column: 1 / -1; }
+  .system-distance-axis > span:first-child { display: none; }
+}
+html:is([data-a11y-text='150'],[data-a11y-text='200']) :is(.systems-grid,.signal-card,.clock-trend-card > header,.clock-point-reading) { grid-template-columns: minmax(0,1fr); }
+html:is([data-a11y-text='150'],[data-a11y-text='200']) .signal-card > * { grid-column: 1; grid-row: auto; }
+html:is([data-a11y-text='150'],[data-a11y-text='200']) .clock-latest { text-align: start; }
+@media print { .clock-history-link, .clock-date-controls { display: none; } }

@@ -1,0 +1,456 @@
+{
+ "fixtures": {
+  "01_limpio": {
+   "adicionales": {
+    "con_valor": 0,
+    "correctos": 0,
+    "esperados": 0,
+    "sin_verdad": 0,
+    "solo_nombre": 0,
+    "solo_nombre_keys": []
+   },
+   "aviso_sin_texto": false,
+   "banderas": {
+    "ausentes": 0,
+    "correctas": 0,
+    "esperadas": 0,
+    "incorrectas": 0
+   },
+   "bloqueos_unidad": 1,
+   "capturados": 11,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": true,
+   "esperados": 12,
+   "fecha_nacimiento_correcta": null,
+   "fecha_toma_correcta": null,
+   "incorrectos": 0,
+   "rango_lab": {
+    "ausentes": 11,
+    "con_verdad": 11,
+    "correctos": 0,
+    "incorrectos": 0,
+    "sin_verdad": 0
+   },
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "crp"
+   ],
+   "utilizables": 10
+  },
+  "02_abreviaturas": {
+   "adicionales": {
+    "con_valor": 0,
+    "correctos": 0,
+    "esperados": 0,
+    "sin_verdad": 0,
+    "solo_nombre": 0,
+    "solo_nombre_keys": []
+   },
+   "aviso_sin_texto": false,
+   "banderas": {
+    "ausentes": 0,
+    "correctas": 0,
+    "esperadas": 0,
+    "incorrectas": 0
+   },
+   "bloqueos_unidad": 1,
+   "capturados": 5,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": null,
+   "esperados": 18,
+   "fecha_nacimiento_correcta": null,
+   "fecha_toma_correcta": null,
+   "incorrectos": 0,
+   "rango_lab": {
+    "ausentes": 5,
+    "con_verdad": 5,
+    "correctos": 0,
+    "incorrectos": 0,
+    "sin_verdad": 0
+   },
+   "sexo_correcto": true,
+   "text_layer": null,
+   "unit_errors": [
+    "crp"
+   ],
+   "utilizables": 4
+  },
+  "03_unidades_SI": {
+   "adicionales": {
+    "con_valor": 0,
+    "correctos": 0,
+    "esperados": 0,
+    "sin_verdad": 0,
+    "solo_nombre": 0,
+    "solo_nombre_keys": []
+   },
+   "aviso_sin_texto": false,
+   "banderas": {
+    "ausentes": 0,
+    "correctas": 0,
+    "esperadas": 0,
+    "incorrectas": 0
+   },
+   "bloqueos_unidad": 7,
+   "capturados": 9,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": null,
+   "esperados": 13,
+   "fecha_nacimiento_correcta": null,
+   "fecha_toma_correcta": null,
+   "incorrectos": 0,
+   "rango_lab": {
+    "ausentes": 9,
+    "con_verdad": 9,
+    "correctos": 0,
+    "incorrectos": 0,
+    "sin_verdad": 0
+   },
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "albumin",
+    "crp",
+    "glucose",
+    "hdl",
+    "hemoglobin",
+    "total_cholesterol",
+    "triglycerides"
+   ],
+   "utilizables": 2
+  },
+  "04_dos_columnas": {
+   "adicionales": {
+    "con_valor": 0,
+    "correctos": 0,
+    "esperados": 0,
+    "sin_verdad": 0,
+    "solo_nombre": 0,
+    "solo_nombre_keys": []
+   },
+   "aviso_sin_texto": false,
+   "banderas": {
+    "ausentes": 0,
+    "correctas": 0,
+    "esperadas": 0,
+    "incorrectas": 0
+   },
+   "bloqueos_unidad": 1,
+   "capturados": 5,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": true,
+   "esperados": 9,
+   "fecha_nacimiento_correcta": null,
+   "fecha_toma_correcta": null,
+   "incorrectos": 0,
+   "rango_lab": {
+    "ausentes": 0,
+    "con_verdad": 0,
+    "correctos": 0,
+    "incorrectos": 0,
+    "sin_verdad": 0
+   },
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "crp"
+   ],
+   "utilizables": 4
+  },
+  "05_multipagina": {
+   "adicionales": {
+    "con_valor": 0,
+    "correctos": 0,
+    "esperados": 0,
+    "sin_verdad": 0,
+    "solo_nombre": 0,
+    "solo_nombre_keys": []
+   },
+   "aviso_sin_texto": false,
+   "banderas": {
+    "ausentes": 0,
+    "correctas": 0,
+    "esperadas": 0,
+    "incorrectas": 0
+   },
+   "bloqueos_unidad": 0,
+   "capturados": 0,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": true,
+   "esperados": 10,
+   "fecha_nacimiento_correcta": null,
+   "fecha_toma_correcta": null,
+   "incorrectos": 0,
+   "rango_lab": {
+    "ausentes": 0,
+    "con_verdad": 0,
+    "correctos": 0,
+    "incorrectos": 0,
+    "sin_verdad": 0
+   },
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [],
+   "utilizables": 0
+  },
+  "06_escaneado": {
+   "adicionales": {
+    "con_valor": 0,
+    "correctos": 0,
+    "esperados": 0,
+    "sin_verdad": 0,
+    "solo_nombre": 0,
+    "solo_nombre_keys": []
+   },
+   "aviso_sin_texto": false,
+   "banderas": {
+    "ausentes": 0,
+    "correctas": 0,
+    "esperadas": 0,
+    "incorrectas": 0
+   },
+   "bloqueos_unidad": 0,
+   "capturados": 0,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": null,
+   "esperados": 0,
+   "fecha_nacimiento_correcta": null,
+   "fecha_toma_correcta": null,
+   "incorrectos": 0,
+   "rango_lab": {
+    "ausentes": 0,
+    "con_verdad": 0,
+    "correctos": 0,
+    "incorrectos": 0,
+    "sin_verdad": 0
+   },
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [],
+   "utilizables": 0
+  },
+  "07_trampas": {
+   "adicionales": {
+    "con_valor": 0,
+    "correctos": 0,
+    "esperados": 0,
+    "sin_verdad": 0,
+    "solo_nombre": 0,
+    "solo_nombre_keys": []
+   },
+   "aviso_sin_texto": false,
+   "banderas": {
+    "ausentes": 0,
+    "correctas": 0,
+    "esperadas": 0,
+    "incorrectas": 0
+   },
+   "bloqueos_unidad": 3,
+   "capturados": 16,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": true,
+   "esperados": 22,
+   "fecha_nacimiento_correcta": null,
+   "fecha_toma_correcta": null,
+   "incorrectos": 0,
+   "rango_lab": {
+    "ausentes": 16,
+    "con_verdad": 16,
+    "correctos": 0,
+    "incorrectos": 0,
+    "sin_verdad": 0
+   },
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "chloride",
+    "potassium",
+    "sodium"
+   ],
+   "utilizables": 13
+  },
+  "08_colisiones": {
+   "adicionales": {
+    "con_valor": 0,
+    "correctos": 0,
+    "esperados": 2,
+    "sin_verdad": 0,
+    "solo_nombre": 2,
+    "solo_nombre_keys": [
+     "direct_bilirubin",
+     "vldl"
+    ]
+   },
+   "aviso_sin_texto": false,
+   "banderas": {
+    "ausentes": 0,
+    "correctas": 0,
+    "esperadas": 0,
+    "incorrectas": 0
+   },
+   "bloqueos_unidad": 1,
+   "capturados": 5,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [
+    {
+     "key": "creatinine",
+     "motivo": "analito espurio o mal asignado: creatinine no está en la verdad del fixture (value=95.0, original=null) [biomarkers, status=ok]"
+    },
+    {
+     "key": "sodium",
+     "motivo": "analito espurio o mal asignado: sodium no está en la verdad del fixture (value=null, original=80.0) [biomarkers, status=requiere_revision]"
+    }
+   ],
+   "edad_correcta": true,
+   "esperados": 11,
+   "fecha_nacimiento_correcta": null,
+   "fecha_toma_correcta": null,
+   "incorrectos": 2,
+   "rango_lab": {
+    "ausentes": 5,
+    "con_verdad": 5,
+    "correctos": 0,
+    "incorrectos": 0,
+    "sin_verdad": 0
+   },
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "sodium"
+   ],
+   "utilizables": 5
+  },
+  "09_formato_unidad_primero": {
+   "adicionales": {
+    "con_valor": 0,
+    "correctos": 0,
+    "esperados": 5,
+    "sin_verdad": 0,
+    "solo_nombre": 5,
+    "solo_nombre_keys": [
+     "direct_bilirubin",
+     "inr",
+     "ldh",
+     "total_proteins",
+     "vldl"
+    ]
+   },
+   "aviso_sin_texto": false,
+   "banderas": {
+    "ausentes": 0,
+    "correctas": 0,
+    "esperadas": 0,
+    "incorrectas": 0
+   },
+   "bloqueos_unidad": 0,
+   "capturados": 0,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [
+    {
+     "key": "free_t4",
+     "motivo": "value 4.0 ≠ canónico 1.21 ng/dL (impreso 1.21 ng/dL) [supplementary_biomarkers, status=ok]"
+    }
+   ],
+   "edad_correcta": null,
+   "esperados": 29,
+   "fecha_nacimiento_correcta": null,
+   "fecha_toma_correcta": null,
+   "incorrectos": 1,
+   "rango_lab": {
+    "ausentes": 0,
+    "con_verdad": 0,
+    "correctos": 0,
+    "incorrectos": 0,
+    "sin_verdad": 0
+   },
+   "sexo_correcto": true,
+   "text_layer": null,
+   "unit_errors": [],
+   "utilizables": 0
+  },
+  "10_numeros_en_etiqueta": {
+   "adicionales": {
+    "con_valor": 0,
+    "correctos": 0,
+    "esperados": 1,
+    "sin_verdad": 0,
+    "solo_nombre": 1,
+    "solo_nombre_keys": [
+     "vitamin_b12"
+    ]
+   },
+   "aviso_sin_texto": false,
+   "banderas": {
+    "ausentes": 0,
+    "correctas": 0,
+    "esperadas": 0,
+    "incorrectas": 0
+   },
+   "bloqueos_unidad": 1,
+   "capturados": 0,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [
+    {
+     "key": "hemoglobin",
+     "motivo": "analito espurio o mal asignado: hemoglobin no está en la verdad del fixture (value=null, original=1.0) [biomarkers, status=requiere_revision]"
+    },
+    {
+     "key": "hba1c",
+     "motivo": "value 1.0 ≠ canónico 5.4 % (impreso 5.4 %) [biomarkers, status=ok]"
+    },
+    {
+     "key": "vitamin_d_25oh",
+     "motivo": "value 25.0 ≠ canónico 27.3 ng/mL (impreso 27.3 ng/mL) [supplementary_biomarkers, status=ok]"
+    },
+    {
+     "key": "free_t4",
+     "motivo": "value 4.0 ≠ canónico 1.21 ng/dL (impreso 1.21 ng/dL) [supplementary_biomarkers, status=ok]"
+    }
+   ],
+   "edad_correcta": null,
+   "esperados": 6,
+   "fecha_nacimiento_correcta": null,
+   "fecha_toma_correcta": null,
+   "incorrectos": 4,
+   "rango_lab": {
+    "ausentes": 0,
+    "con_verdad": 0,
+    "correctos": 0,
+    "incorrectos": 0,
+    "sin_verdad": 0
+   },
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "hemoglobin"
+   ],
+   "utilizables": 0
+  }
+ },
+ "formato": "ingesta-metricas-v1",
+ "totales": {
+  "bloqueos_unidad": 15,
+  "capturados": 51,
+  "esperados": 130,
+  "incorrectos": 7,
+  "utilizables": 38
+ }
+}

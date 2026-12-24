@@ -1,0 +1,39 @@
+/* The report, current progress and the next review action stay recognizable. */
+.pdf-review-heading { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 1.5rem; padding-block: 1.5rem; margin-block: .5rem; border-block: 1px solid var(--line); }
+.pdf-review-heading > div { min-width: 0; }
+.pdf-review-heading h3 { font-size: 1.25rem; margin: 0 0 .4rem; }
+.pdf-review-heading p { font-size: .875rem; color: var(--muted); margin: 0; }
+.pdf-review-heading .button { font-size: .8125rem; white-space: normal; }
+.pdf-review-tools { margin: 1.5rem 0 1rem; padding-top: 1rem; border-top: 1px solid var(--line); }
+.pdf-review-tools > label { display: block; font-size: .875rem; margin-bottom: .5rem; }
+.pdf-review-tools > input { width: 100%; }
+.pdf-review-confirm { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .75rem 1rem; margin-top: 1rem; }
+.pdf-review-confirm > p { margin: 0; max-width: 42ch; font-size: .8125rem; color: var(--muted); }
+.pdf-review-confirm > button { font-size: .8125rem; white-space: normal; }
+#reviewFilter { gap: .5rem; }
+#reviewFilter .button { font-size: .75rem; font-weight: 500; padding: .5rem .65rem; }
+#reviewFilter [data-review-count] { min-width: 1.25em; font-size: .75rem; font-variant-numeric: tabular-nums; }
+#reviewCount { font-size: .8125rem; color: var(--muted); margin-bottom: .5rem; }
+#pdfReviewGrid { display: block; }
+.pdf-review-group { min-width: 0; margin: 1.75rem 0 0; padding: .5rem 0 0; border: 0; border-top: 1px solid var(--line); }
+.pdf-review-group > legend { max-width: 100%; padding: 0 .75rem 0 0; font-size: 1rem; font-weight: 650; overflow-wrap: anywhere; }
+.pdf-review-group > legend > span { display: inline-block; margin-inline-start: .65rem; font-size: .75rem; font-weight: 400; color: var(--muted); }
+.pdf-review-group > .field-editor:last-child { border-bottom: 0; }
+.pdf-review-empty { padding-block: 1.5rem; }
+.pdf-review-empty h4 { font-size: 1.0625rem; }
+.pdf-review-empty p { font-size: .875rem; color: var(--muted); }
+.pdf-unsupported:has(.pdf-extra-results) { padding: 0; background: transparent; border-block: 1px solid var(--line); border-radius: 0; }
+.pdf-extra-results > summary { display: flex; align-items: center; min-height: 56px; font-size: .8125rem; }
+.pdf-extra-results > p { font-size: .8125rem; color: var(--muted); }
+.pdf-extra-results ul { list-style: none; padding: 0; margin: 0 0 1rem; }
+.pdf-extra-results li { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem .75rem; padding-block: .875rem; border-top: 1px solid var(--line); font-size: .8125rem; overflow-wrap: anywhere; }
+.pdf-extra-results li > small { flex-basis: 100%; font-size: .75rem; color: var(--muted); }
+.field-review-state { color: var(--muted); }
+.field-review-state[data-review-state='confirmed'] { color: var(--teal); }
+.field-review-state[data-review-state='issue'] { color: var(--warn); }
+#pdfReviewTitle, #pdfReviewNext, #pdfReviewTools, #pdfReviewGrid :is(input,button) { scroll-margin-top: calc(var(--topbar-h) + 1.5rem); }
+@media(max-width:760px) {
+  .pdf-review-heading { align-items: stretch; }
+  .pdf-review-heading > .button { width: 100%; }
+  .pdf-review-confirm > button { width: 100%; }
+}

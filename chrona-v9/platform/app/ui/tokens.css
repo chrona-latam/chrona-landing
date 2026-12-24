@@ -1,0 +1,47 @@
+@font-face {
+  font-family: 'Inter'; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url('../assets/fonts/inter-latin-variable.woff2') format('woff2');
+}
+:root {
+  color-scheme: light;
+  --paper: oklch(98% .004 290); --surface: oklch(99.5% .002 290);
+  --surface-strong: oklch(95.7% .008 290); --ink: oklch(25% .021 290);
+  --muted: oklch(46% .024 290); --line: oklch(87% .015 290);
+  --control-border: oklch(57% .025 290); --accent: oklch(46% .19 294);
+  --on-accent: oklch(99% .003 290); --accent-soft: oklch(94% .028 294);
+  --teal: oklch(43% .075 185); --inside-soft: oklch(95% .023 185);
+  --violet: var(--accent); --outside-soft: var(--accent-soft);
+  --blue: oklch(47% .14 255); --blue-soft: oklch(95% .018 255);
+  --warn: oklch(45% .095 65); --warn-soft: oklch(96% .03 75);
+  --danger: oklch(43% .17 25); --danger-soft: oklch(95% .024 25);
+  --focus: oklch(49% .19 280); --chart-grid: oklch(80% .02 290);
+  --chart-area: oklch(80% .055 185 / .28); --chart-lab: oklch(48% .13 55);
+  --shadow: 0 2px 5px oklch(20% .02 290 / .04), 0 12px 28px oklch(20% .02 290 / .06);
+  --soft-shadow: 0 2px 6px oklch(20% .02 290 / .04); --deep-shadow: var(--shadow);
+  --navy: var(--ink); --text-muted: var(--muted); --soft: var(--paper);
+  --rule: var(--line); --rule-strong: var(--control-border); --band: var(--chart-grid);
+  --inside: var(--teal); --inside-text: var(--teal); --outside: var(--accent);
+  --outside-text: var(--accent); --warn-text: var(--warn); --orange: var(--chart-lab);
+  --purple: var(--accent); --pink: var(--accent-soft); --ink-soft: var(--surface-strong);
+  --grad-cta: var(--accent); --grad-soft: var(--surface-strong); --grad-text: var(--ink);
+  --lift-shadow: var(--soft-shadow);
+  --r-xs: 6px; --r-sm: 8px; --r-md: 10px; --r-card: 12px; --r-pill: 999px;
+  --body: 'Inter', ui-sans-serif, system-ui, -apple-system, 'Segoe UI', sans-serif;
+  --display: var(--body); --data: var(--body);
+  --topbar-h: 4.75rem; --sidebar-w: 14rem; --content-max: 1480px;
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --paper: oklch(18% .009 290); --surface: oklch(22% .012 290);
+  --surface-strong: oklch(27% .016 290); --ink: oklch(94% .008 290);
+  --muted: oklch(76% .018 290); --line: oklch(37% .02 290);
+  --control-border: oklch(60% .025 290); --accent: oklch(80% .105 294);
+  --on-accent: oklch(18% .035 290); --accent-soft: oklch(30% .047 294);
+  --teal: oklch(79% .09 185); --inside-soft: oklch(27% .03 185);
+  --blue: oklch(79% .1 255); --blue-soft: oklch(28% .035 255);
+  --warn: oklch(83% .11 75); --warn-soft: oklch(29% .035 75);
+  --danger: oklch(80% .11 25); --danger-soft: oklch(28% .04 25);
+  --focus: oklch(83% .1 280); --chart-grid: oklch(48% .025 290);
+  --chart-area: oklch(65% .07 185 / .23); --chart-lab: oklch(82% .11 65);
+  --shadow: 0 2px 6px oklch(8% .005 290 / .2), 0 14px 32px oklch(8% .005 290 / .25);
+}

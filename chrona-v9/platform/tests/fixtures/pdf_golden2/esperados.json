@@ -1,0 +1,1896 @@
+{
+ "formato": "ingesta-esperados-v2",
+ "descripcion": "Segunda parte del golden VISIBLE (preparación de la ronda 4, decisión del usuario del 2026-10-07): fixtures 09 y 10, y verdad adicional de 01-08 (rango impreso por el laboratorio y fechas) que no cabe en platform/tests/fixtures/pdf/ porque esa carpeta es fija desde la Ola 1.",
+ "convenciones": {
+  "pdf_value_text": "token tal como se imprime en el PDF (gen.py/gen2.py, línea en fuente_pdf), con bandera si la trae",
+  "pdf_value": "lectura numérica del token: coma = decimal; punto seguido de exactamente 3 dígitos = separador de miles",
+  "canonical_value": "en la unidad canónica de Chrona (pdf_parser.EXPECTED_UNITS). De truth.json; si truth.json no trae sufijo, el valor está en la unidad impresa y solo se aplican cambios de prefijo/notación SI (ESPEC, precisión de la regla 2). null si no se conoce",
+  "canonical_decimales": "decimales de la verdad canónica; la tolerancia con conversión es max(0,01·|b|, 0,5·10^-decimales)",
+  "conversion": "null si el número canónico es el impreso; si no, el tipo de conversión y su fuente",
+  "censored": "{operador, limite, unidad} impresos; limite_canonico solo por prefijo SI",
+  "capturable": "false si Chrona no tiene key interna (cuenta en esperados, nunca se captura)",
+  "lab_reference": "rango IMPRESO por el laboratorio en la fila del marcador: {texto, min, max, tipo}; texto sin los corchetes o paréntesis que lo delimitan; tipo ∈ {intervalo, hasta, menor_a, mayor_a, desde, tabla, otro}; null = la fila no trae rango (una tabla de categorías nunca es el rango de un marcador). Es un dato del informe, no una referencia de Chrona",
+  "flag": "bandera impresa junto al resultado (↑ ↓ H L *), o null",
+  "fila_unidad_si": "segunda fila con el MISMO resultado en unidad SI (no es otro valor)",
+  "adicionales": "marcadores fuera de las 36 keys con su valor impreso; solo cuentan como detectados si se leyó su valor",
+  "fecha_toma / fecha_nacimiento": "ISO AAAA-MM-DD; null si el informe no la imprime"
+ },
+ "fixtures": {
+  "09_formato_unidad_primero": {
+   "pdf": "09_formato_unidad_primero.pdf",
+   "text_layer": true,
+   "age": 39,
+   "sex": "male",
+   "fecha_toma": "2025-03-03",
+   "fecha_nacimiento": "1985-06-14",
+   "fuente_demografia": "gen_09_formato_unidad_primero.py:37,38,45 («F. Nacimiento : 14/06/1985 Sexo: M»; «Fecha Toma de Muestra : 03/03/25 8:12»; sin campo «Edad»: 39 años cumplidos entre las dos fechas)",
+   "espera_aviso_sin_texto": false,
+   "espera_demografia": true,
+   "trampas": [
+    "No hay campo 'Edad': se calcula con F. Nacimiento y Fecha Toma de Muestra.",
+    "Fecha Toma con año de 2 dígitos y hora ('03/03/25 8:12').",
+    "'Fecha Impresión: 2 de octubre de 2026' NO es la fecha de la muestra (daría 41).",
+    "Fechas de 'Resultado Anterior' (11/09/24) NO son la fecha de la muestra.",
+    "'Sexo: M' va en la misma línea que 'F. Nacimiento'.",
+    "Notas con edad que NO son del paciente: 'mayores de 18 años', 'Adulto (>=20 años)'."
+   ],
+   "no_asignar": [
+    "Ind. SGOT/SGPT 0.77 (razón: no es AST ni ALT)",
+    "Colesterol No-HDL 146 (no es HDL)",
+    "R.A. Linfocitos 2.30 (recuento absoluto: no es lymphocyte_pct)",
+    "R.A. Neutrófilos 4.31 (no es neutrophil_pct)",
+    "Urea 0.28 g/L (no es bun)",
+    "Indice FIB-4 0.67 (índice calculado; nunca input)",
+    "CKD-EPI 106 (eGFR calculado; nunca input)",
+    "Segunda fila en unidad SI (mmol/L, ukat/L, umol/L, g/L): es el MISMO resultado, no otro valor",
+    "Columna 'Resultado Anterior' (88, 22, 205...): es otro examen de otra fecha",
+    "Columna 'Intervalo de Referencia'",
+    "Tabla 'Valores de Referencia del Perfil Lipídico' (200, 150, 40...)",
+    "Ac. Anti DNA / ANA: cualitativos"
+   ],
+   "repetidos_mismo_valor": [
+    "ast",
+    "alkaline_phosphatase",
+    "bilirubin",
+    "total_cholesterol"
+   ],
+   "faltan_para_phenoage": [
+    "crp"
+   ],
+   "analitos": [
+    {
+     "truth_key": "glucose",
+     "key": "glucose",
+     "etiqueta_pdf": "Glucosa",
+     "pdf_value_text": "91",
+     "pdf_value": 91,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2
+     ],
+     "canonical_value": 91,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.glucose.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "70 - 99",
+      "min": 70,
+      "max": 99,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": {
+      "unidad": "mmol/L",
+      "valor": 5.05
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:262",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "ast",
+     "key": "ast",
+     "etiqueta_pdf": "SGOT",
+     "pdf_value_text": "24",
+     "pdf_value": 24,
+     "pdf_unit": "U/L",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2,
+      3
+     ],
+     "canonical_value": 24,
+     "canonical_unit": "U/L",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.ast.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "Hasta 50",
+      "min": null,
+      "max": 50,
+      "tipo": "hasta"
+     },
+     "fila_unidad_si": {
+      "unidad": "ukat/L",
+      "valor": 0.4
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:263,284",
+     "nota": "unidad antes del resultado; repetido con el mismo valor en las páginas [2, 3]"
+    },
+    {
+     "truth_key": "alt",
+     "key": "alt",
+     "etiqueta_pdf": "SGPT",
+     "pdf_value_text": "31",
+     "pdf_value": 31,
+     "pdf_unit": "U/L",
+     "flag": null,
+     "page": 3,
+     "paginas": [
+      3
+     ],
+     "canonical_value": 31,
+     "canonical_unit": "U/L",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.alt.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "Hasta 50",
+      "min": null,
+      "max": 50,
+      "tipo": "hasta"
+     },
+     "fila_unidad_si": {
+      "unidad": "ukat/L",
+      "valor": 0.52
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:285",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "ggt",
+     "key": "ggt",
+     "etiqueta_pdf": "GGT",
+     "pdf_value_text": "22",
+     "pdf_value": 22,
+     "pdf_unit": "U/L",
+     "flag": null,
+     "page": 3,
+     "paginas": [
+      3
+     ],
+     "canonical_value": 22,
+     "canonical_unit": "U/L",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.ggt.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "Hasta 60",
+      "min": null,
+      "max": 60,
+      "tipo": "hasta"
+     },
+     "fila_unidad_si": {
+      "unidad": "ukat/L",
+      "valor": 0.37
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:287",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "alkaline_phosphatase",
+     "key": "alkaline_phosphatase",
+     "etiqueta_pdf": "Fosf. Alcalinas",
+     "pdf_value_text": "72",
+     "pdf_value": 72,
+     "pdf_unit": "U/L",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2,
+      3
+     ],
+     "canonical_value": 72,
+     "canonical_unit": "U/L",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.alkaline_phosphatase.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "45 - 115",
+      "min": 45,
+      "max": 115,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": {
+      "unidad": "ukat/L",
+      "valor": 1.2
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:265,288",
+     "nota": "unidad antes del resultado; repetido con el mismo valor en las páginas [2, 3]"
+    },
+    {
+     "truth_key": "total_cholesterol",
+     "key": "total_cholesterol",
+     "etiqueta_pdf": "Colesterol Total",
+     "pdf_value_text": "198",
+     "pdf_value": 198,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2,
+      4
+     ],
+     "canonical_value": 198,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.total_cholesterol.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "Menor a 200",
+      "min": null,
+      "max": 200,
+      "tipo": "menor_a"
+     },
+     "fila_unidad_si": {
+      "unidad": "mmol/L",
+      "valor": 5.12
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:266,316",
+     "nota": "unidad antes del resultado; repetido con el mismo valor en las páginas [2, 4]; en la página 4 la fila no trae columna de referencia (el rango es el de la página 2)"
+    },
+    {
+     "truth_key": "bilirubin",
+     "key": "bilirubin",
+     "etiqueta_pdf": "Bilirrubina Total",
+     "pdf_value_text": "0.71",
+     "pdf_value": 0.71,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2,
+      3
+     ],
+     "canonical_value": 0.71,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 2,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.bilirubin.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "Hasta 1.0",
+      "min": null,
+      "max": 1.0,
+      "tipo": "hasta"
+     },
+     "fila_unidad_si": {
+      "unidad": "umol/L",
+      "valor": 12.1
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:267,289",
+     "nota": "unidad antes del resultado; repetido con el mismo valor en las páginas [2, 3]"
+    },
+    {
+     "truth_key": "albumin",
+     "key": "albumin",
+     "etiqueta_pdf": "Albúmina",
+     "pdf_value_text": "4.4",
+     "pdf_value": 4.4,
+     "pdf_unit": "g/dL",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2
+     ],
+     "canonical_value": 4.4,
+     "canonical_unit": "g/dL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.albumin.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "3.5 - 5.0",
+      "min": 3.5,
+      "max": 5.0,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": {
+      "unidad": "g/L",
+      "valor": 44
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:269",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "bun",
+     "key": "bun",
+     "etiqueta_pdf": "Nitrógeno Ureico",
+     "pdf_value_text": "13.2",
+     "pdf_value": 13.2,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2
+     ],
+     "canonical_value": 13.2,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.bun.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "8.0 - 25.0",
+      "min": 8.0,
+      "max": 25.0,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": {
+      "unidad": "mmol/L",
+      "valor": 4.7
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:270",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "uric_acid",
+     "key": "uric_acid",
+     "etiqueta_pdf": "Acido Urico",
+     "pdf_value_text": "6.2",
+     "pdf_value": 6.2,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2
+     ],
+     "canonical_value": 6.2,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.uric_acid.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "3.6 - 8.5",
+      "min": 3.6,
+      "max": 8.5,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": {
+      "unidad": "umol/L",
+      "valor": 369
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:272",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "calcium",
+     "key": "calcium",
+     "etiqueta_pdf": "Calcio",
+     "pdf_value_text": "9.6",
+     "pdf_value": 9.6,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2
+     ],
+     "canonical_value": 9.6,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.calcium.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "8.5 - 10.5",
+      "min": 8.5,
+      "max": 10.5,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": {
+      "unidad": "mmol/L",
+      "valor": 2.4
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:273",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "phosphorus",
+     "key": "phosphorus",
+     "etiqueta_pdf": "Fósforo",
+     "pdf_value_text": "3.4",
+     "pdf_value": 3.4,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2
+     ],
+     "canonical_value": 3.4,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.phosphorus.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "2.5 - 4.5",
+      "min": 2.5,
+      "max": 4.5,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": {
+      "unidad": "mmol/L",
+      "valor": 1.1
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:274",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "creatinine",
+     "key": "creatinine",
+     "etiqueta_pdf": "Creatinina",
+     "pdf_value_text": "0.94",
+     "pdf_value": 0.94,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 5,
+     "paginas": [
+      5
+     ],
+     "canonical_value": 0.94,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 2,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.creatinine.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "0.70 - 1.20",
+      "min": 0.7,
+      "max": 1.2,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": {
+      "unidad": "umol/L",
+      "valor": 83
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:346",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "triglycerides",
+     "key": "triglycerides",
+     "etiqueta_pdf": "Triglicéridos",
+     "pdf_value_text": "168",
+     "pdf_value": 168,
+     "pdf_unit": "mg/dL",
+     "flag": "↑",
+     "page": 4,
+     "paginas": [
+      4
+     ],
+     "canonical_value": 168,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.triglycerides.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": null,
+     "fila_unidad_si": {
+      "unidad": "mmol/L",
+      "valor": 1.9
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:317",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "hdl",
+     "key": "hdl",
+     "etiqueta_pdf": "Colesterol HDL",
+     "pdf_value_text": "52",
+     "pdf_value": 52,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 4,
+     "paginas": [
+      4
+     ],
+     "canonical_value": 52,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.hdl.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": null,
+     "fila_unidad_si": {
+      "unidad": "mmol/L",
+      "valor": 1.34
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:318",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "ldl",
+     "key": "ldl",
+     "etiqueta_pdf": "Colesterol LDL Calculado",
+     "pdf_value_text": "112",
+     "pdf_value": 112,
+     "pdf_unit": "mg/dL",
+     "flag": "↑",
+     "page": 4,
+     "paginas": [
+      4
+     ],
+     "canonical_value": 112,
+     "canonical_unit": "mg/dL",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.ldl.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": null,
+     "fila_unidad_si": {
+      "unidad": "mmol/L",
+      "valor": 2.9
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:319",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "tsh",
+     "key": "tsh",
+     "etiqueta_pdf": "Hormona Estimulante de la Tiroides (TSH)",
+     "pdf_value_text": "1.85",
+     "pdf_value": 1.85,
+     "pdf_unit": "uUI/mL",
+     "flag": null,
+     "page": 7,
+     "paginas": [
+      7
+     ],
+     "canonical_value": 1.85,
+     "canonical_unit": "uUI/mL",
+     "canonical_decimales": 2,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.tsh.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "0.27 - 4.20",
+      "min": 0.27,
+      "max": 4.2,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:365,368",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "free_t4",
+     "key": "free_t4",
+     "etiqueta_pdf": "Tiroxina Libre (FT4)",
+     "pdf_value_text": "1.21",
+     "pdf_value": 1.21,
+     "pdf_unit": "ng/dL",
+     "flag": null,
+     "page": 7,
+     "paginas": [
+      7
+     ],
+     "canonical_value": 1.21,
+     "canonical_unit": "ng/dL",
+     "canonical_decimales": 2,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.free_t4.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "0.93 - 1.70",
+      "min": 0.93,
+      "max": 1.7,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:372,374",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "vitamin_d_25oh",
+     "key": "vitamin_d_25oh",
+     "etiqueta_pdf": "25-OH-Vitamina D",
+     "pdf_value_text": "27.3",
+     "pdf_value": 27.3,
+     "pdf_unit": "ng/mL",
+     "flag": null,
+     "page": 8,
+     "paginas": [
+      8
+     ],
+     "canonical_value": 27.3,
+     "canonical_unit": "ng/mL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.vitamin_d_25oh.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "20 - 50",
+      "min": 20,
+      "max": 50,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:383,385",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "rbc",
+     "key": "rbc",
+     "etiqueta_pdf": "Eritrocitos",
+     "pdf_value_text": "5.12",
+     "pdf_value": 5.12,
+     "pdf_unit": "x 10^6/µL",
+     "flag": null,
+     "page": 9,
+     "paginas": [
+      9
+     ],
+     "canonical_value": 5.12,
+     "canonical_unit": "10^6 cells/uL",
+     "canonical_decimales": 2,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.rbc.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "4.50 - 5.90",
+      "min": 4.5,
+      "max": 5.9,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:408",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "hemoglobin",
+     "key": "hemoglobin",
+     "etiqueta_pdf": "Hemoglobina",
+     "pdf_value_text": "15.1",
+     "pdf_value": 15.1,
+     "pdf_unit": "g/dL",
+     "flag": null,
+     "page": 9,
+     "paginas": [
+      9
+     ],
+     "canonical_value": 15.1,
+     "canonical_unit": "g/dL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.hemoglobin.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "13.5 - 17.5",
+      "min": 13.5,
+      "max": 17.5,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:409",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "hematocrit",
+     "key": "hematocrit",
+     "etiqueta_pdf": "Hematocrito",
+     "pdf_value_text": "45.2",
+     "pdf_value": 45.2,
+     "pdf_unit": "%",
+     "flag": null,
+     "page": 9,
+     "paginas": [
+      9
+     ],
+     "canonical_value": 45.2,
+     "canonical_unit": "%",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.hematocrit.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "41.0 - 53.0",
+      "min": 41.0,
+      "max": 53.0,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:410",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "mcv",
+     "key": "mcv",
+     "etiqueta_pdf": "VCM",
+     "pdf_value_text": "87.6",
+     "pdf_value": 87.6,
+     "pdf_unit": "fL",
+     "flag": null,
+     "page": 9,
+     "paginas": [
+      9
+     ],
+     "canonical_value": 87.6,
+     "canonical_unit": "fL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.mcv.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "80.0 - 100.0",
+      "min": 80.0,
+      "max": 100.0,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:411",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "rdw",
+     "key": "rdw",
+     "etiqueta_pdf": "RDW",
+     "pdf_value_text": "12.7",
+     "pdf_value": 12.7,
+     "pdf_unit": "%",
+     "flag": null,
+     "page": 9,
+     "paginas": [
+      9
+     ],
+     "canonical_value": 12.7,
+     "canonical_unit": "%",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.rdw.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "11.6 - 14.6",
+      "min": 11.6,
+      "max": 14.6,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:414",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "wbc",
+     "key": "wbc",
+     "etiqueta_pdf": "Leucocitos",
+     "pdf_value_text": "7.4",
+     "pdf_value": 7.4,
+     "pdf_unit": "x 10^3/µL",
+     "flag": null,
+     "page": 9,
+     "paginas": [
+      9
+     ],
+     "canonical_value": 7.4,
+     "canonical_unit": "10^3 cells/uL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.wbc.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "4.5 - 11.0",
+      "min": 4.5,
+      "max": 11.0,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:417",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "neutrophil_pct",
+     "key": "neutrophil_pct",
+     "etiqueta_pdf": "Neutrófilos (Segmentados)",
+     "pdf_value_text": "58.2",
+     "pdf_value": 58.2,
+     "pdf_unit": "%",
+     "flag": null,
+     "page": 9,
+     "paginas": [
+      9
+     ],
+     "canonical_value": 58.2,
+     "canonical_unit": "%",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.neutrophil_pct.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "50.0 - 70.0",
+      "min": 50.0,
+      "max": 70.0,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:420",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "lymphocyte_pct",
+     "key": "lymphocyte_pct",
+     "etiqueta_pdf": "Linfocitos",
+     "pdf_value_text": "31.1",
+     "pdf_value": 31.1,
+     "pdf_unit": "%",
+     "flag": null,
+     "page": 9,
+     "paginas": [
+      9
+     ],
+     "canonical_value": 31.1,
+     "canonical_unit": "%",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.lymphocyte_pct.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "25.0 - 40.0",
+      "min": 25.0,
+      "max": 40.0,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:421",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "monocyte_pct",
+     "key": "monocyte_pct",
+     "etiqueta_pdf": "Monocitos",
+     "pdf_value_text": "7.6",
+     "pdf_value": 7.6,
+     "pdf_unit": "%",
+     "flag": null,
+     "page": 9,
+     "paginas": [
+      9
+     ],
+     "canonical_value": 7.6,
+     "canonical_unit": "%",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.monocyte_pct.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "4.0 - 12.0",
+      "min": 4.0,
+      "max": 12.0,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:422",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "platelets",
+     "key": "platelets",
+     "etiqueta_pdf": "Plaquetas",
+     "pdf_value_text": "250",
+     "pdf_value": 250,
+     "pdf_unit": "x 10^3/µL",
+     "flag": null,
+     "page": 9,
+     "paginas": [
+      9
+     ],
+     "canonical_value": 250,
+     "canonical_unit": "10^3 cells/uL",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "09_formato_unidad_primero_truth.json esperados.platelets.valor",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": {
+      "texto": "140 - 400",
+      "min": 140,
+      "max": 400,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:428",
+     "nota": "unidad antes del resultado"
+    }
+   ],
+   "adicionales": [
+    {
+     "truth_key": "ldh",
+     "key": "ldh",
+     "etiqueta_pdf": "LDH",
+     "pdf_value_text": "180",
+     "pdf_value": 180,
+     "pdf_unit": "U/L",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2
+     ],
+     "lab_reference": {
+      "texto": "135 - 225",
+      "min": 135,
+      "max": 225,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": {
+      "unidad": "ukat/L",
+      "valor": 3.0
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:264",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "total_proteins",
+     "key": "total_proteins",
+     "etiqueta_pdf": "Proteinas Totales",
+     "pdf_value_text": "7.1",
+     "pdf_value": 7.1,
+     "pdf_unit": "g/dL",
+     "flag": null,
+     "page": 2,
+     "paginas": [
+      2
+     ],
+     "lab_reference": {
+      "texto": "6.0 - 8.0",
+      "min": 6.0,
+      "max": 8.0,
+      "tipo": "intervalo"
+     },
+     "fila_unidad_si": {
+      "unidad": "g/L",
+      "valor": 71
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:268",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "direct_bilirubin",
+     "key": "direct_bilirubin",
+     "etiqueta_pdf": "Bilirrubina Directa",
+     "pdf_value_text": "0.21",
+     "pdf_value": 0.21,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 3,
+     "paginas": [
+      3
+     ],
+     "lab_reference": {
+      "texto": "Hasta 0.3",
+      "min": null,
+      "max": 0.3,
+      "tipo": "hasta"
+     },
+     "fila_unidad_si": {
+      "unidad": "umol/L",
+      "valor": 3.59
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:290",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "inr",
+     "key": "inr",
+     "etiqueta_pdf": "INR",
+     "pdf_value_text": "1.0",
+     "pdf_value": 1,
+     "pdf_unit": "",
+     "flag": null,
+     "page": 3,
+     "paginas": [
+      3
+     ],
+     "lab_reference": null,
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:298",
+     "nota": "unidad antes del resultado"
+    },
+    {
+     "truth_key": "vldl",
+     "key": "vldl",
+     "etiqueta_pdf": "Colesterol VLDL Calculado",
+     "pdf_value_text": "34",
+     "pdf_value": 34,
+     "pdf_unit": "mg/dL",
+     "flag": null,
+     "page": 4,
+     "paginas": [
+      4
+     ],
+     "lab_reference": null,
+     "fila_unidad_si": {
+      "unidad": "mmol/L",
+      "valor": 0.88
+     },
+     "fuente_pdf": "gen_09_formato_unidad_primero.py:320",
+     "nota": "unidad antes del resultado"
+    }
+   ],
+   "fuente": "09_formato_unidad_primero_truth.json (entregado por el usuario el 2026-10-07; mismo contenido que orquesta/olas/ingesta/fixture_09/), verificado contra el texto del PDF"
+  },
+  "10_numeros_en_etiqueta": {
+   "pdf": "10_numeros_en_etiqueta.pdf",
+   "text_layer": true,
+   "age": null,
+   "sex": null,
+   "fecha_toma": null,
+   "fecha_nacimiento": null,
+   "fuente_demografia": "gen_10_numeros_en_etiqueta.py: sin datos de paciente (edad, sexo y fechas deben quedar null)",
+   "espera_aviso_sin_texto": false,
+   "espera_demografia": false,
+   "trampas": [
+    "un número que forma parte de la etiqueta o de la unidad nunca es un valor: FT4, T4, 25-OH, A1c, B12, x 10^6/µL, 10^3/µL (decisión del usuario del 2026-10-07)",
+    "«Hemoglobina glicosilada A1c» no es hemoglobin",
+    "ninguna fila trae rango de referencia ni bandera: un lab_reference o lab_flag es incorrecto"
+   ],
+   "no_asignar": [],
+   "analitos": [
+    {
+     "truth_key": "free_t4",
+     "key": "free_t4",
+     "etiqueta_pdf": "T4 libre (FT4)",
+     "pdf_value_text": "1.21",
+     "pdf_value": 1.21,
+     "pdf_unit": "ng/dL",
+     "flag": null,
+     "page": 1,
+     "paginas": [
+      1
+     ],
+     "canonical_value": 1.21,
+     "canonical_unit": "ng/dL",
+     "canonical_decimales": 2,
+     "conversion": null,
+     "fuente_canonico": "gen_10_numeros_en_etiqueta.py (valor de prueba impreso; los de 09 y 07)",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": null,
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_10_numeros_en_etiqueta.py:15",
+     "nota": "«FT4»/«T4»: el 4 de la etiqueta no es el resultado"
+    },
+    {
+     "truth_key": "vitamin_d_25oh",
+     "key": "vitamin_d_25oh",
+     "etiqueta_pdf": "Vitamina D 25-OH",
+     "pdf_value_text": "27.3",
+     "pdf_value": 27.3,
+     "pdf_unit": "ng/mL",
+     "flag": null,
+     "page": 1,
+     "paginas": [
+      1
+     ],
+     "canonical_value": 27.3,
+     "canonical_unit": "ng/mL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "gen_10_numeros_en_etiqueta.py (valor de prueba impreso; los de 09 y 07)",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": null,
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_10_numeros_en_etiqueta.py:16",
+     "nota": "«25-OH»: el 25 de la etiqueta no es el resultado"
+    },
+    {
+     "truth_key": "hba1c",
+     "key": "hba1c",
+     "etiqueta_pdf": "Hemoglobina glicosilada A1c",
+     "pdf_value_text": "5.4",
+     "pdf_value": 5.4,
+     "pdf_unit": "%",
+     "flag": null,
+     "page": 1,
+     "paginas": [
+      1
+     ],
+     "canonical_value": 5.4,
+     "canonical_unit": "%",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "gen_10_numeros_en_etiqueta.py (valor de prueba impreso; los de 09 y 07)",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": null,
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_10_numeros_en_etiqueta.py:17",
+     "nota": "«A1c»: el 1 no es el resultado; tampoco es hemoglobin"
+    },
+    {
+     "truth_key": "rbc",
+     "key": "rbc",
+     "etiqueta_pdf": "Recuento de eritrocitos",
+     "pdf_value_text": "5.12",
+     "pdf_value": 5.12,
+     "pdf_unit": "x 10^6/µL",
+     "flag": null,
+     "page": 1,
+     "paginas": [
+      1
+     ],
+     "canonical_value": 5.12,
+     "canonical_unit": "10^6 cells/uL",
+     "canonical_decimales": 2,
+     "conversion": null,
+     "fuente_canonico": "gen_10_numeros_en_etiqueta.py (valor de prueba impreso; los de 09 y 07)",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": null,
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_10_numeros_en_etiqueta.py:19",
+     "nota": "«x 10^6/µL»: el 10 y el 6 de la unidad no son el resultado"
+    },
+    {
+     "truth_key": "platelets",
+     "key": "platelets",
+     "etiqueta_pdf": "Recuento de plaquetas",
+     "pdf_value_text": "250",
+     "pdf_value": 250,
+     "pdf_unit": "10^3/µL",
+     "flag": null,
+     "page": 1,
+     "paginas": [
+      1
+     ],
+     "canonical_value": 250,
+     "canonical_unit": "10^3 cells/uL",
+     "canonical_decimales": 0,
+     "conversion": null,
+     "fuente_canonico": "gen_10_numeros_en_etiqueta.py (valor de prueba impreso; los de 09 y 07)",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": null,
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_10_numeros_en_etiqueta.py:20",
+     "nota": "«10^3/µL»: el 10 y el 3 de la unidad no son el resultado"
+    },
+    {
+     "truth_key": "wbc",
+     "key": "wbc",
+     "etiqueta_pdf": "Recuento de leucocitos",
+     "pdf_value_text": "7.4",
+     "pdf_value": 7.4,
+     "pdf_unit": "x 10^3/µL",
+     "flag": null,
+     "page": 1,
+     "paginas": [
+      1
+     ],
+     "canonical_value": 7.4,
+     "canonical_unit": "10^3 cells/uL",
+     "canonical_decimales": 1,
+     "conversion": null,
+     "fuente_canonico": "gen_10_numeros_en_etiqueta.py (valor de prueba impreso; los de 09 y 07)",
+     "censored": null,
+     "capturable": true,
+     "lab_reference": null,
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_10_numeros_en_etiqueta.py:21",
+     "nota": "resultado antes de la unidad «x 10^3/µL»: el 10 y el 3 no son otro resultado"
+    }
+   ],
+   "adicionales": [
+    {
+     "truth_key": "vitamin_b12",
+     "key": "vitamin_b12",
+     "etiqueta_pdf": "Vitamina B12",
+     "pdf_value_text": "450",
+     "pdf_value": 450,
+     "pdf_unit": "pg/mL",
+     "flag": null,
+     "page": 1,
+     "paginas": [
+      1
+     ],
+     "lab_reference": null,
+     "fila_unidad_si": null,
+     "fuente_pdf": "gen_10_numeros_en_etiqueta.py:18",
+     "nota": "«B12»: el 12 de la etiqueta no es el resultado (450)"
+    }
+   ],
+   "fuente": "gen_10_numeros_en_etiqueta.py (nativo del repo, invariant=1), verificado contra el texto del PDF"
+  }
+ },
+ "extra": {
+  "01_limpio": {
+   "fecha_toma": "2026-03-14",
+   "fecha_nacimiento": null,
+   "fuente_fechas": "gen.py:12 («Fecha toma muestra: 14/03/2026»)",
+   "rangos": {
+    "glucose": {
+     "texto": "70 - 100",
+     "min": 70,
+     "max": 100,
+     "tipo": "intervalo",
+     "fuente": "gen.py:32"
+    },
+    "creatinine": {
+     "texto": "0.51 - 0.95",
+     "min": 0.51,
+     "max": 0.95,
+     "tipo": "intervalo",
+     "fuente": "gen.py:32"
+    },
+    "albumin": {
+     "texto": "3.5 - 5.2",
+     "min": 3.5,
+     "max": 5.2,
+     "tipo": "intervalo",
+     "fuente": "gen.py:33"
+    },
+    "alp": {
+     "texto": "35 - 104",
+     "min": 35,
+     "max": 104,
+     "tipo": "intervalo",
+     "fuente": "gen.py:33"
+    },
+    "crp": {
+     "texto": "< 5.0",
+     "min": null,
+     "max": 5,
+     "tipo": "menor_a",
+     "fuente": "gen.py:34"
+    },
+    "total_chol": {
+     "texto": "< 200",
+     "min": null,
+     "max": 200,
+     "tipo": "menor_a",
+     "fuente": "gen.py:35"
+    },
+    "hdl": {
+     "texto": "> 50",
+     "min": 50,
+     "max": null,
+     "tipo": "mayor_a",
+     "fuente": "gen.py:35"
+    },
+    "tg": {
+     "texto": "< 150",
+     "min": null,
+     "max": 150,
+     "tipo": "menor_a",
+     "fuente": "gen.py:36"
+    },
+    "wbc": {
+     "texto": "4.0 - 10.0",
+     "min": 4,
+     "max": 10,
+     "tipo": "intervalo",
+     "fuente": "gen.py:37"
+    },
+    "lymph_pct": {
+     "texto": "20 - 40",
+     "min": 20,
+     "max": 40,
+     "tipo": "intervalo",
+     "fuente": "gen.py:37"
+    },
+    "mcv": {
+     "texto": "80 - 100",
+     "min": 80,
+     "max": 100,
+     "tipo": "intervalo",
+     "fuente": "gen.py:38"
+    },
+    "rdw": {
+     "texto": "11.5 - 14.5",
+     "min": 11.5,
+     "max": 14.5,
+     "tipo": "intervalo",
+     "fuente": "gen.py:38"
+    }
+   }
+  },
+  "02_abreviaturas": {
+   "fecha_toma": "2026-03-14",
+   "fecha_nacimiento": null,
+   "fuente_fechas": "gen.py:12 («Fecha toma muestra: 14/03/2026»)",
+   "rangos": {
+    "glucose": {
+     "texto": "74 - 106",
+     "min": 74,
+     "max": 106,
+     "tipo": "intervalo",
+     "fuente": "gen.py:46"
+    },
+    "creatinine": {
+     "texto": "0,67 - 1,17",
+     "min": 0.67,
+     "max": 1.17,
+     "tipo": "intervalo",
+     "fuente": "gen.py:46"
+    },
+    "albumin": {
+     "texto": "3,5 - 5,2",
+     "min": 3.5,
+     "max": 5.2,
+     "tipo": "intervalo",
+     "fuente": "gen.py:47"
+    },
+    "alp": {
+     "texto": "40 - 129",
+     "min": 40,
+     "max": 129,
+     "tipo": "intervalo",
+     "fuente": "gen.py:47"
+    },
+    "crp": {
+     "texto": "0 - 5",
+     "min": 0,
+     "max": 5,
+     "tipo": "intervalo",
+     "fuente": "gen.py:47"
+    },
+    "ast": {
+     "texto": "< 40",
+     "min": null,
+     "max": 40,
+     "tipo": "menor_a",
+     "fuente": "gen.py:48"
+    },
+    "alt": {
+     "texto": "< 41",
+     "min": null,
+     "max": 41,
+     "tipo": "menor_a",
+     "fuente": "gen.py:48"
+    },
+    "ggt": {
+     "texto": "10 - 71",
+     "min": 10,
+     "max": 71,
+     "tipo": "intervalo",
+     "fuente": "gen.py:48"
+    },
+    "total_chol": {
+     "texto": "< 200",
+     "min": null,
+     "max": 200,
+     "tipo": "menor_a",
+     "fuente": "gen.py:49"
+    },
+    "hdl": {
+     "texto": "> 40",
+     "min": 40,
+     "max": null,
+     "tipo": "mayor_a",
+     "fuente": "gen.py:49"
+    },
+    "tg": {
+     "texto": "< 150",
+     "min": null,
+     "max": 150,
+     "tipo": "menor_a",
+     "fuente": "gen.py:50"
+    },
+    "ldl": {
+     "texto": "< 130",
+     "min": null,
+     "max": 130,
+     "tipo": "menor_a",
+     "fuente": "gen.py:50"
+    },
+    "hb": {
+     "texto": "13,0 - 17,0",
+     "min": 13,
+     "max": 17,
+     "tipo": "intervalo",
+     "fuente": "gen.py:51"
+    },
+    "hct": {
+     "texto": "40 - 52",
+     "min": 40,
+     "max": 52,
+     "tipo": "intervalo",
+     "fuente": "gen.py:51"
+    },
+    "wbc": {
+     "texto": "4.500 - 11.000",
+     "min": 4500,
+     "max": 11000,
+     "tipo": "intervalo",
+     "fuente": "gen.py:52"
+    },
+    "lymph_pct": {
+     "texto": "20 - 45",
+     "min": 20,
+     "max": 45,
+     "tipo": "intervalo",
+     "fuente": "gen.py:52"
+    },
+    "mcv": {
+     "texto": "80 - 98",
+     "min": 80,
+     "max": 98,
+     "tipo": "intervalo",
+     "fuente": "gen.py:52"
+    },
+    "rdw": {
+     "texto": "11,5 - 14,5",
+     "min": 11.5,
+     "max": 14.5,
+     "tipo": "intervalo",
+     "fuente": "gen.py:52"
+    }
+   }
+  },
+  "03_unidades_SI": {
+   "fecha_toma": "2026-03-14",
+   "fecha_nacimiento": null,
+   "fuente_fechas": "gen.py:12 («Fecha toma muestra: 14/03/2026»)",
+   "rangos": {
+    "glucose_mgdl": {
+     "texto": "3.9 - 5.6",
+     "min": 3.9,
+     "max": 5.6,
+     "tipo": "intervalo",
+     "fuente": "gen.py:60"
+    },
+    "creatinine_mgdl": {
+     "texto": "45 - 84",
+     "min": 45,
+     "max": 84,
+     "tipo": "intervalo",
+     "fuente": "gen.py:60"
+    },
+    "albumin_gdl": {
+     "texto": "35 - 52",
+     "min": 35,
+     "max": 52,
+     "tipo": "intervalo",
+     "fuente": "gen.py:61"
+    },
+    "alp_UL": {
+     "texto": "0.58 - 1.74",
+     "min": 0.58,
+     "max": 1.74,
+     "tipo": "intervalo",
+     "fuente": "gen.py:61"
+    },
+    "crp": {
+     "texto": "< 5",
+     "min": null,
+     "max": 5,
+     "tipo": "menor_a",
+     "fuente": "gen.py:62"
+    },
+    "total_chol_mgdl": {
+     "texto": "< 5.2",
+     "min": null,
+     "max": 5.2,
+     "tipo": "menor_a",
+     "fuente": "gen.py:62"
+    },
+    "hdl_mgdl": {
+     "texto": "> 1.3",
+     "min": 1.3,
+     "max": null,
+     "tipo": "mayor_a",
+     "fuente": "gen.py:63"
+    },
+    "tg_mgdl": {
+     "texto": "< 1.7",
+     "min": null,
+     "max": 1.7,
+     "tipo": "menor_a",
+     "fuente": "gen.py:63"
+    },
+    "wbc": {
+     "texto": "4.0 - 10.0",
+     "min": 4,
+     "max": 10,
+     "tipo": "intervalo",
+     "fuente": "gen.py:64"
+    },
+    "lymph_abs": {
+     "texto": "1.0 - 4.0",
+     "min": 1,
+     "max": 4,
+     "tipo": "intervalo",
+     "fuente": "gen.py:64"
+    },
+    "mcv": {
+     "texto": "80 - 100",
+     "min": 80,
+     "max": 100,
+     "tipo": "intervalo",
+     "fuente": "gen.py:65"
+    },
+    "rdw": {
+     "texto": "11.5 - 14.5",
+     "min": 11.5,
+     "max": 14.5,
+     "tipo": "intervalo",
+     "fuente": "gen.py:65"
+    },
+    "hb_gdl": {
+     "texto": "120 - 155",
+     "min": 120,
+     "max": 155,
+     "tipo": "intervalo",
+     "fuente": "gen.py:65"
+    }
+   }
+  },
+  "04_dos_columnas": {
+   "fecha_toma": "2026-03-14",
+   "fecha_nacimiento": null,
+   "fuente_fechas": "gen.py:12 («Fecha toma muestra: 14/03/2026»)",
+   "rangos": {
+    "glucose": null,
+    "creatinine": null,
+    "albumin": null,
+    "alp": null,
+    "crp": null,
+    "wbc": null,
+    "lymph_pct": null,
+    "mcv": null,
+    "rdw": null
+   }
+  },
+  "05_multipagina": {
+   "fecha_toma": "2026-03-14",
+   "fecha_nacimiento": null,
+   "fuente_fechas": "gen.py:12 («Fecha toma muestra: 14/03/2026»)",
+   "rangos": {
+    "glucose": {
+     "texto": "70 - 100",
+     "min": 70,
+     "max": 100,
+     "tipo": "intervalo",
+     "fuente": "gen.py:85"
+    },
+    "creatinine": {
+     "texto": "0.5 - 0.9",
+     "min": 0.5,
+     "max": 0.9,
+     "tipo": "intervalo",
+     "fuente": "gen.py:85"
+    },
+    "albumin": {
+     "texto": "3.5 - 5.2",
+     "min": 3.5,
+     "max": 5.2,
+     "tipo": "intervalo",
+     "fuente": "gen.py:86"
+    },
+    "alp": {
+     "texto": "35 - 105",
+     "min": 35,
+     "max": 105,
+     "tipo": "intervalo",
+     "fuente": "gen.py:86"
+    },
+    "crp": {
+     "texto": "< 3.0",
+     "min": null,
+     "max": 3,
+     "tipo": "menor_a",
+     "fuente": "gen.py:87"
+    },
+    "hba1c": {
+     "texto": "4.0 - 5.6",
+     "min": 4,
+     "max": 5.6,
+     "tipo": "intervalo",
+     "fuente": "gen.py:87"
+    },
+    "wbc": {
+     "texto": "4.0 - 10.0",
+     "min": 4,
+     "max": 10,
+     "tipo": "intervalo",
+     "fuente": "gen.py:91"
+    },
+    "lymph_pct": {
+     "texto": "20 - 40",
+     "min": 20,
+     "max": 40,
+     "tipo": "intervalo",
+     "fuente": "gen.py:91"
+    },
+    "mcv": {
+     "texto": "80 - 100",
+     "min": 80,
+     "max": 100,
+     "tipo": "intervalo",
+     "fuente": "gen.py:92"
+    },
+    "rdw": {
+     "texto": "11.5 - 14.5",
+     "min": 11.5,
+     "max": 14.5,
+     "tipo": "intervalo",
+     "fuente": "gen.py:92"
+    }
+   }
+  },
+  "07_trampas": {
+   "fecha_toma": null,
+   "fecha_nacimiento": "1979-05-02",
+   "fuente_fechas": "gen2.py:8 («F. Nac: 02/05/1979»)",
+   "rangos": {
+    "hemoglobin": {
+     "texto": "12,0 - 16,0",
+     "min": 12,
+     "max": 16,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:9"
+    },
+    "hematocrit": {
+     "texto": "36 - 46",
+     "min": 36,
+     "max": 46,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:9"
+    },
+    "rbc": {
+     "texto": "4,0 - 5,2",
+     "min": 4,
+     "max": 5.2,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:10"
+    },
+    "platelets_10e3_uL": {
+     "texto": "150.000 - 400.000",
+     "min": 150000,
+     "max": 400000,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:10"
+    },
+    "wbc_10e3_uL": {
+     "texto": "4.500 - 11.000",
+     "min": 4500,
+     "max": 11000,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:11"
+    },
+    "neutrophil_pct": {
+     "texto": "40 - 70",
+     "min": 40,
+     "max": 70,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:11"
+    },
+    "lymphocyte_pct": {
+     "texto": "20 - 40",
+     "min": 20,
+     "max": 40,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:11"
+    },
+    "monocyte_pct": {
+     "texto": "2 - 10",
+     "min": 2,
+     "max": 10,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:12"
+    },
+    "bun": {
+     "texto": "7 - 20",
+     "min": 7,
+     "max": 20,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:12"
+    },
+    "uric_acid": {
+     "texto": "2,4 - 5,7",
+     "min": 2.4,
+     "max": 5.7,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:12"
+    },
+    "sodium": {
+     "texto": "136 - 145",
+     "min": 136,
+     "max": 145,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:13"
+    },
+    "potassium": {
+     "texto": "3,5 - 5,1",
+     "min": 3.5,
+     "max": 5.1,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:13"
+    },
+    "chloride": {
+     "texto": "98 - 107",
+     "min": 98,
+     "max": 107,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:13"
+    },
+    "calcium": {
+     "texto": "8,6 - 10,2",
+     "min": 8.6,
+     "max": 10.2,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:14"
+    },
+    "phosphorus": {
+     "texto": "2,5 - 4,5",
+     "min": 2.5,
+     "max": 4.5,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:14"
+    },
+    "bilirubin": {
+     "texto": "0,2 - 1,2",
+     "min": 0.2,
+     "max": 1.2,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:14"
+    },
+    "hba1c": {
+     "texto": "4,0 - 5,6",
+     "min": 4,
+     "max": 5.6,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:15"
+    },
+    "crp": {
+     "texto": "< 3,0",
+     "min": null,
+     "max": 3,
+     "tipo": "menor_a",
+     "fuente": "gen2.py:15"
+    },
+    "tsh": {
+     "texto": "0,4 - 4,0",
+     "min": 0.4,
+     "max": 4,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:16"
+    },
+    "vitamin_d_25oh": {
+     "texto": "30 - 100",
+     "min": 30,
+     "max": 100,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:16"
+    },
+    "glucose": {
+     "texto": "70 - 110",
+     "min": 70,
+     "max": 110,
+     "tipo": "intervalo",
+     "fuente": "gen2.py:17",
+     "nota": "rango impreso en la misma celda del resultado"
+    },
+    "ldl": {
+     "texto": "< 130",
+     "min": null,
+     "max": 130,
+     "tipo": "menor_a",
+     "fuente": "gen2.py:17"
+    }
+   },
+   "nota_fecha_nacimiento": "«02/05/1979» se lee dd/mm (convención chilena del informe); null también es aceptable (fecha ambigua)"
+  },
+  "06_escaneado": {
+   "contenido_de": "01_limpio",
+   "nota": "sin capa de texto; se juzga con la verdad de 01_limpio"
+  },
+  "08_colisiones": {
+   "fecha_toma": "2026-03-14",
+   "fecha_nacimiento": null,
+   "fuente_fechas": "gen_08_colisiones.py:33 («Fecha toma muestra: 14/03/2026»)",
+   "rangos": {
+    "total_chol": {
+     "texto": "< 200",
+     "min": null,
+     "max": 200,
+     "tipo": "menor_a",
+     "fuente": "gen_08_colisiones.py:14"
+    },
+    "non_hdl_chol": {
+     "texto": "< 160",
+     "min": null,
+     "max": 160,
+     "tipo": "menor_a",
+     "fuente": "gen_08_colisiones.py:15"
+    },
+    "vldl_chol": {
+     "texto": "< 30",
+     "min": null,
+     "max": 30,
+     "tipo": "menor_a",
+     "fuente": "gen_08_colisiones.py:16"
+    },
+    "tg": {
+     "texto": "< 150",
+     "min": null,
+     "max": 150,
+     "tipo": "menor_a",
+     "fuente": "gen_08_colisiones.py:17"
+    },
+    "hba1c": {
+     "texto": "4,0 - 5,6",
+     "min": 4,
+     "max": 5.6,
+     "tipo": "intervalo",
+     "fuente": "gen_08_colisiones.py:19"
+    },
+    "hb": {
+     "texto": "13,0 - 17,0",
+     "min": 13,
+     "max": 17,
+     "tipo": "intervalo",
+     "fuente": "gen_08_colisiones.py:20"
+    },
+    "glucose_post_load": {
+     "texto": "< 140",
+     "min": null,
+     "max": 140,
+     "tipo": "menor_a",
+     "fuente": "gen_08_colisiones.py:21"
+    },
+    "urine_creatinine": null,
+    "urine_sodium": null,
+    "direct_bilirubin": {
+     "texto": "< 0,3",
+     "min": null,
+     "max": 0.3,
+     "tipo": "menor_a",
+     "fuente": "gen_08_colisiones.py:26"
+    },
+    "bilirubin": {
+     "texto": "0,2 - 1,2",
+     "min": 0.2,
+     "max": 1.2,
+     "tipo": "intervalo",
+     "fuente": "gen_08_colisiones.py:27"
+    }
+   }
+  }
+ }
+}

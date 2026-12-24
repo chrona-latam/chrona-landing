@@ -1,0 +1,49 @@
+/* Four stable destinations. Result tools stay inside their own workspace. */
+.sidebar { padding-top: 1.75rem; }
+.sidebar-nav { gap: .5rem; }
+.sidebar-nav .nav-item { min-height: 48px; }
+.sidebar-foot { padding: 1rem 0 0; gap: .25rem; border-top: 1px solid var(--line); }
+.sidebar-foot .nav-item { font-size: .8125rem; }
+.back-to-site { color: var(--muted); }
+.back-icon { transform: rotate(180deg); }
+.mobile-help, .mobile-site-link { display: none; }
+.mobile-help { border: 0; background: transparent; }
+.topbar-tools { gap: .75rem; }
+.topbar-tools .upload-exam-action { margin-right: .5rem; }
+.home-heading { margin: .5rem 0 2rem; }
+.home-heading h1 { font-size: 2rem; margin-bottom: .5rem; }
+.home-heading p { margin: 0; }
+.home-actions { display: block; max-width: 48rem; margin: 0 0 2rem; }
+.home-start { padding: 2.75rem; }
+.home-start h2 { margin-bottom: .75rem; }
+.home-start > p { max-width: 44ch; }
+.welcome-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-top: 1.5rem; }
+.home-start .welcome-note { font-size: .8125rem; color: var(--muted); margin: 1.5rem 0 0; }
+.workspace-scope { max-width: 65ch; font-size: .8125rem; color: var(--muted); margin-top: 2rem; }
+.results-navigation { display: flex; gap: .5rem 1.5rem; flex-wrap: wrap; margin-bottom: 2rem; border-bottom: 1px solid var(--line); }
+.results-navigation > a { display: flex; align-items: center; min-height: 48px; padding: .5rem 0; color: var(--muted); font-size: .875rem; font-weight: 550; text-decoration: none; }
+.results-navigation > a:hover { color: var(--accent); }
+.results-navigation > a.is-active { color: var(--accent); box-shadow: inset 0 -2px var(--accent); }
+.workspace-data { max-width: 52rem; margin-top: 2.5rem; }
+.workspace-data h2 { font-size: 1.125rem; }
+.workspace-data > p { color: var(--muted); max-width: 65ch; }
+.workspace-data .privacy-indicator { display: inline-flex; max-width: none; }
+.workspace-data .danger-action { color: var(--danger); }
+@media(max-width: 760px) {
+  .mobile-help { display: inline-flex; align-items: center; justify-content: center; }
+  .mobile-site-link { display: inline-flex; align-items: center; min-height: 44px; margin-bottom: 1rem; }
+  .topbar-tools { gap: .25rem; }
+  .topbar-tools .upload-exam-action { margin-right: .25rem; }
+  .home-heading h1 { font-size: 1.75rem; }
+  .home-start { padding: 1.5rem; }
+  .home-start h2 { font-size: 1.375rem; }
+  .home-start > .ui-icon { margin-bottom: 1rem; }
+  .results-navigation { gap: .25rem 1.125rem; margin-bottom: 1.5rem; }
+  .workspace-data .report-summary-actions { align-items: start; }
+}
+@media(max-width: 600px) {
+  .topbar .brand-word { display: none; }
+  .upload-label-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .upload-label-short { display: inline; }
+}
+@media print { .results-navigation, .workspace-scope { display: none !important; } }

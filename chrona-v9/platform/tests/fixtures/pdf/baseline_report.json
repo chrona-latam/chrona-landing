@@ -1,0 +1,161 @@
+{
+ "fixtures": {
+  "01_limpio": {
+   "aviso_sin_texto": false,
+   "bloqueos_unidad": 1,
+   "capturados": 11,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": true,
+   "esperados": 12,
+   "incorrectos": 0,
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "crp"
+   ],
+   "utilizables": 10
+  },
+  "02_abreviaturas": {
+   "aviso_sin_texto": false,
+   "bloqueos_unidad": 1,
+   "capturados": 5,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": null,
+   "esperados": 18,
+   "incorrectos": 0,
+   "sexo_correcto": true,
+   "text_layer": null,
+   "unit_errors": [
+    "crp"
+   ],
+   "utilizables": 4
+  },
+  "03_unidades_SI": {
+   "aviso_sin_texto": false,
+   "bloqueos_unidad": 7,
+   "capturados": 9,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": null,
+   "esperados": 13,
+   "incorrectos": 0,
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "albumin",
+    "crp",
+    "glucose",
+    "hdl",
+    "hemoglobin",
+    "total_cholesterol",
+    "triglycerides"
+   ],
+   "utilizables": 2
+  },
+  "04_dos_columnas": {
+   "aviso_sin_texto": false,
+   "bloqueos_unidad": 1,
+   "capturados": 5,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": true,
+   "esperados": 9,
+   "incorrectos": 0,
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "crp"
+   ],
+   "utilizables": 4
+  },
+  "05_multipagina": {
+   "aviso_sin_texto": false,
+   "bloqueos_unidad": 0,
+   "capturados": 0,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": true,
+   "esperados": 10,
+   "incorrectos": 0,
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [],
+   "utilizables": 0
+  },
+  "06_escaneado": {
+   "aviso_sin_texto": false,
+   "bloqueos_unidad": 0,
+   "capturados": 0,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": null,
+   "esperados": 0,
+   "incorrectos": 0,
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [],
+   "utilizables": 0
+  },
+  "07_trampas": {
+   "aviso_sin_texto": false,
+   "bloqueos_unidad": 3,
+   "capturados": 16,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [],
+   "edad_correcta": true,
+   "esperados": 22,
+   "incorrectos": 0,
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "chloride",
+    "potassium",
+    "sodium"
+   ],
+   "utilizables": 13
+  },
+  "08_colisiones": {
+   "aviso_sin_texto": false,
+   "bloqueos_unidad": 1,
+   "capturados": 5,
+   "censurados": {},
+   "conflictos": [],
+   "detalle_incorrectos": [
+    {
+     "key": "creatinine",
+     "motivo": "analito espurio o mal asignado: creatinine no está en la verdad del fixture (value=95.0, original=95.0) [biomarkers, status=ok]"
+    },
+    {
+     "key": "sodium",
+     "motivo": "analito espurio o mal asignado: sodium no está en la verdad del fixture (value=null, original=80.0) [biomarkers, status=requiere_revision]"
+    }
+   ],
+   "edad_correcta": true,
+   "esperados": 11,
+   "incorrectos": 2,
+   "sexo_correcto": null,
+   "text_layer": null,
+   "unit_errors": [
+    "sodium"
+   ],
+   "utilizables": 5
+  }
+ },
+ "formato": "ingesta-metricas-v1",
+ "totales": {
+  "bloqueos_unidad": 14,
+  "capturados": 51,
+  "esperados": 95,
+  "incorrectos": 2,
+  "utilizables": 38
+ }
+}

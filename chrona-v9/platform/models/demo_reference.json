@@ -1,0 +1,480 @@
+{
+  "features": [
+    "albumin",
+    "creatinine",
+    "bun",
+    "uric_acid",
+    "calcium",
+    "phosphorus",
+    "sodium",
+    "potassium",
+    "chloride",
+    "alt",
+    "ast",
+    "ggt",
+    "alkaline_phosphatase",
+    "bilirubin",
+    "wbc",
+    "lymphocyte_pct",
+    "monocyte_pct",
+    "neutrophil_pct",
+    "rbc",
+    "hemoglobin",
+    "hematocrit",
+    "mcv",
+    "rdw",
+    "platelets",
+    "hba1c",
+    "glucose",
+    "hdl",
+    "total_cholesterol",
+    "ldl",
+    "triglycerides",
+    "crp"
+  ],
+  "systems": {
+    "metabolic": [
+      "glucose",
+      "hba1c",
+      "triglycerides",
+      "hdl",
+      "uric_acid"
+    ],
+    "immune_inflammatory": [
+      "crp",
+      "wbc",
+      "lymphocyte_pct",
+      "neutrophil_pct",
+      "monocyte_pct"
+    ],
+    "hematological": [
+      "rbc",
+      "hemoglobin",
+      "hematocrit",
+      "mcv",
+      "rdw",
+      "platelets"
+    ],
+    "renal": [
+      "creatinine",
+      "bun",
+      "sodium",
+      "potassium",
+      "chloride",
+      "calcium",
+      "phosphorus",
+      "uric_acid"
+    ],
+    "hepatic": [
+      "albumin",
+      "alt",
+      "ast",
+      "ggt",
+      "alkaline_phosphatase",
+      "bilirubin"
+    ],
+    "cardiometabolic": [
+      "glucose",
+      "hba1c",
+      "hdl",
+      "ldl",
+      "total_cholesterol",
+      "triglycerides",
+      "crp"
+    ]
+  },
+  "sex": {
+    "female": {
+      "n": 18369,
+      "feature_reference": {
+        "albumin": {
+          "median": 4.1,
+          "q1": 3.9,
+          "q3": 4.4,
+          "n": 18369
+        },
+        "creatinine": {
+          "median": 0.73,
+          "q1": 0.64,
+          "q3": 0.85,
+          "n": 18368
+        },
+        "bun": {
+          "median": 12.0,
+          "q1": 9.0,
+          "q3": 15.0,
+          "n": 18368
+        },
+        "uric_acid": {
+          "median": 4.7,
+          "q1": 3.9,
+          "q3": 5.6,
+          "n": 18366
+        },
+        "calcium": {
+          "median": 9.4,
+          "q1": 9.1,
+          "q3": 9.6,
+          "n": 18358
+        },
+        "phosphorus": {
+          "median": 3.8,
+          "q1": 3.4,
+          "q3": 4.2,
+          "n": 18367
+        },
+        "sodium": {
+          "median": 139.0,
+          "q1": 138.0,
+          "q3": 141.0,
+          "n": 18369
+        },
+        "potassium": {
+          "median": 3.9,
+          "q1": 3.7,
+          "q3": 4.1,
+          "n": 18367
+        },
+        "chloride": {
+          "median": 104.0,
+          "q1": 102.0,
+          "q3": 106.0,
+          "n": 18369
+        },
+        "alt": {
+          "median": 18.0,
+          "q1": 14.0,
+          "q3": 23.0,
+          "n": 18333
+        },
+        "ast": {
+          "median": 21.0,
+          "q1": 18.0,
+          "q3": 25.0,
+          "n": 18328
+        },
+        "ggt": {
+          "median": 17.0,
+          "q1": 12.0,
+          "q3": 25.0,
+          "n": 18369
+        },
+        "alkaline_phosphatase": {
+          "median": 67.0,
+          "q1": 54.0,
+          "q3": 83.0,
+          "n": 18369
+        },
+        "bilirubin": {
+          "median": 0.6,
+          "q1": 0.4,
+          "q3": 0.7,
+          "n": 18361
+        },
+        "wbc": {
+          "median": 7.0,
+          "q1": 5.7,
+          "q3": 8.5,
+          "n": 18369
+        },
+        "lymphocyte_pct": {
+          "median": 30.6,
+          "q1": 25.2,
+          "q3": 36.3,
+          "n": 18320
+        },
+        "monocyte_pct": {
+          "median": 7.3,
+          "q1": 6.1,
+          "q3": 8.7,
+          "n": 18320
+        },
+        "neutrophil_pct": {
+          "median": 58.6,
+          "q1": 52.1,
+          "q3": 64.7,
+          "n": 18320
+        },
+        "rbc": {
+          "median": 4.43,
+          "q1": 4.18,
+          "q3": 4.69,
+          "n": 18369
+        },
+        "hemoglobin": {
+          "median": 13.3,
+          "q1": 12.5,
+          "q3": 14.0,
+          "n": 18369
+        },
+        "hematocrit": {
+          "median": 39.3,
+          "q1": 37.1,
+          "q3": 41.4,
+          "n": 18369
+        },
+        "mcv": {
+          "median": 89.2,
+          "q1": 85.6,
+          "q3": 92.4,
+          "n": 18369
+        },
+        "rdw": {
+          "median": 13.1,
+          "q1": 12.5,
+          "q3": 13.9,
+          "n": 18369
+        },
+        "platelets": {
+          "median": 254.0,
+          "q1": 216.0,
+          "q3": 300.0,
+          "n": 18369
+        },
+        "hba1c": {
+          "median": 5.5,
+          "q1": 5.2,
+          "q3": 5.9,
+          "n": 18334
+        },
+        "glucose": {
+          "median": 98.0,
+          "q1": 91.0,
+          "q3": 108.0,
+          "n": 8882
+        },
+        "hdl": {
+          "median": 56.0,
+          "q1": 46.0,
+          "q3": 67.0,
+          "n": 18364
+        },
+        "total_cholesterol": {
+          "median": 193.0,
+          "q1": 167.0,
+          "q3": 221.0,
+          "n": 18364
+        },
+        "ldl": {
+          "median": 110.0,
+          "q1": 89.0,
+          "q3": 135.0,
+          "n": 8708
+        },
+        "triglycerides": {
+          "median": 98.0,
+          "q1": 67.0,
+          "q3": 144.0,
+          "n": 8798
+        },
+        "crp": {
+          "median": 0.24,
+          "q1": 0.09200000000000001,
+          "q3": 0.55425,
+          "n": 5192
+        }
+      },
+      "comparator_calibration": {
+        "predicted_age_vs_age_slope": 0.6506271974254637,
+        "intercept": 17.17646285781372
+      },
+      "note": "Audit-only full fit for interactive demonstration; not a promoted production model."
+    },
+    "male": {
+      "n": 17335,
+      "feature_reference": {
+        "albumin": {
+          "median": 4.3,
+          "q1": 4.1,
+          "q3": 4.5,
+          "n": 17325
+        },
+        "creatinine": {
+          "median": 0.97,
+          "q1": 0.86,
+          "q3": 1.1,
+          "n": 17325
+        },
+        "bun": {
+          "median": 14.0,
+          "q1": 11.0,
+          "q3": 17.0,
+          "n": 17323
+        },
+        "uric_acid": {
+          "median": 6.0,
+          "q1": 5.2,
+          "q3": 6.9,
+          "n": 17321
+        },
+        "calcium": {
+          "median": 9.4,
+          "q1": 9.2,
+          "q3": 9.6,
+          "n": 17304
+        },
+        "phosphorus": {
+          "median": 3.6,
+          "q1": 3.3,
+          "q3": 4.0,
+          "n": 17321
+        },
+        "sodium": {
+          "median": 139.0,
+          "q1": 138.0,
+          "q3": 141.0,
+          "n": 17322
+        },
+        "potassium": {
+          "median": 4.0,
+          "q1": 3.8,
+          "q3": 4.22,
+          "n": 17319
+        },
+        "chloride": {
+          "median": 187.0,
+          "q1": 160.0,
+          "q3": 216.0,
+          "n": 17320
+        },
+        "alt": {
+          "median": 24.0,
+          "q1": 18.0,
+          "q3": 33.0,
+          "n": 17278
+        },
+        "ast": {
+          "median": 24.0,
+          "q1": 21.0,
+          "q3": 29.0,
+          "n": 17268
+        },
+        "ggt": {
+          "median": 24.0,
+          "q1": 17.0,
+          "q3": 36.0,
+          "n": 17321
+        },
+        "alkaline_phosphatase": {
+          "median": 67.0,
+          "q1": 56.0,
+          "q3": 81.0,
+          "n": 17319
+        },
+        "bilirubin": {
+          "median": 0.7,
+          "q1": 0.5,
+          "q3": 0.9,
+          "n": 17314
+        },
+        "wbc": {
+          "median": 6.9,
+          "q1": 5.7,
+          "q3": 8.3,
+          "n": 17293
+        },
+        "lymphocyte_pct": {
+          "median": 29.5,
+          "q1": 24.2,
+          "q3": 35.3,
+          "n": 17276
+        },
+        "monocyte_pct": {
+          "median": 8.2,
+          "q1": 6.9,
+          "q3": 9.6,
+          "n": 17276
+        },
+        "neutrophil_pct": {
+          "median": 58.2,
+          "q1": 51.7,
+          "q3": 64.3,
+          "n": 17276
+        },
+        "rbc": {
+          "median": 4.93,
+          "q1": 4.61,
+          "q3": 5.2,
+          "n": 17293
+        },
+        "hemoglobin": {
+          "median": 15.0,
+          "q1": 14.2,
+          "q3": 15.8,
+          "n": 17293
+        },
+        "hematocrit": {
+          "median": 44.1,
+          "q1": 41.8,
+          "q3": 46.2,
+          "n": 17293
+        },
+        "mcv": {
+          "median": 89.9,
+          "q1": 86.8,
+          "q3": 93.0,
+          "n": 17293
+        },
+        "rdw": {
+          "median": 13.0,
+          "q1": 12.5,
+          "q3": 13.7,
+          "n": 17293
+        },
+        "platelets": {
+          "median": 227.0,
+          "q1": 192.0,
+          "q3": 265.0,
+          "n": 17293
+        },
+        "hba1c": {
+          "median": 5.5,
+          "q1": 5.3,
+          "q3": 5.9,
+          "n": 17311
+        },
+        "glucose": {
+          "median": 103.0,
+          "q1": 96.0,
+          "q3": 114.0,
+          "n": 8381
+        },
+        "hdl": {
+          "median": 46.0,
+          "q1": 39.0,
+          "q3": 55.0,
+          "n": 17331
+        },
+        "total_cholesterol": {
+          "median": 187.0,
+          "q1": 161.0,
+          "q3": 215.0,
+          "n": 17331
+        },
+        "ldl": {
+          "median": 111.0,
+          "q1": 88.0,
+          "q3": 135.0,
+          "n": 8075
+        },
+        "triglycerides": {
+          "median": 109.0,
+          "q1": 76.0,
+          "q3": 163.0,
+          "n": 8288
+        },
+        "crp": {
+          "median": 0.17,
+          "q1": 0.07,
+          "q3": 0.38,
+          "n": 12346
+        }
+      },
+      "comparator_calibration": {
+        "predicted_age_vs_age_slope": 0.6153245068891494,
+        "intercept": 19.280878092034364
+      },
+      "note": "Audit-only full fit for interactive demonstration; not a promoted production model."
+    }
+  }
+}

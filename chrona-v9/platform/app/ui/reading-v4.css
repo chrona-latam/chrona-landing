@@ -1,0 +1,159 @@
+/* CHRONA — reading and selection, independent from the science layer. */
+@media screen {
+:root {--quiet:color-mix(in srgb,var(--accent) 7%,var(--surface))}
+:is(.reading-actions,.scope-tools,.report-links,.brief-bar,.row-actions,.watch>div,.watch h2,.atlas-buttons) {display:flex;align-items:center;gap:.45rem;flex-wrap:wrap}
+:is(.reading-actions,.scope-tools,.atlas-index,.watch,#clockChooser) button,[data-pin],.lab-jump {
+  display:inline-flex;align-items:center;justify-content:center;gap:.5rem;min-height:44px;
+  background:transparent;color:var(--muted);font-size:.85rem;font-weight:550;padding:.55rem .85rem;border-radius:14px;line-height:1.35
+}
+:is(.reading-actions,.scope-tools,.atlas-index,.watch,#clockChooser) button:hover,[data-pin]:hover {background:var(--surface-strong);color:var(--ink)}
+:is(.reading-actions,.scope-tools,.atlas-index) button[aria-pressed=true],button[data-pin][aria-pressed=true] {color:var(--accent);background:var(--quiet);font-weight:650}
+[data-pin][aria-pressed=true] svg,.watch .keep-star {fill:var(--accent);color:var(--accent)}
+.lab-jump {padding:0;text-align:left;color:var(--ink);font-size:.97rem}
+.lab-jump:hover,.lab-jump:focus-visible {color:var(--accent);text-decoration:underline}
+.lab-jump svg {width:16px}
+.visit-chart .trend-number {display:flex;align-items:baseline;gap:.33rem;flex-wrap:wrap}
+.trend-number small {margin-left:auto;font-size:.8rem;line-height:1.45;color:var(--muted)}
+.watch {margin-top:1.85rem}
+.watch h2 {font-size:1.12rem}
+.watch small {font-size:.8rem;font-weight:400;letter-spacing:0;color:var(--muted)}
+.watch>div {gap:.8rem}
+.watch button {background:var(--surface);border:1px solid var(--line);border-radius:18px;text-align:left;gap:1rem;padding:.95rem 1.25rem;justify-content:space-between}
+.watch button strong {display:block;color:var(--ink);font-size:1rem;margin-top:.2rem}
+.mini-trend {width:4.25rem;height:1.75rem;color:var(--teal)}
+.row-actions {margin-top:.45rem;min-height:44px;padding-right:2rem;color:var(--muted)}
+.row-actions small {font-size:.76rem}
+.row-actions .mini-trend {margin-left:auto}
+.row-actions button[data-pin] {position:relative;z-index:2;width:44px;padding:.35rem;margin-left:-.45rem}
+.biomarker-card:focus-within:not(:has(:focus-visible)) {outline:none}
+.biomarker-card:has(button[data-pin]:focus-visible) {outline:none}
+.biomarker-card .result-position {margin-top:.6rem}
+.biomarker-card .lab-reference-line {font-weight:500}
+.scope-tools {margin:0 0 .8rem;gap:.1rem}
+.scope-tools button {padding:.5rem .68rem;border-radius:99px;font-size:.81rem}
+.scope-tools p {font-size:.83rem;color:var(--muted);margin:.4rem}
+.reading-actions {margin:.85rem 0 1.2rem;gap:.4rem}
+.reading-actions button,#trendFavorite button {font-size:.81rem;border:1px solid var(--line);border-radius:99px;padding:.45rem .75rem;color:var(--ink)}
+.reading-actions svg {width:17px}
+#trendFavorite {position:static;width:auto;height:auto;overflow:visible;clip-path:none;margin-left:auto}
+.trend-panel .panel-toolbar {flex-wrap:wrap;display:flex;gap:.75rem;align-items:center}
+.chroni-face {display:inline-flex;align-items:center;justify-content:center;gap:2px;border-radius:50%;background:radial-gradient(circle at 30% 15%,#3ba5b1,#353089 53%,#140e39);width:1.62rem;height:1.62rem;flex-shrink:0}
+.chroni-face i {width:17%;height:29%;border-radius:50%;background:#fff;box-shadow:0 0 4px #9effff}
+#guideDialog {color:var(--ink);background:var(--surface);width:min(38rem,94vw);max-width:94vw;max-height:88dvh;padding:0 1.8rem 1.7rem;border-radius:24px;border:1px solid var(--line);overscroll-behavior:contain;box-shadow:0 20px 90px #0c14383b}
+#guideDialog::backdrop {background:#090d294f;backdrop-filter:blur(5px)}
+html:has(#guideDialog[open]) {overflow:hidden}
+#guideDialog>header {display:flex;align-items:center;justify-content:space-between;position:sticky;top:0;background:var(--surface);padding:1.2rem 0 .65rem;z-index:2}
+#guideDialog h2 {display:flex;align-items:center;gap:.65rem;font-size:1.6rem;font-weight:550;margin:0;letter-spacing:-.04em}
+#guideDialog .icon-button {border-radius:50%;border-color:var(--line)}
+#guideDialog h3 {margin-top:1.5rem}
+#guideDialog p,#guideDialog small {color:var(--muted)}
+#guideDialog .guide-caption {color:var(--accent);font-size:.9rem;font-weight:550}
+#guideDialog b {color:var(--ink)}
+.brief-options summary {display:flex;align-items:center;justify-content:space-between;font-size:.94rem;font-weight:550}
+.brief-options label {display:flex;align-items:center;min-height:44px;padding:.4rem 0;gap:.75rem;font-size:.9rem}
+.brief-options input {width:19px;height:19px;min-height:19px;flex:none;accent-color:var(--accent)}
+.brief-paper {padding:1.25rem;background:var(--paper);border-radius:16px;overflow-wrap:anywhere}
+#guideDialog .brief-paper h3 {margin-top:0;font-size:1.05rem}
+.brief-paper section {display:flex;gap:.9rem;align-items:center;justify-content:space-between;padding-block:.7rem;border-top:1px solid var(--line);font-size:.9rem}
+.brief-paper small {display:block;margin-top:.2rem;font-size:.8rem}
+.brief-paper li {font-size:.9rem;margin-bottom:.5rem}
+.brief-paper svg {flex:none}
+.brief-bar {margin-top:1.25rem;gap:.85rem}
+#briefAlert:not(:empty) {font-weight:550;font-size:.9rem;padding:.7rem;background:var(--warn-soft);border-radius:10px}
+#briefAlert:empty {margin-bottom:.75rem}
+.sample-label {color:var(--muted);font-size:.85rem}
+.atlas {display:grid;grid-template-columns:1fr 2.3fr;align-items:center;gap:1.8rem;padding:2rem;background:var(--surface);border:1px solid var(--line);border-radius:24px;margin:1.4rem 0 1rem}
+.atlas-body {height:16rem;max-width:100%;justify-self:center}
+[data-anatomy] {stroke:var(--line);fill:var(--surface-strong)}
+[data-anatomy=hematological],[data-anatomy=immune_inflammatory] {fill:none}
+[data-anatomy].chosen {stroke:var(--accent);stroke-width:3.4px}
+[data-anatomy].chosen:not([data-anatomy=hematological],[data-anatomy=immune_inflammatory]) {fill:var(--accent-soft)}
+.atlas-index h2 {font-size:1.3rem;margin-bottom:.45rem}
+.atlas-index p,.atlas-index small {color:var(--muted);font-size:.86rem}
+.atlas-index>button {margin-top:.5rem;color:var(--accent)}
+.atlas-buttons {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.45rem}
+.atlas-buttons button {text-align:left;justify-content:flex-start;color:var(--ink);border:1px solid var(--line);min-height:50px}
+.atlas-buttons small {margin-left:auto;font-size:.75rem;white-space:nowrap}
+.atlas-buttons button span {flex:1;overflow-wrap:anywhere}
+.systems-grid.one-system {grid-template-columns:1fr}
+.one-system .system-evidence ul {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:2rem}
+#clockChooser:not(:empty) {margin:1.5rem 0}
+#clockChooser h2 {font-size:1.24rem}
+#clockChooser>div {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1rem}
+#clockChooser button {display:grid;grid-template-columns:1fr auto;justify-items:start;text-align:left;align-content:start;gap:.65rem;padding:1.3rem;border-radius:18px;border:1px solid var(--line);background:var(--surface)}
+#clockChooser button:hover {background:var(--quiet)}
+#clockChooser b {font-size:1rem;color:var(--ink)}
+#clockChooser span {grid-column:1/-1;line-height:1.55;font-weight:400}
+#clockChooser svg {grid-area:1/2;color:var(--accent);transform:rotate(90deg)}
+#clockCards article {scroll-margin-top:calc(var(--topbar-h) + 1.5rem)}
+.pdf-upload {border:1px dashed var(--control-border);border-radius:20px;background:var(--surface);padding:1.5rem}
+.pdf-upload.dragging {background:var(--quiet);outline:2px dashed var(--accent);outline-offset:3px}
+#pdfBatch {width:100%;height:.6rem;accent-color:var(--accent)}
+#view-consulta .summary-export {flex-wrap:wrap;gap:.6rem}
+@media(max-width:940px){
+  .atlas {grid-template-columns:1fr 2fr;padding:1rem;gap:1rem}
+  .atlas-buttons,#clockChooser>div,.one-system .system-evidence ul {grid-template-columns:minmax(0,1fr)}
+  .atlas-buttons button {font-size:.82rem;min-height:44px}
+}
+@media(max-width:760px){
+  .watch button {width:100%;min-width:0;padding:.8rem}
+  .atlas {display:block;padding:1.2rem}
+  .atlas-body {display:block;height:9rem;margin:0 auto 1rem}
+  .trend-number small {font-size:.75rem}
+  .lab-jump {font-size:.85rem}
+  .scope-tools button {padding:.4rem .52rem;font-size:.78rem}
+  .reading-actions button {padding:.5rem .65rem}
+  #guideDialog {padding:0 1.05rem 1.2rem}
+  #guideDialog h2 {font-size:1.28rem}
+  .brief-paper {padding:1rem}
+  .brief-paper section {flex-wrap:wrap}
+  .brief-bar button {width:100%}
+  #trendFavorite {margin-left:0}
+  .visit-meta {font-size:.81rem}
+}
+@media(max-width:410px){.trend-number small {margin-left:0;flex-basis:100%}.visit-chart .trend-number {gap:0 .3rem}.visit-plot {margin-top:.45rem}}
+html:is([data-a11y-text="150"],[data-a11y-text="200"]) :is(.atlas,.atlas-buttons,#clockChooser>div,.one-system .system-evidence ul) {grid-template-columns:minmax(0,1fr)}
+}
+@media print {
+  #guideDialog {display:none!important}
+  body.print-brief > :not(#printedBrief) {display:none!important}
+  body.print-brief #printedBrief {display:block!important;font:11pt/1.45 system-ui;color:#18203d;overflow-wrap:anywhere}
+  #printedBrief h3 {font-size:18pt}
+  #printedBrief section {border-top:1px solid #ccd1dc;padding:3mm 0;display:flex;justify-content:space-between;break-inside:avoid}
+  #printedBrief small {display:block;color:#455067;font-size:9pt}
+  #printedBrief svg {flex:none;width:24mm;height:9mm;color:#006662}
+  #printedBrief li {margin-block:3mm;break-inside:avoid}
+}
+@media screen {
+ .atlas .atlas-buttons {display:grid}
+ .atlas-buttons button[aria-pressed=true],.scope-tools button[aria-pressed=true] {color:var(--accent);background:var(--quiet);font-weight:650}
+ .scope-tools button[aria-pressed=true]::before {content:"✓"}
+ .atlas .atlas-buttons button {border:0}
+ .atlas .atlas-buttons button small {font-weight:500}
+ #systemsRadial.surface {background:transparent;padding:0;border:0;box-shadow:none}
+ #systemsDisclaimer {background:transparent;margin:0;padding:0}
+ .system-card.surface {border-radius:22px}
+ .scope-tools {gap:.1rem}
+ .scope-tools button {padding-inline:.5rem}
+ .brief-options[open] {max-height:35vh;overflow-y:auto}
+ .brief-options[open] summary {position:sticky;top:0;background:var(--surface);z-index:1}
+ .brief-bar {position:sticky;bottom:-1.7rem;background:var(--surface);padding-block:.8rem;box-shadow:0 -8px 20px var(--surface)}
+ #guideDialog {padding-bottom:.9rem}
+ #guideDialog .brief-bar {bottom:-.95rem}
+ #guideDialog :focus-visible {scroll-margin-block:5rem 9rem}
+ @media(max-width:760px){
+  .atlas {padding:.9rem}
+  .atlas-index h2 {font-size:1.15rem}
+  .atlas-index p {font-size:.8rem}
+  #view-sistemas .view-heading>div:first-child p,#view-sistemas .mono-summary {display:none}
+  #view-sistemas .open-exam-context {margin:0;padding:0;border:none}
+  #view-sistemas .view-heading {margin-bottom:.4rem}
+  #view-sistemas .exam-context-laboratory {display:none}
+  .scope-tools button {font-size:.75rem;padding-inline:.45rem}
+  .brief-bar {gap:.4rem}
+  .brief-bar button {font-size:.82rem}
+  .brief-bar .button-quiet {border:0}
+  .watch button {gap:.6rem}
+  .watch .mini-trend {flex:none}
+ }
+}

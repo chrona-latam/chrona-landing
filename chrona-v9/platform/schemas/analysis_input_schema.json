@@ -1,0 +1,11 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "required": ["age", "sex", "biomarkers"],
+  "properties": {
+    "age": {"type": "number", "minimum": 18, "maximum": 100},
+    "sex": {"enum": ["female", "male"]},
+    "biomarkers": {"type": "object", "additionalProperties": {"type": ["number", "null"]}},
+    "unit_errors": {"type": "object"}
+  }
+}

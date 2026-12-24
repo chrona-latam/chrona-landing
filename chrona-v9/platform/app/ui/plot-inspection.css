@@ -1,0 +1,41 @@
+/* Direct labels, quiet guides and the same inspection language in every timeline. */
+.range-caption { margin: .5rem 0 1rem; color: var(--muted); font-size: .75rem; }
+.range-track { height: 18px; background: var(--paper); border-radius: 4px; }
+.range-interval { background: color-mix(in oklch,var(--accent) 17%,var(--surface)); border-radius: 2px; }
+.is-laboratory .range-interval { background: color-mix(in oklch,var(--ink) 14%,var(--surface)); }
+.range-interval::before,.range-interval::after { content: ''; position: absolute; top: 50%; height: 28px; width: 1px; background: var(--muted); transform: translateY(-50%); }
+.range-interval::before { left: 0; }
+.range-interval::after { right: 0; }
+.range-interval.is-open-start::before,.range-interval.is-open-end::after { display: none; }
+.range-central { border-radius: 2px; background: color-mix(in oklch,var(--teal) 50%,var(--surface)); }
+.range-person { top: -8px; width: 2px; height: 34px; border-radius: 0; box-shadow: 0 0 0 2px var(--surface); }
+.range-person::after { content: ''; position: absolute; left: 50%; top: 50%; width: 10px; height: 10px; border-radius: 50%; background: var(--accent); border: 2px solid var(--surface); transform: translate(-50%,-50%); }
+.range-label-row { margin-bottom: 1rem; }
+.range-value-label { position: relative; width: min(9rem,100%); display: grid; gap: .1rem; padding: .45rem .65rem; background: var(--surface); border: 1px solid var(--line); border-radius: var(--r-xs); color: var(--ink); box-shadow: 0 2px 6px color-mix(in oklch,var(--ink) 5%,transparent); white-space: normal; }
+.range-value-label > small { font-size: .6875rem; font-weight: 450; color: var(--muted); white-space: nowrap; }
+.range-value-label > strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; font-size: 1.0625rem; font-weight: 550; font-variant-numeric: tabular-nums; }
+.range-value-label em { font-size: .75rem; font-style: normal; font-weight: 450; color: var(--muted); }
+.range-boundaries { position: relative; height: 1.5rem; margin-top: .75rem; color: var(--ink); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.range-bound-label { position: absolute; transform: translateX(-50%); white-space: nowrap; }
+.range-bound-label.is-start { transform: none; }
+.range-bound-label.is-end { transform: translateX(-100%); }
+.range-axis { border-top: 1px solid var(--line); padding-top: .5rem; margin-top: .25rem; height: 2rem; }
+.range-tick::before { content: ''; position: absolute; top: -.5rem; left: 50%; width: 1px; height: 4px; background: var(--line); }
+.range-tick.is-start::before { left: 0; }
+.range-tick.is-end::before { left: auto; right: 0; }
+.clock-plot { position: relative; }
+.history-plot,.clock-plot { cursor: crosshair; }
+.plot-crosshair { stroke: var(--muted); stroke-width: 1; stroke-dasharray: 3 4; opacity: .55; pointer-events: none; }
+.plot-inspector { position: absolute; top: 0; left: 0; display: grid; width: max-content; max-width: 100%; gap: .15rem; padding: .5rem .7rem; border: 1px solid var(--line); border-radius: var(--r-xs); background: var(--surface); color: var(--ink); box-shadow: 0 2px 6px color-mix(in oklch,var(--ink) 5%,transparent); pointer-events: none; }
+.plot-inspector > span { color: var(--muted); font-size: .75rem; font-variant-numeric: tabular-nums; }
+.plot-inspector > strong { display: flex; flex-wrap: wrap; align-items: baseline; gap: .35rem; font-size: 1rem; font-weight: 550; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.plot-inspector strong small { color: var(--muted); font-size: .75rem; font-weight: 450; }
+.plot-inspector:empty { display: none; }
+.history-plot .trend-grid-line,.clock-trend-svg .grid { stroke: var(--line); stroke-dasharray: 2 4; }
+.history-plot .trend-point-dot,.clock-trend-svg .clock-dot { r: 4.5px; }
+.history-plot .trend-point.is-selected .trend-point-dot,.clock-trend-svg .clock-point.is-selected .clock-dot { r: 5px; }
+.history-plot .trend-chart,.clock-trend-svg { overflow: visible; }
+.trend-point-control { cursor: crosshair; }
+.history-point-readout > [data-selected-measurement] { display: grid; gap: .15rem; }
+@media(forced-colors:active) { .plot-crosshair,.range-interval::before,.range-interval::after { stroke: CanvasText; background: CanvasText; } .range-person::after { forced-color-adjust: none; background: Highlight; border-color: Canvas; } }
+@media print { .plot-inspector { box-shadow: none; } }

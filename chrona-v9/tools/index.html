@@ -1,0 +1,886 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#f7f7fa">
+  <script src="ui/theme.js?v=4d8e61af545c"></script>
+  <script src="ui/accessibility.js?v=0f2a5d0d9b2c"></script>
+  <link rel="preload" href="assets/fonts/inter-latin-variable.woff2" as="font" type="font/woff2" crossorigin>
+  <meta name="description" content="CHRONA te ayuda a leer tus análisis de sangre, comparar sus resultados y preparar un resumen para tu consulta.">
+  <title>CHRONA · Tus análisis de sangre</title>
+  <link rel="icon" type="image/png" href="assets/brand/chrona-logo-mark.png?v=6f1b67098ec1">
+  <link rel="stylesheet" href="styles.css?v=cebbd69f2436">
+  <link rel="stylesheet" href="ui/real-reading.css?v=ba6db33288ec">
+  <link rel="stylesheet" href="/app/ui/chrona-v3.css?v=2412d">
+  <link rel="stylesheet" href="ui/session.css?v=2412d">
+  <link rel="stylesheet" href="ui/reading-v4.css?v=4.2">
+  <link rel="stylesheet" href="ui/reading-next.css">
+  <link rel="stylesheet" href="ui/comparison-next.css">
+  <link rel="stylesheet" href="ui/atlas-next.css">
+  <link rel="stylesheet" href="ui/intake-next.css">
+  <link rel="stylesheet" href="ui/sheet-next.css">
+  <link rel="stylesheet" href="ui/security-next.css">
+</head>
+<body>
+  <a class="skip-link" href="#mainContent">Saltar al contenido principal</a>
+
+  <!-- Gradientes compartidos por las curvas de distribución que app.js?v=f9eafc286d86 genera
+       para cada biomarcador (mismo lenguaje visual que el hero de Inicio). -->
+  <svg class="svg-defs" aria-hidden="true" focusable="false" width="0" height="0">
+    <defs>
+      <linearGradient id="distCurveArea" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0%" stop-color="#09c7c4" stop-opacity=".32"/>
+        <stop offset="55%" stop-color="#408cf4" stop-opacity=".16"/>
+        <stop offset="100%" stop-color="#8456f5" stop-opacity=".03"/>
+      </linearGradient>
+      <linearGradient id="distCurveLine" x1="0" y1="0" x2="1" y2="0">
+        <stop offset="0%" stop-color="#09c7c4"/>
+        <stop offset="52%" stop-color="#408cf4"/>
+        <stop offset="100%" stop-color="#8456f5"/>
+      </linearGradient>
+    </defs>
+  </svg>
+
+  <div class="platform-shell">
+    <header class="topbar">
+      <a class="brand" href="#inicio" data-route="inicio" aria-label="CHRONA, ir a Inicio">
+        <span class="brand-mark" aria-hidden="true"><img src="assets/brand/chrona-logo-mark.png?v=6f1b67098ec1" alt="" width="256" height="256" decoding="async"></span>
+        <span class="brand-word">
+          <strong>CHRONA</strong>
+          <small>Análisis de sangre</small>
+        </span>
+      </a>
+
+      <div class="active-profile" aria-live="polite">
+        <span>Examen abierto</span>
+        <strong id="activeProfileLabel">Sin examen</strong>
+      </div>
+
+      <nav class="session-nav" aria-label="Navegación principal" id="primaryNavigation">
+<a class="nav-item is-active" href="#resumen" data-route="inicio" data-primary-nav aria-current="page">
+          <span data-icon="house" aria-hidden="true"></span><b>Resumen</b>
+        </a>
+<a class="nav-item" href="#biomarcadores" data-route="biomarcadores" data-primary-nav>
+          <span data-icon="results" aria-hidden="true"></span><b>Resultados</b>
+        </a>
+<a class="nav-item" href="#examenes" data-route="examenes" data-primary-nav>
+          <span data-icon="file-text" aria-hidden="true"></span><b>Exámenes</b>
+        </a>
+<a class="nav-item" href="#trayectoria" data-route="trayectoria" data-primary-nav>
+          <span data-icon="history" aria-hidden="true"></span><b>Evolución</b>
+        </a>
+      </nav>
+      <div class="topbar-tools">
+        <a class="button button-primary upload-exam-action" href="#analisis" data-home-ingest="pdf" data-personal-only><span data-icon="exam-add" aria-hidden="true"></span><span class="upload-label-full">Subir examen</span><span class="upload-label-short" aria-hidden="true">Subir</span></a>
+        <a class="button button-primary demo-exams-action" href="#examenes" data-route="examenes" data-demo-only hidden aria-label="Ver exámenes de ejemplo"><span class="demo-exams-full">Ver exámenes</span><span class="demo-exams-short" aria-hidden="true">Exámenes</span></a>
+        <button type="button" id="searchDesk" class="icon-button" aria-label="Buscar en CHRONA" aria-keyshortcuts="Control+k Meta+k" title="Buscar en CHRONA (Ctrl + K)"><span data-icon="search" aria-hidden="true"></span></button>
+        <button class="icon-button accessibility-trigger" type="button" data-accessibility-open hidden aria-label="Abrir accesibilidad" title="Accesibilidad: letra, colores y lectura"><span data-icon="accessibility" aria-hidden="true"></span></button>
+        <button class="icon-button theme-toggle" type="button" data-theme-toggle aria-label="Cambiar apariencia" title="Cambiar apariencia"><span class="theme-toggle-icons" aria-hidden="true"><span data-theme-icon="light"><span data-icon="sun"></span></span><span data-theme-icon="dark"><span data-icon="moon"></span></span></span></button>
+        <a class="icon-button mobile-help" href="#mas" data-route="mas" aria-label="Ayuda y datos" title="Ayuda y datos"><span data-icon="circle-help" aria-hidden="true"></span></a>
+        <details class="account-menu" id="accountMenu" hidden><summary id="accountMenuTrigger" aria-label="Tu cuenta"><span class="account-avatar" id="accountInitials" aria-hidden="true"></span><span id="accountFirstName"></span></summary><div class="account-popover"><strong id="accountFullName"></strong><button id="tunePrefs" type="button">Personalizar mi vista</button><button type="button" id="goLibrary">Biblioteca</button><button type="button" id="populationDesk">Explorar la población</button><button id="coverScreen" type="button" aria-keyshortcuts="Alt+Shift+P">Cubrir pantalla</button><button type="button" data-personal-only id="manageAccount">Privacidad y seguridad</button><a href="#mas" data-route="mas">Ayuda y datos</a><button id="choosePractice" type="button" data-demo-only hidden>Perfiles de ejemplo</button><button id="restoreExample" type="button" data-demo-only hidden>Volver al último examen</button><a href="/" class="back-to-site">Volver al sitio</a><button id="logoutAccount" type="button">Cerrar sesión</button></div></details>
+      </div>
+    </header>
+
+    <main id="mainContent" class="main-content" tabindex="-1">
+      <div id="connectionStatus" class="connection-banner" role="status"><span>Cargando datos de comparación y ejemplos…</span><button type="button" class="button button-quiet" id="retryConnection" hidden>Reintentar</button></div>
+      <section id="activeExample" aria-label="Perfil de práctica" hidden><div><strong id="practiceName"></strong><p id="practiceHint"></p></div><button id="practiceChange" class="button button-secondary" type="button">Cambiar perfil</button></section>
+      <section id="openExamContext" class="open-exam-context" aria-label="Examen abierto" hidden></section>
+      <section class="platform-view is-active" id="view-inicio" data-view="inicio" aria-labelledby="title-inicio">
+        <header class="home-heading">
+          <div>
+            <h1 id="title-inicio">Resumen</h1>
+            <p>Revisa tu examen o elige otra fecha para explorar tus resultados.</p>
+          </div>
+          <div class="desk-picker"><div id="visitPicker"></div><button class="icon-button" id="deskTune" data-desk-tune type="button" aria-label="Personalizar mi vista" title="Personalizar mi vista"><span data-icon="sliders-horizontal" aria-hidden="true"></span></button></div>
+        </header>
+        <a id="localHint" class="text-action" href="#mas" data-route="mas" data-personal-only hidden></a>
+        <div id="batchResume" hidden></div>
+        <section class="report-summary" id="reportSummary" aria-labelledby="reportSummaryTitle" hidden></section>
+        <section class="home-current" id="homeCurrent" hidden aria-labelledby="homeCurrentTitle">
+          <h2 id="homeCurrentTitle">Continúa explorando</h2>
+          <p id="homeCurrentDescription"></p><a class="button button-secondary" id="resumeAnalysisLink" href="#biomarcadores" data-route="biomarcadores">Ver resultados <span data-icon="arrow-right" aria-hidden="true"></span></a>
+        </section>
+        <div class="home-actions">
+          <section class="home-start" aria-labelledby="homeImportTitle">
+            <span data-icon="exam-add" aria-hidden="true"></span>
+            <h2 id="homeImportTitle">Añade tu primer examen</h2>
+            <p>Sube el PDF, revisa lo que se leyó y confirma los datos que coincidan con tu informe.</p>
+            <div class="welcome-actions"><a class="button button-primary" id="startAnalysisBtn" href="#analisis" data-home-ingest="pdf">Subir un PDF <span data-icon="arrow-right" aria-hidden="true"></span></a><a class="button button-quiet" href="/demo/" data-example-link>Ver un ejemplo</a></div>
+            <p class="welcome-note">El historial es opcional y se guarda en este navegador.</p>
+          </section>
+        </div>
+        <p class="workspace-scope">CHRONA está en investigación. No realiza diagnósticos ni reemplaza una consulta.</p>
+      </section>
+
+
+      <section class="platform-view" id="view-examenes" data-view="examenes" aria-labelledby="title-examenes" hidden>
+        <header class="view-heading"><div><h1 id="title-examenes">Tus exámenes</h1><p>Elige una fecha para consultar los resultados de ese examen.</p></div></header>
+        <p id="examLibraryPrivacy" class="reading-note"></p>
+
+        <div id="examSelectionNotice" class="exam-selection-notice" hidden></div>
+        <div class="exam-library-toolbar"><p id="examLibraryCount" role="status"></p><details class="exam-library-options"><summary>Filtrar por fecha</summary><div class="exam-library-filter"><label for="examDateFilter">Fecha de toma<input id="examDateFilter" type="date"></label><button type="button" id="examClearFilter" class="button button-quiet" hidden>Quitar filtro</button></div></details></div>
+        <ul class="exam-library" id="examLibrary" aria-label="Exámenes disponibles"></ul>
+        <section class="real-reading-entry" data-demo-only hidden aria-labelledby="realReadingTitle"><div><h2 id="realReadingTitle">Prueba la lectura de un PDF</h2><p>Compara 36 resultados simulados de Carolina con el PDF y corrige la lectura antes de confirmar.</p></div><a class="button button-secondary" href="lectura-ejemplo.html">Abrir ejemplo</a></section>
+        <p class="empty-state" id="examLibraryEmpty" role="status"></p>
+        <div class="report-summary-actions" data-personal-only><a class="button button-primary" href="#analisis" data-home-ingest="pdf">Subir examen</a><a class="button button-secondary" href="/demo/" data-example-link>Ver un ejemplo</a></div>
+      </section>
+
+      <section class="platform-view" id="view-mas" data-view="mas" aria-labelledby="title-mas" hidden>
+        <header class="view-heading"><div><h1 id="title-mas">Ayuda y datos</h1><p>Consulta las fuentes y administra los datos de este navegador.</p></div></header>
+        <nav class="more-destinations" aria-label="Ayuda sobre CHRONA">
+          <a href="#metodo" data-route="metodo"><span data-icon="book-open" aria-hidden="true"></span><span><strong>Ciencia y metodología</strong><small>Cómo se comparan los resultados y qué fuentes se utilizan.</small></span><span data-icon="arrow-right" aria-hidden="true"></span></a>
+          <a href="#genero" data-route="genero"><span data-icon="users-round" aria-hidden="true"></span><span><strong>Por qué se pregunta el sexo</strong><small>La variable que utilizan las referencias y sus limitaciones.</small></span><span data-icon="arrow-right" aria-hidden="true"></span></a>
+          <a href="#alcance" data-route="alcance"><span data-icon="shield-check" aria-hidden="true"></span><span><strong>Privacidad y ayuda</strong><small>Historial opcional, exportación, eliminación y alcance de uso.</small></span><span data-icon="arrow-right" aria-hidden="true"></span></a>
+        </nav>
+        <section data-personal-only class="workspace-data" id="safetyCenter" aria-labelledby="safetyTitle">
+          <h2 id="safetyTitle">Privacidad y seguridad</h2>
+          <details class="key-help"><summary>¿Qué clave debo usar?</summary>
+            <dl><dt>Contraseña de acceso</dt><dd>Abre tu cuenta. Puedes cambiarla si conoces la actual. La beta aún no tiene recuperación por correo.</dd>
+            <dt>Clave de este navegador</dt><dd>Abre el historial o las preferencias que decidiste guardar aquí. Si la pierdes, solo podrás recuperar los resultados desde otro respaldo o desde el informe original.</dd>
+            <dt>Clave del respaldo</dt><dd>Abre únicamente el archivo .chrona que descargaste. Guárdala por separado. CHRONA no puede recuperarla.</dd></dl>
+            <p>Al cerrar sesión se vacía la pestaña. Las copias cifradas siguen en este navegador y las descargas permanecen en tu equipo.</p>
+          </details>
+          <div class="privacy-line">
+            <div><h3>Acceso a la cuenta</h3><p>Configura la verificación en dos pasos, cambia la contraseña o cierra otras sesiones.</p></div>
+            <button type="button" class="button button-secondary" id="secureAccount">Administrar acceso</button>
+          </div>
+          <div class="privacy-line">
+            <div><h3>En este navegador</h3><p id="vaultState" role="status">Solo durante esta sesión.</p><p>La clave se usa aquí. Perderla impide abrir la copia. Evita guardar exámenes en equipos compartidos.</p></div>
+            <button type="button" class="button button-secondary" id="historyProtection">Activar historial cifrado</button>
+          </div>
+          <div class="privacy-line">
+            <div><h3>Respaldo cifrado</h3><p>Descarga un archivo .chrona con tus tomas confirmadas. Podrás recuperar las que elijas con la clave del archivo.</p></div>
+            <div class="safe-actions"><button id="makeBackup" type="button" class="button button-secondary">Crear respaldo</button>
+              <button id="chooseBackup" type="button" class="button button-quiet">Recuperar</button><input type="file" id="backupFile" accept=".chrona" hidden></div>
+          </div>
+        </section>
+        <section class="workspace-data" aria-labelledby="workspaceDataTitle">
+          <h2 id="workspaceDataTitle">Descargas y borrado</h2>
+          <p id="workspaceDataDescription">Los archivos JSON, PDF y gráficos exportados se descargan sin cifrado. Guárdalos en un lugar privado. Borrar este navegador no elimina las descargas.</p>
+          <div class="privacy-indicator" id="privacyIndicator" role="status" aria-live="polite"><i aria-hidden="true"></i><span id="privacyIndicatorText">Historial desactivado</span></div>
+          <div class="report-summary-actions"><button class="button button-secondary" id="exportAllBtn" type="button"><span data-icon="download" aria-hidden="true"></span>Exportar JSON sin cifrar</button><button class="button button-quiet danger-action" id="clearAllBtn" type="button"><span data-icon="trash-2" aria-hidden="true"></span>Borrar datos locales</button></div>
+          <div class="legacy-history-notice" id="legacyHistoryNotice" hidden><p>Hay exámenes guardados antes del acceso con cuenta. Incorpóralos solo si son tuyos.</p><button class="button button-secondary" id="importLegacyHistory" type="button">Incorporar a mi cuenta</button></div>
+        </section>
+        <a class="back-to-site mobile-site-link" href="/">Volver al sitio de CHRONA</a>
+        <p class="persistent-note reading-note">CHRONA está en investigación y desarrollo. No realiza diagnósticos ni está validada para uso clínico.</p>
+      </section>
+
+      <section class="platform-view" id="view-analisis" data-view="analisis" aria-labelledby="title-analisis" hidden>
+        <header class="view-heading">
+          <div>
+
+            <h1 id="title-analisis">Añadir un examen</h1>
+            <p>Añade tu informe, revisa los valores y confirma los que coincidan. Puedes continuar aunque falten resultados.</p>
+          </div>
+          <div class="step-indicator" id="analysisSteps" role="group" aria-label="Pasos para añadir un examen"><span>01</span><b>Añadir</b><i></i><span>02</span><b>Revisar</b><i></i><span>03</span><b>Consultar</b></div>
+        </header>
+
+        <section class="demo-input-notice" data-demo-only hidden><h2>Tus informes están disponibles</h2><p>Consulta sus resultados e informes originales desde Exámenes.</p><a class="button button-primary" href="#examenes" data-route="examenes">Ver mis exámenes</a></section>
+        <div class="analysis-layout" data-personal-only>
+          <section class="ingest-workspace surface" aria-labelledby="ingestTitle">
+            <div class="ingest-heading"><h2 id="ingestTitle" tabindex="-1">Elige cómo añadirlo</h2></div>
+            <div class="tab-list" role="tablist" aria-label="Vías de entrada">
+              <button class="tab-button" id="ingestTabPdf" type="button" role="tab" aria-selected="false" aria-controls="ingestPanelPdf" data-ingest-tab="pdf" tabindex="-1"><span data-icon="file-text" aria-hidden="true"></span>PDF o foto</button>
+              <button class="tab-button" id="ingestTabManual" type="button" role="tab" aria-selected="false" aria-controls="ingestPanelManual" data-ingest-tab="manual" tabindex="-1"><span data-icon="file-plus-2" aria-hidden="true"></span>Entrada manual</button>
+              <button class="tab-button is-active" id="ingestTabDemo" type="button" role="tab" aria-selected="true" aria-controls="ingestPanelDemo" data-ingest-tab="demo"><span data-icon="example-report" aria-hidden="true"></span>Ejemplos</button>
+              <button class="tab-button" id="ingestTabData" type="button" role="tab" aria-selected="false" aria-controls="ingestPanelData" data-ingest-tab="data" tabindex="-1"><span data-icon="layers" aria-hidden="true"></span>Archivo de datos</button>
+            </div>
+
+        <section class="consent-gate" aria-labelledby="consentTitle">
+          <h2 id="consentTitle" class="sr-only">Antes de leer tu informe</h2>
+          <div class="consent-options">
+            <label class="check-row">
+              <input type="checkbox" id="consent">
+              <span><b>Usaré datos de prueba y entiendo que CHRONA no reemplaza una consulta.</b><small>Beta privada. El servidor procesa los valores y los informes para analizarlos. Elige «Ejemplos» si no tienes un archivo de prueba.</small></span>
+            </label>
+
+          </div>
+          <p class="inline-status sr-only" id="consentStatus" aria-live="polite">Confirma el uso de CHRONA para continuar.</p>
+        </section>
+
+
+        <section class="profile-context" aria-labelledby="profileContextTitle">
+          <div class="gate-heading">
+            <div><h2 id="profileContextTitle">Datos del examen</h2><p>Indica la edad que tenías el día del examen. Usamos estos datos para elegir el grupo de comparación.</p></div>
+          </div>
+          <div class="context-grid">
+            <label>Edad
+              <span class="input-with-unit"><input id="age" type="number" min="18" max="100" inputmode="numeric" autocomplete="off"><i>años</i></span>
+            </label>
+            <label>Grupo de comparación por sexo
+              <select id="sex" required aria-describedby="sexHelp">
+                <option value="" selected>Elige una opción</option>
+                <option value="female">Femenina</option>
+                <option value="male">Masculina</option>
+              </select>
+            </label>
+            <label>Fecha del examen
+              <input id="labDate" type="date">
+            </label>
+          </div>
+          <p class="field-note" id="sexHelp">Elige el sexo con el que quieres que se compare tu examen. <a href="#genero" data-route="genero">Por qué se pregunta</a></p>
+          <details class="optional-context"><summary>Información adicional (opcional)</summary><fieldset class="context-flags" id="contextFlags">
+            <legend>¿Quieres añadir más información? (opcional)</legend>
+            <label><input type="checkbox" value="menstrual_cycle"> Ciclo menstrual</label>
+            <label><input type="checkbox" value="hormonal_contraception"> Anticoncepción hormonal</label>
+            <label><input type="checkbox" value="pregnancy_postpartum"> Embarazo o posparto</label>
+            <label><input type="checkbox" value="perimenopause"> Perimenopausia</label>
+            <label><input type="checkbox" value="menopause"> Menopausia</label>
+            <label><input type="checkbox" value="hormone_therapy"> Terapia hormonal</label>
+          </fieldset></details>
+        </section>
+
+            <div class="analysis-review-shortcut"><button type="button" class="button button-quiet" data-analysis-target="coveragePanelTitle">Ir a la revisión <span data-icon="arrow-right" aria-hidden="true"></span></button></div>
+            <div class="tab-panel" id="ingestPanelDemo" role="tabpanel" aria-labelledby="ingestTabDemo">
+              <div class="panel-intro"><div><h3>Ejemplos de análisis</h3><p>Cada perfil se abre en otra pestaña de la demo. Tus exámenes y revisiones siguen aquí.</p></div><span class="data-badge">Datos de ejemplo</span></div>
+              <div class="profile-list" id="profileList"><div class="skeleton" aria-hidden="true"></div></div>
+            </div>
+
+            <div class="tab-panel" id="ingestPanelManual" role="tabpanel" aria-labelledby="ingestTabManual" hidden>
+              <div class="panel-intro"><div><h3>Entrada manual</h3><p>Escribe los resultados de tu informe junto con sus unidades. Puedes dejar vacíos los que no tengas.</p></div><span class="data-badge">Hasta 31 resultados</span></div>
+              <div class="manual-search"><label for="manualSearch">Buscar un resultado del informe</label><p class="field-note" id="manualSearchHelp">Puedes escribir el nombre tal como aparece en tu informe, por ejemplo TGO, glicemia o hemoglobina glicosilada.</p><input id="manualSearch" type="search" placeholder="Ej. glicemia, GPT o TSH" autocomplete="off" aria-controls="biomarkerGrid" aria-describedby="manualSearchHelp"><p id="manualSearchCount" class="tiny-note" role="status"></p></div>
+              <div class="biomarker-grid" id="biomarkerGrid" tabindex="-1"></div><div class="manual-empty" id="manualSearchEmpty" hidden><p>No encontramos ese nombre. Prueba con otro término o vuelve a ver la lista completa.</p><button class="button button-secondary" type="button" id="clearManualSearch">Ver todos los resultados</button></div>
+            </div>
+
+            <div class="tab-panel" id="ingestPanelData" role="tabpanel" aria-labelledby="ingestTabData" hidden>
+              <div class="panel-intro"><div><h3>Importar una tabla de resultados</h3><p>Carga un archivo CSV o JSON, o pega su contenido. Después revisa y confirma los valores.</p></div><button class="button button-quiet button-small" id="templateDownload" type="button">Descargar plantilla</button></div>
+              <label class="drop-zone" for="dataFile">
+                <span class="drop-symbol" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16.4V4.6"/><path d="M7.9 8.7 12 4.6l4.1 4.1"/><path d="M4.8 15.4v3.2a1.6 1.6 0 0 0 1.6 1.6h11.2a1.6 1.6 0 0 0 1.6-1.6v-3.2"/></svg></span>
+                <strong>Seleccionar archivo CSV o JSON</strong>
+                <small>También puedes pegar el contenido en el área inferior.</small>
+                <input id="dataFile" type="file" accept=".csv,.json,text/csv,application/json">
+              </label>
+              <label class="text-import">Contenido CSV / JSON
+                <textarea id="csvJsonInput" rows="8" spellcheck="false" placeholder="biomarker,value,unit&#10;glucose,92,mg/dL"></textarea>
+              </label>
+              <button class="button button-secondary" id="importData" type="button">Revisar los datos importados</button>
+              <p class="inline-status" id="dataImportStatus" aria-live="polite"></p>
+            </div>
+
+            <div class="tab-panel" id="ingestPanelPdf" role="tabpanel" aria-labelledby="ingestTabPdf" hidden>
+              <div class="panel-intro"><div><h3>Añade informes o fotos</h3><p>Lee una toma o varias fechas a la vez. El archivo y su texto no se guardan en el servidor. Revisa los datos antes de continuar.</p></div><span class="data-badge">Máx. 10 MB</span></div>
+              <div class="pdf-upload">
+                <div class="pdf-upload-heading"><span data-icon="upload" aria-hidden="true"></span><div><label for="pdfFile">Arrastra o selecciona tus informes</label><p id="pdfFileHelp">Hasta ocho archivos PDF, JPG o PNG de una misma persona, de 10 MB cada uno. Separamos las tomas por fecha. Para un PDF sin texto, elige «Leer escaneo» (hasta 12 páginas).</p></div></div>
+                <div class="take-files"><input id="pdfFile" type="file" accept=".pdf,application/pdf,image/jpeg,image/png" multiple aria-describedby="pdfFileHelp pdfStatus">
+                  <label class="button button-secondary take-photo"><span data-icon="plus" aria-hidden="true"></span>Tomar foto<input type="file" class="sr-only" id="photoFile" capture="environment" accept="image/jpeg,image/png"></label></div>
+                <p class="file-selection" id="pdfSelection" role="status"></p>
+                <button class="inline-chroni" type="button" data-guide-pdf>Ayuda de Chroni para revisar el informe</button>
+                <button class="button button-primary" id="extractPdf" type="button">Leer mi informe <span data-icon="arrow-right" aria-hidden="true"></span></button>
+                <button class="button button-secondary" id="extractPdfOcr" type="button" aria-describedby="pdfOcrHelp">Leer escaneo</button>
+                <p class="tiny-note" id="pdfOcrHelp">Las fotos se convierten a PDF en el dispositivo y se envían al lector de CHRONA al pulsar «Leer». La lectura de imágenes es experimental. Comprueba cada número y unidad con el original.</p>
+              </div>
+              <progress id="pdfBatch" hidden aria-label="Archivos procesados"></progress><button id="stopReading" class="text-action" type="button" hidden>Detener lectura</button>
+              <p class="pdf-status" id="pdfStatus" aria-live="polite" tabindex="-1"></p>
+              <ul id="readLog" aria-label="Estado de los archivos"></ul>
+              <section id="batchQueue" tabindex="-1" aria-label="Revisión por fecha" hidden></section>
+              <button type="button" class="button button-secondary" id="pdfManualFallback" hidden>Continuar con entrada manual</button>
+              <div class="pdf-sources" id="pdfSources" tabindex="-1" hidden></div>
+              <header class="pdf-review-heading" id="pdfReviewHeading" hidden><div><h3 id="pdfReviewTitle" tabindex="-1">Revisa los datos del informe</h3><p id="pdfReviewProgress" role="status" aria-live="polite"></p></div><button type="button" class="button button-secondary" id="pdfReviewNext">Revisar datos del informe</button></header>
+              <div class="pdf-review-workspace">
+                <aside class="pdf-original" id="pdfOriginalPanel" aria-labelledby="pdfOriginalTitle" hidden>
+                  <h3 id="pdfOriginalTitle" tabindex="-1">Informe original</h3>
+                  <label for="pdfOriginalSelect">Documento de esta toma</label>
+                  <select id="pdfOriginalSelect"></select>
+                  <p class="tiny-note" id="pdfOriginalCaption"></p>
+                  <div class="local-nav"><button type="button" id="localPrev" aria-label="Página anterior">‹</button>
+                    <span id="localPagePosition"></span><button type="button" id="localNext" aria-label="Página siguiente">›</button>
+                    <button id="localZoom" type="button">Ampliar</button><a id="pdfOriginalOpen" target="_blank" rel="noopener">Abrir PDF<span class="sr-only"> en otra pestaña</span></a></div>
+                  <p class="tiny-note" id="localPageStatus" role="status"></p>
+                  <div id="localReadout" hidden></div><div id="localStage" tabindex="0" role="region" aria-label="Vista del original"><canvas role="img" id="localPage" hidden></canvas></div>
+                  <button type="button" class="button button-quiet" id="pdfOriginalReturn" hidden>Volver al resultado</button>
+                  <p class="tiny-note">Solo durante esta sesión. El archivo no se guarda en el historial.</p>
+                </aside>
+                <div class="pdf-review-values">
+              <!-- plataforma-v2: datos del informe (toma, nacimiento, edad = toma − nacimiento, sexo), siempre por
+                   confirmar, y preguntas por etiquetas ambiguas. La fecha de nacimiento no se guarda. -->
+              <div class="pdf-demographics" id="pdfDemographics" tabindex="-1" hidden></div>
+              <div class="pdf-questions" id="pdfQuestions" hidden></div>
+              <div class="pdf-unsupported" id="pdfUnsupported" hidden></div>
+              <div class="pdf-review-tools" id="pdfReviewTools" hidden><label for="pdfReviewSearch">Buscar un resultado del informe</label><input type="search" id="pdfReviewSearch" placeholder="Ej. glicemia, TGO o TSH" autocomplete="off" aria-controls="pdfReviewGrid">
+                <div class="pdf-review-confirm"><p>Confirma solo los valores de esta lista que coincidan con tu informe.</p><button type="button" class="button button-secondary" id="confirmPdfVisible">Confirmar esta lista</button></div>
+              </div>
+              <div class="review-filter" role="group" aria-label="Filtrar revisión de PDF" id="reviewFilter" hidden>
+                <button type="button" class="button button-quiet" data-review-filter="all" aria-pressed="true">Todos <span data-review-count aria-hidden="true"></span></button>
+                <button type="button" class="button button-quiet" data-review-filter="pending" aria-pressed="false">Por revisar <span data-review-count aria-hidden="true"></span></button>
+                <button type="button" class="button button-quiet" data-review-filter="issues" aria-pressed="false">Con dudas <span data-review-count aria-hidden="true"></span></button>
+                <button type="button" class="button button-quiet" data-review-filter="confirmed" aria-pressed="false">Confirmados <span data-review-count aria-hidden="true"></span></button>
+              </div><p class="inline-status" id="reviewCount" role="status"></p><div class="pdf-review-empty" id="pdfReviewEmpty" hidden><h4>No hay resultados con esta búsqueda y filtro</h4><p>Prueba otro nombre o vuelve a la lista completa.</p><button type="button" class="button button-quiet" id="clearPdfReviewSearch">Ver todos los resultados</button></div><div class="review-grid" id="pdfReviewGrid" tabindex="-1"></div>
+                </div>
+              </div>
+            </div>
+          </section>
+
+          <aside class="coverage-panel surface" aria-labelledby="coveragePanelTitle">
+            <div class="coverage-head">
+              <div><h2 id="coveragePanelTitle" tabindex="-1">Antes de continuar</h2></div>
+              <strong id="coverageChip">0/31</strong>
+            </div>
+            <div class="coverage-meter" aria-hidden="true"><i id="analysisCoverageBar"></i></div>
+            <p class="coverage-copy" id="coverageLiveText">Confirma los valores que coincidan con tu informe. Solo usaremos esos resultados.</p>
+            <details class="calculation-details"><summary>¿Qué se puede calcular con estos datos?</summary><ul class="readiness-list" id="coverageList">
+              <li id="systemsReadiness"><i class="readiness-dot pending" aria-hidden="true"></i><span><b>Funciones del cuerpo</b><small>Aún no hay resultados confirmados</small></span></li>
+              <!-- Una fila por reloj, en el orden del registro (backend/clock_registry.json). -->
+            </ul></details>
+            <div class="analysis-next" id="analysisNext"><p id="analysisNextText" role="status"></p><button type="button" class="button button-quiet button-small" id="analysisNextBtn" data-analysis-target="consent">Completar este paso <span data-icon="arrow-right" aria-hidden="true"></span></button></div>
+            <div class="confirmation-actions">
+              <button class="button button-quiet button-small" id="confirmAllVisibleBtn" type="button">Confirmar estos valores</button>
+              <button class="button button-primary button-wide" id="analyze" type="button" disabled>Ver mis resultados <span data-icon="arrow-right" aria-hidden="true"></span></button>
+            </div>
+            <p class="form-error" id="formError" role="alert"></p>
+            <p class="tiny-note">En páginas con imágenes, fechas ambiguas o unidades sin verificar, confirma cada resultado por separado.</p>
+            <button type="button" class="button button-quiet review-return" data-analysis-target="ingestTitle">Volver al informe</button>
+            <details class="analysis-storage"><summary>Guardar un historial (opcional)</summary>            <label class="check-row">
+              <input type="checkbox" id="storageConsent">
+              <span><b>Cifrar y guardar mis exámenes en este navegador</b><small>Incluye las tomas confirmadas en esta sesión. Con esta opción desactivada, se pierden al cerrar o recargar la pestaña.</small></span>
+            </label><p id="privacySaveNote" class="tiny-note"></p></details>
+          </aside>
+        </div>
+      </section>
+
+      <section class="platform-view" id="view-biomarcadores" data-view="biomarcadores" aria-labelledby="title-biomarcadores" hidden>
+        <nav class="results-navigation" aria-label="Vistas de resultados"><a href="#biomarcadores" data-route="biomarcadores">Por resultado</a><a href="#sistemas" data-route="sistemas">Por sistema</a><a href="#reloj" data-route="reloj">Relojes biológicos</a></nav>
+        <header class="view-heading">
+          <div>
+
+            <h1 id="title-biomarcadores">Tus resultados</h1>
+            <p>Abre un resultado para ver su explicación y comparaciones.</p>
+          </div>
+          <div class="coverage-summary">
+            <span>Resultados confirmados</span><strong id="coverageValue">—</strong><small id="coverageText" hidden>Sin informe abierto</small>
+            <div class="coverage-meter" aria-hidden="true"><i id="coverageBar"></i></div>
+          </div>
+        </header>
+
+        <section class="results-overview surface" id="resultsOverview" aria-labelledby="resultsOverviewTitle" hidden></section>
+        <div class="biomarker-layout"><div class="biomarker-browser"><section class="result-filters" aria-label="Buscar o filtrar resultados"><div class="result-search-row">          <label class="search-field">Buscar
+            <input id="biomarkerSearch" aria-controls="biomarkerCards" type="search" autocomplete="off" placeholder="Ej. glucosa">
+          </label>
+          <span class="filter-count" id="biomarkerFilterCount" role="status" tabindex="-1">0 resultados</span>
+</div><div id="activeResultFilters" class="active-result-filters" hidden></div><details class="result-filter-options"><summary>Filtrar por sistema o posición</summary><div class="filter-bar">          <label>Sistema
+            <select id="biomarkerSystemFilter">
+              <option value="all">Todos</option>
+              <option value="metabolism">Azúcar y energía</option>
+              <option value="inflammation">Defensas e inflamación</option>
+              <option value="hematology">Células de la sangre</option>
+              <option value="hepatic">Hígado</option>
+              <option value="renal">Riñones</option>
+              <option value="lipid">Corazón y metabolismo</option>
+              <option value="thyroid_micronutrients">Tiroides y micronutrientes</option>
+            </select>
+          </label>
+          <label>Posición en el grupo
+            <select id="biomarkerStatusFilter">
+              <option value="all">Todos</option>
+              <option value="optimal">En la mitad central del grupo</option>
+              <option value="suboptimal">Por encima o por debajo de la mitad central</option>
+              <option value="outrange">Por encima o por debajo de los límites del grupo</option>
+              <option value="missing">Sin dato o sin referencia</option>
+            </select>
+          </label>
+</div></details></section>
+          <div id="quickScope" class="scope-tools" role="group" aria-label="Mostrar resultados"></div><h2 class="sr-only" id="biomarkerListTitle">Lista de resultados</h2>
+          <div class="biomarker-cards" id="biomarkerCards" role="region" aria-labelledby="biomarkerListTitle">
+            <article class="empty-state">
+              <span data-icon="exam-add" aria-hidden="true"></span>
+              <h2>Aún no hay un análisis activo</h2>
+              <p>Sube tu informe y comprueba sus datos. Después podrás abrir cada resultado.</p>
+              <a class="button button-primary button-small" href="#analisis" data-route="analisis">Añadir un informe</a>
+            </article>
+          </div>
+          </div><aside class="biomarker-detail surface" id="biomarkerDetail" tabindex="-1" aria-label="Detalle del biomarcador">
+
+            <h2>Elige un resultado</h2>
+            <p>Selecciona un resultado para ver su explicación y las comparaciones disponibles.</p>
+          </aside>
+        </div>
+        <p class="sr-only" id="resultReadingStatus" role="status" aria-live="polite"></p>
+        <div class="results-next"><a class="button button-secondary" href="#consulta" data-route="consulta">Preparar mi resumen<span data-icon="arrow-right" aria-hidden="true"></span></a></div>
+        <details class="reading-guide results-guide">
+          <summary>Cómo entender las comparaciones</summary>
+          <ol><li>Busca el nombre que aparece en tu informe.</li><li>Ábrelo para ver su valor y la explicación.</li><li>Lleva tus dudas a la consulta.</li></ol>
+          <div id="resultsPopulationOverview"></div>
+
+
+        <section class="reading-note" id="biomarkerLegend">
+          <h2>Dos referencias diferentes</h2>
+          <p>Hay dos comparaciones: el rango de tu laboratorio y el de un grupo de personas. Pueden ser distintos. Estar por encima o por debajo del grupo no dice, por sí solo, si tienes una enfermedad.</p>
+        </section>
+
+        <!-- Leyenda de los 3 niveles (Paso 10). Los tres tramos se recortan
+             sobre las mismas 7 anclas cuantílicas: no hay umbrales nuevos. -->
+        <section class="level-legend">
+          <h2>Tu posición dentro del grupo</h2>
+
+          <ul>
+            <li class="optimal"><i aria-hidden="true"></i><b>En la mitad central del grupo</b><small>Tu valor está entre los de la mitad de las personas que queda alrededor del centro del grupo.</small></li>
+            <li class="suboptimal"><i aria-hidden="true"></i><b>Por encima o por debajo de la mitad central</b><small>Tu valor es más alto o más bajo que el de la mayoría, pero sigue dentro de los límites del grupo. Le ocurre a la mitad de las personas.</small></li>
+            <li class="outrange"><i aria-hidden="true"></i><b>Por encima o por debajo de los límites del grupo</b><small>Tu valor está entre el 2,5 % más alto o el 2,5 % más bajo del grupo.</small></li>
+          </ul>
+          <p class="tiny-note">Estas etiquetas indican dónde queda tu valor dentro del grupo. No clasifican tu salud. Estar fuera de la mitad central no significa, por sí solo, que exista una enfermedad.</p>
+        </section></details>
+
+        <!-- Constelación: resumen de los biomarcadores más lejos de P50 del
+             análisis activo. Lo puebla renderConstellation() en app.js y queda
+             oculto mientras no haya análisis. -->
+        <section class="constellation-panel surface" id="biomarkerConstellation" aria-label="Biomarcadores más alejados de la mediana" hidden></section>
+
+
+      </section>
+
+      <section class="platform-view" id="view-sistemas" data-view="sistemas" aria-labelledby="title-sistemas" hidden>
+        <nav class="results-navigation" aria-label="Vistas de resultados"><a href="#biomarcadores" data-route="biomarcadores">Por resultado</a><a href="#sistemas" data-route="sistemas">Por sistema</a><a href="#reloj" data-route="reloj">Relojes biológicos</a></nav>
+        <header class="view-heading">
+          <div>
+
+            <h1 id="title-sistemas">Resultados por sistema</h1>
+            <p>Agrupamos los resultados según la función con la que se relacionan.</p>
+          </div>
+          <div class="mono-summary"><span>Grupos con datos</span><strong id="systemsCount">—</strong><small>de 6 posibles</small></div>
+        </header>
+
+        <aside class="persistent-note" id="systemsDisclaimer">
+          <span data-icon="circle-help" aria-hidden="true"></span>
+          <p>Estos grupos organizan tus resultados. No califican el estado de tus órganos.</p>
+        </aside>
+
+        <!-- Comparación técnica de los grupos: puntos en una escala común de 0–50 pp.
+             systemsRadial se conserva como identificador del contenedor existente. -->
+
+
+        <div id="bodyGuide"></div>
+        <section class="radial-panel surface" id="systemsRadial" aria-label="Comparación técnica entre grupos" hidden></section><div class="systems-grid" id="systemsGrid">
+          <article class="empty-state full-span">
+            <span data-icon="systems" aria-hidden="true"></span>
+            <h2>Aquí verás los resultados agrupados</h2>
+            <p>Los valores faltantes nunca se completan de forma automática.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="platform-view" id="view-reloj" data-view="reloj" aria-labelledby="title-reloj" hidden>
+        <nav class="results-navigation" aria-label="Vistas de resultados"><a href="#biomarcadores" data-route="biomarcadores">Por resultado</a><a href="#sistemas" data-route="sistemas">Por sistema</a><a href="#reloj" data-route="reloj">Relojes biológicos</a></nav>
+        <header class="view-heading">
+          <div>
+
+            <h1 id="title-reloj">Relojes biológicos</h1>
+            <p>Tres estimaciones de investigación expresadas en años. Sus cifras pueden ser distintas.</p>
+          </div>
+        </header>
+
+        <aside class="persistent-note prominent-note">
+          <span data-icon="circle-alert" aria-hidden="true"></span>
+          <p>Estas cifras son estimaciones de investigación. No determinan tu estado de salud.</p>
+        </aside>
+
+        <!-- Comparación y tarjetas generadas desde el registro único de relojes
+             (backend/clock_registry.json); app.js?v=f9eafc286d86 las llena en orden. -->
+        <div id="clockChooser"></div><div class="signal-explainer" id="clockExplainer"></div>
+
+        <div class="signals-grid" id="clockCards"></div>
+
+        <p class="tiny-note separation-note">Cada método se interpreta por separado. Sus resultados no se suman ni se promedian.</p>
+      </section>
+
+      <section class="platform-view" id="view-trayectoria" data-view="trayectoria" aria-labelledby="title-trayectoria" hidden>
+        <header class="view-heading">
+          <div>
+
+            <h1 id="title-trayectoria">Evolución de tus resultados</h1>
+            <p id="historyHint">Elige un resultado para comparar sus valores entre fechas.</p>
+          </div>
+          <div class="history-actions">
+            <button class="button button-quiet button-small" id="exportHistoryBtn" type="button">Historial JSON sin cifrar</button>
+            <button class="button button-quiet button-small danger-action" id="clearHistoryBtn" type="button">Borrar historial</button>
+          </div>
+        </header>
+
+        <!-- Disclaimer "no predictivo" conservado del mapa cualitativo que se
+             eliminó en el Paso 10, reformulado para la vista fusionada. -->
+        <aside class="history-reading-note">
+          <span data-icon="circle-help" aria-hidden="true"></span>
+          <p>Cada punto es una medición. Un cambio no indica, por sí solo, mejoría o empeoramiento.</p>
+        </aside>
+
+        <section class="history-gate surface" id="historyGate">
+          <span class="gate-lock" data-icon="lock-keyhole" aria-hidden="true"></span>
+          <div><h2>Activa el historial cuando quieras.</h2><p>Si lo activas, tus exámenes se guardan en este navegador. Puedes descargarlos o borrarlos cuando quieras.</p></div>
+          <button class="button button-secondary" id="enableHistoryBtn" type="button">Configurar el historial</button>
+        </section>
+
+        <nav id="seriesNav" aria-label="Vistas de evolución" hidden>
+          <button type="button" data-evolve="one">Un resultado</button>
+          <button type="button" data-evolve="series">Varios a la vez</button>
+          <button type="button" data-evolve="pair">Comparar exámenes</button>
+          <button type="button" data-evolve="matrix">Tabla histórica</button>
+          <button type="button" data-evolve="clocks">Relojes</button>
+        </nav>
+        <section class="surface" id="seriesPanel" hidden></section>
+        <section class="surface" id="matrixPanel" hidden></section>
+        <div class="history-dashboard" id="historyDashboard" hidden>
+          <section class="trend-panel surface" aria-labelledby="trendTitle">
+            <header class="panel-toolbar">
+              <div><h2 id="trendTitle">Cambios en cada resultado</h2></div>
+              <label>Resultado
+                <select id="historyBiomarkerSelect"></select>
+              </label>
+            </header>
+            <!-- Encabezado del biomarcador seleccionado: sistema, nombre, valor
+                 más reciente, nivel y delta. Lo puebla drawHistoryChart(). -->
+            <div class="trend-headline" id="historyTrendHeadline"></div>
+            <div class="history-chart" id="historyChart"></div><div id="historyDataTable"></div>
+            <p class="persistent-note compact-note" id="historyTrendRule"><span data-icon="circle-help" aria-hidden="true"></span>La línea aparece cuando hay al menos 3 mediciones. Con una o dos, mostramos los valores por separado.</p>
+          </section>
+          <aside class="timeline-panel surface">
+            <header><div><h2>Tus exámenes</h2></div><strong id="historyCount">0</strong></header>
+            <ol class="history-timeline" id="historyTimeline"></ol>
+            <button class="button button-primary button-small button-wide" id="saveAnalysisBtn" type="button">Guardar este análisis</button>
+          </aside>
+
+        </div>
+
+        <!-- plataforma-v2: edad biológica en el tiempo, un gráfico por reloj (nunca combinados), en el orden del
+             registro (PhenoAge primero). Cada punto es un examen guardado, en su fecha de toma. -->
+        <details class="clock-trend-panel surface" id="clockTrendPanel" hidden>
+          <summary>Ver los relojes de edad en el tiempo</summary>
+          <header class="panel-toolbar">
+            <div><h2 id="clockTrendTitle">Tres estimaciones, por separado</h2></div>
+          </header>
+          <p class="tiny-note">Cada reloj responde una pregunta distinta y tiene su propia escala: no se suman ni se promedian. La línea punteada es la edad cronológica usada en cada análisis.</p>
+          <div class="clock-trend-grid" id="clockTrendGrid"></div>
+        </details>
+
+        <details class="comparison-panel surface" id="historyComparisonPanel" hidden>
+          <summary>Comparar dos exámenes</summary>
+          <header class="panel-toolbar">
+            <div><h2 id="comparisonTitle">Elige los exámenes</h2></div>
+            <div class="compare-selects">
+              <label>Examen inicial<select id="historyCompareFrom"></select></label>
+              <button type="button" class="button button-quiet" id="historySwapDates" aria-label="Intercambiar exámenes">Intercambiar</button>
+              <label>Examen final<select id="historyCompareTo"></select></label>
+            </div>
+          </header>
+          <p class="history-comparison-intro">La diferencia es el valor final menos el inicial. Un cambio no indica, por sí solo, mejoría o empeoramiento.</p>
+          <div class="history-comparison-tools" id="historyComparisonTools"><label for="historyComparisonSearch">Buscar en esta comparación<input type="search" id="historyComparisonSearch" placeholder="Nombre del resultado" autocomplete="off"></label><label class="history-comparison-toggle"><input type="checkbox" id="historyHideEqual">Ocultar valores iguales</label></div>
+          <p id="historyComparisonCount" class="tiny-note" role="status" aria-live="polite"></p>
+          <div id="historyComparison" role="region" aria-label="Comparación de dos exámenes"></div>
+          <p class="tiny-note" id="historyComparisonMethod">Calculamos la diferencia cuando coinciden unidad, laboratorio, método y referencias registrados. Si falta información o no coincide, conservamos ambos valores y explicamos la limitación.</p>
+        </details>
+
+        <div class="empty-state" id="historyEmpty" hidden>
+          <span data-icon="history" aria-hidden="true"></span>
+          <h2>Aún no hay exámenes guardados</h2>
+          <p id="historyEmptyMessage">Guarda un examen confirmado para consultar sus valores entre fechas.</p>
+          <button type="button" class="button button-primary" id="saveFirstAnalysisBtn" hidden>Guardar el examen abierto</button>
+          <a class="button button-primary" href="#analisis" data-route="analisis" id="historyEmptyAdd">Añadir un examen</a>
+        </div>
+
+      </section>
+
+      <section class="platform-view" id="view-consulta" data-view="consulta" aria-labelledby="title-consulta" hidden>
+        <header class="view-heading no-print summary-heading">
+          <div><h1 id="title-consulta">Resumen para consulta</h1><p>Resultados confirmados, referencias y preguntas para conversar con un profesional de salud.</p></div>
+          <div class="summary-export" id="summaryExportActions" hidden role="group" aria-label="Guardar o copiar el resumen">
+            <button class="button button-primary" id="briefBtn" type="button">Ficha breve</button><button class="button button-quiet" id="printSummaryBtn" type="button"><span data-icon="file-text" aria-hidden="true"></span>Informe completo</button>
+            <details class="summary-export-options" id="summaryExportOptions"><summary>Otras opciones</summary><div>
+              <button type="button" id="exportTxtBtn"><span data-icon="download" aria-hidden="true"></span>Descargar texto sin cifrar</button>
+              <button type="button" id="copySummaryBtn"><span data-icon="clipboard-check" aria-hidden="true"></span>Copiar resumen</button>
+              <button type="button" id="exportJsonBtn"><span data-icon="download" aria-hidden="true"></span>Descargar JSON sin cifrar</button>
+            </div></details>
+          </div>
+        </header>
+        <p class="inline-status no-print" id="summaryExportStatus" role="status" aria-live="polite"></p>
+        <section class="summary-copy-fallback no-print" id="summaryCopyFallback" aria-labelledby="summaryCopyTitle" hidden>
+          <div><h2 id="summaryCopyTitle">Copiar el resumen</h2><button type="button" class="icon-button" id="closeSummaryCopyBtn" aria-label="Cerrar texto para copiar"><span data-icon="x" aria-hidden="true"></span></button></div>
+          <label for="summaryCopyText">Texto del resumen</label><p id="summaryCopyHelp">Copia el texto seleccionado. También puedes descargarlo como archivo de texto.</p><textarea id="summaryCopyText" readonly rows="7" aria-describedby="summaryCopyHelp"></textarea>
+        </section>
+
+        <article class="empty-state summary-empty" id="consultationEmpty" hidden><span data-icon="consultation" aria-hidden="true"></span><h2>Añade un informe para preparar tu resumen</h2><p>Cuando confirmes sus valores, aquí aparecerán los resultados, las referencias y las preguntas para tu consulta.</p><a class="button button-primary" href="#analisis" data-route="analisis">Añadir un informe <span data-icon="arrow-right" aria-hidden="true"></span></a></article>
+        <article class="consultation-document surface" id="consultationSummary"><p data-demo-only hidden class="sample-label">Perfil de ejemplo · Datos simulados</p>
+          <header class="document-head">
+            <div class="document-brand"><span class="brand-mark document-mark" aria-hidden="true"><img src="assets/brand/chrona-logo-mark.png?v=6f1b67098ec1" alt="" width="256" height="256" decoding="async"></span><div><span>CHRONA · Resumen de tu examen</span><h2 id="consultationPersonName"></h2></div></div>
+            <p>Para conversar con un profesional de salud. Las comparaciones no dicen si tienes una enfermedad.</p>
+            <div class="document-profile" id="consultationProfile"></div>
+          </header>
+          <nav class="summary-jump-links no-print" aria-label="En este resumen">
+            <button type="button" data-summary-target="consultationQuestionsTitle">Preguntas <span data-icon="arrow-right" aria-hidden="true"></span></button>
+            <button type="button" data-summary-target="consultationResultsTitle">Todos los resultados <span data-icon="arrow-right" aria-hidden="true"></span></button>
+            <button type="button" data-summary-target="summaryTechnicalDetails">Detalle y fuentes <span data-icon="arrow-right" aria-hidden="true"></span></button>
+          </nav>
+          <section class="document-section summary-highlights">
+            <div class="document-section-title"><h2 id="consultationHighlightsTitle" tabindex="-1">Marcas de tu laboratorio</h2><p>Son las marcas registradas en el informe original. No constituyen un diagnóstico.</p></div>
+            <ul id="consultationHighlights" class="highlight-list"></ul>
+            <details class="summary-population-notes"><summary id="consultationPopulationLabel">Comparación poblacional</summary><div><p>Estos valores quedan fuera de la mitad central del grupo de referencia. Eso puede ocurrir aunque estén dentro del rango de tu laboratorio y no significa que tengas una enfermedad.</p><ul id="consultationPopulation" class="highlight-list"></ul></div></details>
+          </section>
+          <section class="document-section summary-questions">
+            <div class="document-section-title"><h2 id="consultationQuestionsTitle" tabindex="-1">Preguntas para tu consulta</h2><p>Un punto de partida que puedes adaptar a lo que te preocupa.</p></div>
+            <ul id="consultationQuestions" class="question-list"></ul>
+            <p id="consultationQuestionsEmpty" hidden>No seleccionaste preguntas. Puedes elegir una sugerencia o añadir la tuya.</p>
+            <details class="summary-question-editor no-print" id="consultationQuestionEditor"><summary>Elegir o añadir preguntas <small id="consultationQuestionCount"></small></summary><div>
+              <p class="tiny-note" id="consultationQuestionHelp">Se incluyen al imprimir, copiar y descargar. Tu selección se conserva para este examen durante esta sesión; se borra al recargar o cerrar esta página.</p>
+              <fieldset aria-describedby="consultationQuestionHelp"><legend>Elige las que quieras llevar</legend><div id="consultationQuestionOptions"></div></fieldset>
+              <form id="consultationQuestionForm"><label for="consultationCustomQuestion">Tu propia pregunta</label><textarea id="consultationCustomQuestion" rows="3" maxlength="500" required aria-describedby="consultationCustomQuestionHelp"></textarea><div><p class="tiny-note" id="consultationCustomQuestionHelp">Hasta 500 caracteres.</p><button type="submit" class="button button-secondary">Añadir al resumen</button></div></form>
+            </div></details>
+          </section>
+          <section class="document-section summary-results">
+            <div class="document-section-title"><h2 id="consultationResultsTitle" tabindex="-1">Todos los resultados confirmados</h2><p>El rango del laboratorio y la comparación con el grupo se muestran por separado.</p><p class="tiny-note" id="consultationNoLabNote" hidden>No tenemos el rango impreso por tu laboratorio. Para eso, compara cada valor con tu informe.</p></div>
+            <div class="document-table-wrap summary-table-wrap" role="region" aria-label="Tabla de resultados confirmados" tabindex="0">
+              <table class="summary-result-table" role="table"><caption class="sr-only">Valores confirmados, comparación con el grupo y rango del laboratorio</caption>
+                <thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Resultado</th><th scope="col" role="columnheader">Valor confirmado</th><th scope="col" role="columnheader">Comparación con el grupo</th><th scope="col" role="columnheader">Rango del laboratorio</th></tr></thead>
+                <tbody id="consultationBiomarkers" role="rowgroup"></tbody>
+              </table>
+            </div>
+          </section>
+          <section class="document-section" id="consultationSupplementarySection" hidden>
+            <div class="document-section-title"><h2>Resultados adicionales</h2><p>Tiroides y micronutrientes. Se presentan por separado y no se usan en los seis grupos principales ni en el comparador de edad.</p></div>
+            <div class="document-table-wrap summary-table-wrap" tabindex="0" role="region" aria-label="Resultados adicionales confirmados"><table class="summary-result-table" role="table"><caption class="sr-only">Resultados adicionales y sus referencias</caption><thead role="rowgroup"><tr role="row"><th scope="col" role="columnheader">Resultado</th><th scope="col" role="columnheader">Valor confirmado</th><th scope="col" role="columnheader">Comparación con el grupo</th><th scope="col" role="columnheader">Rango del laboratorio</th></tr></thead><tbody id="consultationSupplementary" role="rowgroup"></tbody></table></div>
+          </section>
+          <details class="summary-details" id="summaryTechnicalDetails"><summary>Detalle del análisis y fuentes</summary><div class="summary-details-body">
+            <p class="summary-detail-intro">Incluye los resultados agrupados, las estimaciones de edad y la información de apoyo. Este detalle también se incluye al imprimir y descargar.</p>
+            <section class="document-section"><div class="document-section-title"><h2>Resultados por función del cuerpo</h2></div><div id="consultationSystems" class="document-cards"></div></section>
+            <section class="document-section"><div class="document-section-title"><h2>Estimaciones de edad, por separado</h2><p>Cada método tiene sus propios límites. Sus cifras no se suman ni se promedian.</p></div><div id="consultationSignals" class="document-signals"></div></section>
+            <section class="document-section" id="consultationSpecialtySection"><div class="document-section-title"><h2>Orientación para la consulta</h2></div><div id="consultationSpecialties" class="specialty-grid"></div></section>
+            <section class="document-section" id="consultationLiteratureSection"><div class="document-section-title"><h2>Información de la literatura</h2></div><div id="consultationLiterature" class="literature-grid"></div></section>
+            <section class="document-section"><div class="document-section-title"><h2>Qué no se pudo calcular</h2></div><ul id="consultationUnavailable" class="unavailable-list"></ul></section>
+          </div></details>
+          <footer class="document-foot"><p>Este documento organiza resultados confirmados y sus referencias. No establece causas ni indica tratamientos.</p><span id="consultationGeneratedAt">Generado en CHRONA</span></footer>
+        </article>
+      </section>
+
+      <section class="platform-view" id="view-metodo" data-view="metodo" aria-labelledby="title-metodo" hidden>
+        <header class="view-heading method-heading">
+          <div>
+            <h1 id="title-metodo">Cómo se comparan los datos</h1>
+            <p>El rango de tu laboratorio y la comparación con otras personas se muestran por separado. Las estimaciones de edad son un análisis aparte.</p>
+          </div>
+        </header>
+
+        <section class="method-section" aria-labelledby="methodReferencesTitle">
+          <header class="method-section-heading"><h2 id="methodReferencesTitle">Dos referencias para cada resultado</h2></header>
+          <div class="method-references">
+            <article class="method-reference"><span class="method-reference-icon" data-icon="laboratory" aria-hidden="true"></span><div>
+              <h3>El rango de tu laboratorio</h3>
+              <p>Es el intervalo que aparece en tu informe, junto con la unidad. Lo conservamos para que puedas revisarlo y confirmar que coincida.</p>
+              <span class="method-reference-note">Proviene de tu informe.</span>
+            </div></article>
+            <article class="method-reference"><span class="method-reference-icon" data-icon="population" aria-hidden="true"></span><div>
+              <h3>Un grupo de edad y sexo similares</h3>
+              <p>Comparamos tu valor con datos de otras personas. Su posición en ese grupo se llama percentil y no determina, por sí sola, si tienes una enfermedad.</p>
+              <span class="method-reference-note">La fuente y el grupo utilizado aparecen junto al resultado.</span>
+            </div></article>
+          </div>
+        </section>
+
+        <section class="method-section method-percentile" aria-labelledby="methodPercentileTitle">
+          <div><h2 id="methodPercentileTitle">Qué significa un percentil</h2>
+            <p>Un percentil indica dónde queda un valor al compararlo con los de otras personas. Por ejemplo, P50 es el centro del grupo: aproximadamente la mitad tiene un valor menor.</p>
+            <p class="method-reading-note">Es una posición, no una nota de salud ni un valor que debas alcanzar.</p>
+          </div>
+          <figure class="method-percentile-example"><div class="method-percentile-axis" aria-hidden="true"><span>P25</span><span>P50</span><span>P75</span></div>
+            <figcaption>Ejemplo de posiciones dentro del grupo. P25 y P75 delimitan la mitad central.</figcaption>
+          </figure>
+        </section>
+
+        <section class="method-section" aria-labelledby="methodSourcesTitle">
+          <header class="method-section-heading"><h2 id="methodSourcesTitle">De dónde salen los datos</h2><p>Las referencias provienen de estudios de población. La fuente puede variar según el resultado, la edad y el sexo.</p></header>
+          <ul class="method-sources">
+            <li><div><strong>ENS · Chile</strong><span>Encuesta Nacional de Salud 2016–2017</span></div><a href="https://epi.minsal.cl/bases-de-datos/">Consultar ENS <span data-icon="arrow-right" aria-hidden="true"></span></a></li>
+            <li><div><strong>NHANES · Estados Unidos</strong><span>Encuesta de salud y nutrición, 2005–2018</span></div><a href="https://www.cdc.gov/nchs/nhanes/">Consultar NHANES <span data-icon="arrow-right" aria-hidden="true"></span></a></li>
+          </ul>
+          <details class="method-disclosure"><summary>Cómo se construye la comparación</summary><div class="method-disclosure-body">
+            <p>Para cada resultado se usan siete valores de referencia del grupo de edad y sexo: P2,5, P10, P25, P50, P75, P90 y P97,5.</p>
+            <p>Entre esos valores se calcula la posición respetando la forma de los datos. No se fuerza una curva de campana ni se inventan resultados faltantes.</p>
+            <p>El rango de tu laboratorio se conserva por separado y no sustituye esta referencia de población.</p>
+            <p class="tiny-note method-source-note" id="referenceRangesNote"></p>
+          </div></details>
+        </section>
+
+        <section class="method-section" aria-labelledby="methodCompareTitle">
+          <header class="method-section-heading"><h2 id="methodCompareTitle">Tres métodos distintos</h2><p>Cada método responde una pregunta diferente. Sus cifras se presentan por separado: no se suman ni se promedian.</p></header>
+          <div id="methodOverview" class="method-models"></div>
+          <a class="method-results-link" href="#reloj" data-route="reloj">Ver las estimaciones de edad <span data-icon="arrow-right" aria-hidden="true"></span></a>
+        </section>
+
+        <section class="method-section method-technical" aria-labelledby="methodDetailsTitle">
+          <header class="method-section-heading"><h2 id="methodDetailsTitle">Evaluación y detalle técnico</h2><p>Puedes revisar los resultados de evaluación y la comparación completa de los métodos.</p></header>
+          <details class="method-disclosure" id="methodEvaluation"><summary>Cómo se evaluaron los modelos</summary><div class="method-disclosure-body">
+            <p>Las métricas describen el desempeño observado en un estudio. No garantizan el mismo error ni la misma precisión para una persona.</p>
+            <div class="method-metrics" id="clockMetricTiles"></div>
+          </div></details>
+          <details class="method-disclosure" id="methodTechnicalComparison"><summary>Comparación completa de los tres métodos</summary><div class="method-disclosure-body">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Comparación de métodos">
+              <table><caption class="sr-only">Objetivos, datos necesarios, resultados, evidencia y límites de cada método</caption>
+                <thead><tr><th scope="col">Método</th><th scope="col">Objetivo</th><th scope="col">Requisitos</th><th scope="col">Resultado</th><th scope="col">Evidencia</th><th scope="col">Límite principal</th></tr></thead>
+                <tbody id="methodTable"></tbody>
+              </table>
+            </div>
+          </div></details>
+        </section>
+
+        <section class="method-section method-validation" aria-labelledby="methodValidationTitle">
+          <header class="method-section-heading"><h2 id="methodValidationTitle">Qué falta comprobar</h2><p>Antes de plantear un uso clínico, todavía hace falta:</p></header>
+          <ul class="plain-list">
+            <li>Comprobar los modelos con datos de otros estudios, incluida población latinoamericana.</li>
+            <li>La revisión de los métodos internos por otros investigadores.</li>
+            <li>Evaluarlos en estudios que sigan a las personas en el tiempo, con protocolos definidos de antemano.</li>
+            <li>Revisar su desempeño entre distintos grupos y situaciones fisiológicas.</li>
+          </ul>
+          <p class="method-reading-note">CHRONA organiza resultados y comparaciones. No puede decir si tienes una enfermedad ni indicar un tratamiento.</p>
+        </section>
+      </section>
+
+      <section class="platform-view" id="view-genero" data-view="genero" aria-labelledby="title-genero" hidden>
+        <header class="view-heading">
+          <div>
+
+            <h1 id="title-genero">Por qué se pregunta el sexo</h1>
+            <p>Usamos el sexo registrado para elegir el grupo de comparación. También puedes anotar información como embarazo o tratamientos hormonales, sin cambiar los cálculos.</p>
+          </div>
+        </header>
+
+        <div class="gender-intro">
+          <article class="surface"><h2>Una referencia no siempre representa a todas las personas.</h2><p>Los valores de referencia pueden variar según el sexo registrado. CHRONA muestra el grupo utilizado para que puedas revisar de dónde sale la comparación.</p></article>
+          <article class="surface"><strong class="gender-count">6</strong><p>La hemoglobina, creatinina, HDL, ácido úrico, ALT y GGT tienen diferencias destacadas entre los grupos de referencia.</p></article>
+        </div>
+
+        <section class="gender-comparison surface" aria-labelledby="genderCompareTitle">
+          <header class="panel-toolbar">
+            <div><h2 id="genderCompareTitle">Comparación por sexo</h2></div>
+            <label>Resultado
+              <select id="genderBiomarkerSelect">
+                <option value="hemoglobin">Hemoglobina</option>
+                <option value="creatinine">Creatinina</option>
+                <option value="hdl">HDL</option>
+                <option value="uric_acid">Ácido úrico</option>
+                <option value="alt">ALT</option>
+                <option value="ggt">GGT</option>
+              </select>
+            </label>
+          </header>
+          <div class="gender-chart" id="genderCompareChart">
+            <div class="gender-row female">
+              <span>Referencia femenina</span>
+              <div class="quantile-ribbon" aria-hidden="true"><div class="ribbon-axis"><span class="quartile-band"></span><i class="tick t1"></i><i class="tick t2"></i><i class="tick t3"></i><i class="tick t4"></i><i class="tick t5"></i><i class="tick t6"></i><i class="tick t7"></i><b class="person-marker outside"></b></div></div>
+              <strong>P81</strong>
+            </div>
+            <div class="gender-row male">
+              <span>Referencia masculina</span>
+              <div class="quantile-ribbon" aria-hidden="true"><div class="ribbon-axis"><span class="quartile-band"></span><i class="tick t1"></i><i class="tick t2"></i><i class="tick t3"></i><i class="tick t4"></i><i class="tick t5"></i><i class="tick t6"></i><i class="tick t7"></i><b class="person-marker inside"></b></div></div>
+              <strong>P43</strong>
+            </div>
+          </div>
+          <p class="tiny-note">Si ya confirmaste este resultado, usamos tu valor. Si no, usamos el centro del grupo como ejemplo.</p>
+        </section>
+
+        <section class="context-module" aria-labelledby="contextTitle">
+          <header class="section-heading compact-heading">
+
+            <h2 id="contextTitle">Ciclo, embarazo y tratamientos hormonales</h2>
+            <p>Puedes anotar esta información para comentarla en tu consulta. No cambia las comparaciones ni los cálculos.</p>
+          </header>
+          <div class="context-card-grid" id="femaleContextList"></div>
+        </section>
+
+        <aside class="agenda-band" id="genderAgenda">
+
+          <h2>Lo que todavía falta investigar</h2>
+          <p>Faltan datos de más personas de Latinoamérica, de personas trans y no binarias, de distintos tratamientos hormonales y de cada etapa reproductiva. También falta comprobar los resultados en estudios que sigan a las personas en el tiempo.</p>
+        </aside>
+      </section>
+
+      <section class="platform-view" id="view-alcance" data-view="alcance" aria-labelledby="title-alcance" hidden>
+        <header class="view-heading">
+          <div>
+
+            <h1 id="title-alcance">Uso y privacidad</h1>
+            <p>Qué puedes hacer con CHRONA, cuáles son sus límites y dónde se guardan tus datos.</p>
+          </div>
+        </header>
+
+        <div class="scope-grid">
+          <article class="surface scope-card">
+            <span class="scope-symbol inside" data-icon="circle-check" aria-hidden="true"></span>
+            <h2>Para qué sirve</h2>
+            <ul class="plain-list">
+              <li>Leer resultados de análisis de sangre con explicaciones.</li>
+              <li>Comparar tus valores con los de un grupo de edad y sexo similares.</li>
+              <li>Ver resultados relacionados con distintas funciones del cuerpo.</li>
+              <li>Preparar un resumen y preguntas para tu consulta.</li>
+            </ul>
+          </article>
+          <article class="surface scope-card">
+            <span class="scope-symbol outside" data-icon="circle-help" aria-hidden="true"></span>
+            <h2>Sus límites</h2>
+            <ul class="plain-list">
+              <li>No establece causas a partir de un resultado aislado.</li>
+              <li>No entrega un puntaje único de salud.</li>
+              <li>No indica tratamientos, dosis ni protocolos.</li>
+              <li>Las estimaciones de edad no son una evaluación general de tu salud.</li>
+            </ul>
+          </article>
+        </div>
+
+        <section class="privacy-section surface" aria-labelledby="privacyTitle">
+          <header><h2 id="privacyTitle">Tus datos permanecen bajo tu control.</h2></header>
+          <div class="privacy-grid">
+            <div><span data-icon="monitor" aria-hidden="true"></span><strong>Tu cuenta</strong><p>Accede con tu correo y contraseña. No usamos herramientas de seguimiento.</p></div>
+            <div><span data-icon="laboratory" aria-hidden="true"></span><strong>Texto descartado</strong><p>El servidor procesa el informe y descarta su texto al terminar.</p></div>
+            <div><span data-icon="shield-check" aria-hidden="true"></span><strong>Historial opcional</strong><p>Tus exámenes solo se guardan en este navegador si activas el historial.</p></div>
+            <div><span data-icon="download" aria-hidden="true"></span><strong>Descargar o borrar</strong><p>Puedes exportar todo o borrarlo desde los controles de privacidad.</p></div>
+          </div>
+          <div class="privacy-controls">
+            <button class="button button-secondary" id="scopeExportBtn" type="button">Exportar JSON sin cifrar</button>
+            <button class="button button-quiet danger-action" id="scopeClearBtn" type="button">Borrar datos locales</button>
+          </div>
+          <p class="inline-status" id="scopePrivacyStatus" aria-live="polite"></p>
+        </section>
+
+        <aside class="scope-band final-scope">
+          <strong>En investigación</strong>
+          <span>CHRONA organiza evidencia y límites. Toda decisión de salud requiere contexto individual y evaluación profesional.</span>
+        </aside>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Navegación móvil">
+      <a class="is-active" href="#resumen" data-route="inicio" data-primary-nav aria-current="page"><span data-icon="house" aria-hidden="true"></span><b>Resumen</b></a>
+      <a href="#biomarcadores" data-route="biomarcadores" data-primary-nav><span data-icon="results" aria-hidden="true"></span><b>Resultados</b></a>
+      <a href="#examenes" data-route="examenes" data-primary-nav><span data-icon="file-text" aria-hidden="true"></span><b>Exámenes</b></a>
+      <a href="#trayectoria" data-route="trayectoria" data-primary-nav><span data-icon="history" aria-hidden="true"></span><b>Evolución</b></a>
+    </nav>
+  </div>
+
+  <div class="sr-only" id="favoriteStatus" role="status"></div>
+  <dialog id="privacyPrompt" class="privacy-box" aria-labelledby="privacyPromptTitle"></dialog>
+  <dialog id="privacyCurtain" class="privacy-box" aria-labelledby="curtainTitle">
+    <div class="safe-form"><h2 id="curtainTitle">Pantalla cubierta</h2>
+      <p id="curtainMessage" role="status">La sesión sigue abierta. Cierra la sesión antes de dejar el equipo.</p>
+      <div class="safe-actions"><button type="button" class="button button-primary" id="privacyUncover">Volver a CHRONA</button>
+      <button type="button" class="button button-quiet" id="curtainExit">Cerrar sesión</button></div></div></dialog>
+  <dialog id="guideDialog" aria-labelledby="guideHeading"></dialog>
+  <div id="printedBrief" hidden></div>
+  <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="ui/icons.js?v=46c22cc2a89c"></script>
+  <script src="ui/evidence.js?v=5b53302d6ea5"></script>
+  <script src="ui/workflow.js?v=e97a243aae85"></script>
+  <script src="ui/plots.js?v=ea78c33ddc96"></script>
+  <script src="platform-data.js?v=e195178ab3ec"></script>
+  <script src="ui/reading.js?v=5281beabee2e"></script>
+  <script src="ui/consultation.js?v=a46a0316591d"></script>
+  <script src="ui/pdf-review.js?v=a7f38a6b0f88"></script>
+  <script src="ui/chroni-next.js"></script>
+  <script src="ui/sheet-next.js"></script>
+  <script src="ui/session-v4.js?v=4.3"></script>
+  <script src="ui/vault-next.js"></script>
+  <script src="ui/restore-next.js"></script>
+  <script src="ui/security-next.js"></script>
+  <script src="ui/reading-next.js"></script>
+  <script src="ui/practice-next.js"></script>
+  <script src="ui/comparison-next.js"></script>
+  <script src="ui/atlas-next.js"></script>
+  <script src="ui/original-next.js"></script>
+  <script src="ui/intake-next.js"></script>
+  <script src="app.js?v=4.3"></script>
+</body>
+</html>

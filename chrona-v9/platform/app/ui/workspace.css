@@ -1,0 +1,73 @@
+/* Report-first workspace. Shared tokens retain all themes and reading preferences. */
+.upload-exam-action { gap: .4rem; flex-shrink: 0; white-space: nowrap; }
+.upload-exam-action .ui-icon { width: 20px; height: 20px; }
+.upload-label-short { display: none; }
+.report-summary { margin-bottom: 2rem; padding-block: .5rem 2rem; border-bottom: 1px solid var(--line); }
+.report-summary-header { display: flex; gap: 1rem; align-items: center; justify-content: space-between; flex-wrap: wrap; }
+.report-summary-header h2 { font-size: 1.5rem; margin-bottom: .5rem; }
+.report-kicker { color: var(--muted); font-size: .875rem; margin-bottom: .5rem; }
+.report-summary-lead { font-size: 1.125rem; font-weight: 550; margin-block: 1rem .5rem; }
+.report-summary > p { max-width: 70ch; }
+.report-summary-actions { display: flex; flex-wrap: wrap; gap: .75rem; margin-block: 1.5rem 1rem; }
+.report-summary-context { display: flex; flex-wrap: wrap; gap: .75rem 2rem; margin-block: 1.5rem; }
+.report-summary-context a { min-height: 44px; display: inline-flex; align-items: center; text-underline-offset: .2em; }
+.analysis-versions { margin-top: 1.5rem; max-width: 72ch; }
+.analysis-versions p { color: var(--muted); }
+.analysis-versions dd { margin: .25rem 0 1rem; overflow-wrap: anywhere; font-size: .875rem; }
+.has-report .home-heading > div > p, .has-report .home-current, .has-report .home-journey, .has-report .home-reference { display: none; }
+.has-report .home-start { padding-block: 1rem; }
+.has-report .home-actions { margin-top: 1rem; }
+.has-report .home-actions { display: none; }
+.exam-library-filter { display: flex; flex-wrap: wrap; align-items: end; gap: .75rem; margin-block: 1.5rem; }
+.exam-library-filter label { display: grid; gap: .5rem; }
+.exam-library { list-style: none; padding: 0; margin: 0; }
+.exam-library li { display: flex; align-items: center; justify-content: space-between; gap: 1rem; padding-block: 1.5rem; border-bottom: 1px solid var(--line); }
+.exam-library h2 { font-size: 1.125rem; margin: 0 0 .5rem; }
+.exam-library p, .exam-library small { color: var(--muted); margin: 0; }
+.more-destinations { max-width: 52rem; }
+.more-destinations > a { display: grid; grid-template-columns: 24px minmax(0,1fr) 20px; gap: 1rem; align-items: start; padding-block: 1.25rem; border-bottom: 1px solid var(--line); text-decoration: none; }
+.more-destinations strong, .more-destinations small { display: block; }
+.more-destinations small { color: var(--muted); line-height: 1.6; margin-top: .25rem; }
+.more-destinations > a:hover strong { text-decoration: underline; text-underline-offset: .2em; }
+.pdf-review-workspace, .pdf-review-values { min-width: 0; }
+.pdf-original { padding: 1rem; border: 1px solid var(--line); border-radius: var(--r-sm); min-width: 0; }
+.pdf-original label { display: block; font-size: .875rem; margin-bottom: .5rem; }
+.pdf-original select { width: 100%; min-width: 0; }
+.pdf-original .button { width: 100%; white-space: normal; margin-bottom: .75rem; }
+.pdf-original iframe { display: block; width: 100%; height: 64vh; min-height: 340px; border: 1px solid var(--line); background: var(--surface); }
+.pdf-original .tiny-note { overflow-wrap: anywhere; margin-block: .75rem; }
+.pdf-sources li { flex-wrap: wrap; }
+.pdf-sources .pdf-source-name { overflow-wrap: anywhere; }
+.pdf-source-actions { display: flex; flex-wrap: wrap; gap: .5rem; grid-column: 2; grid-row: 1 / span 2; }
+.pdf-sources li .pdf-source-actions .button { grid-column: auto; grid-row: auto; }
+@media(max-width:600px) { .pdf-source-actions { grid-column: 1/-1; grid-row: auto; } }
+.field-editor > .text-action { grid-column: 1/-1; text-align: start; min-height: 44px; }
+.field-review-state { grid-column: 1/-1; color: var(--muted); font-size: .8125rem; }
+.bottom-nav { grid-template-columns: repeat(4,minmax(0,1fr)); }
+@media(min-width:1200px) {
+  .analysis-layout.has-pdf-viewer { grid-template-columns: minmax(0,1fr); }
+  .has-pdf-viewer .coverage-panel { position: static; }
+  .has-pdf-viewer .pdf-review-workspace { display: grid; grid-template-columns: minmax(270px,.9fr) minmax(0,1.1fr); gap: 1.5rem; align-items: start; }
+  .pdf-original { position: static; }
+  .pdf-review-values .review-grid { grid-template-columns: minmax(0,1fr); }
+}
+@media(max-width:1199px) { .pdf-original iframe { display: none; } .pdf-original { margin-block: 1rem; } }
+@media(max-width:760px) {
+  .upload-exam-action { min-height: 44px; padding-inline: .65rem; font-size: .8125rem; }
+  .upload-exam-action .ui-icon { display: none; }
+  .topbar-tools { min-width: 0; margin-left: auto; }
+  .exam-library li { align-items: start; flex-direction: column; }
+  .report-summary-header h2 { font-size: 1.25rem; }
+  .report-summary-actions .button { width: 100%; white-space: normal; }
+}
+@media(max-width:400px) { .topbar .brand-word { display: none; } }
+@media(max-width:760px) {
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .bottom-nav { grid-template-columns: repeat(2,minmax(0,1fr)); }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .topbar .brand-word { display: none; }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .upload-label-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  html:is([data-a11y-text='150'],[data-a11y-text='200']) .upload-label-short { display: inline; }
+}
+@media(max-width:760px) and (max-width:19.5em) { .bottom-nav { grid-template-columns: repeat(2,minmax(0,1fr)); } }
+html:is([data-a11y-text='150'],[data-a11y-text='200']) .pdf-review-workspace { grid-template-columns: minmax(0,1fr); }
+html:is([data-a11y-text='150'],[data-a11y-text='200']) .pdf-original { position: static; }
+@media(min-width:761px) and (max-width:1100px) { .topbar .active-profile, .topbar .privacy-indicator { display: none; } }

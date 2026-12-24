@@ -1,0 +1,59 @@
+/* Reading order and the complete synthetic example, after the approved shell. */
+:root { --topbar-h: 6rem; }
+.platform-shell { grid-template-rows: minmax(var(--topbar-h), auto) 1fr; }
+.brand { gap: .8rem; }
+.topbar .brand-mark, .topbar .brand-mark img { width: 72px; height: 72px; }
+.brand-word strong { font-size: 1.35rem; letter-spacing: .12em; }
+.demo-exams-short { display: none; }
+.demo-banner { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: .75rem 1.5rem; padding-bottom: 1rem; margin-bottom: 1.75rem; border-bottom: 1px solid var(--line); }
+.demo-banner > div { min-width: 0; }
+.demo-banner strong { font-size: .875rem; color: var(--accent); }
+.demo-banner p { font-size: .875rem; color: var(--muted); margin: .25rem 0 0; }
+.demo-banner-actions { display: flex; align-items: center; flex-wrap: wrap; gap: .5rem 1rem; }
+.demo-banner-actions .button { font-size: .8125rem; }
+.demo-banner-actions > a { display: inline-flex; align-items: center; min-height: 44px; font-size: .8125rem; }
+.demo-input-notice { max-width: 48rem; }
+.demo-input-notice .button { margin: .5rem .5rem .5rem 0; }
+.exam-library-actions { display: flex; gap: .5rem; flex-wrap: wrap; }
+.results-overview { padding: 0 0 1rem; border: 0; border-radius: 0; background: transparent; margin-bottom: .5rem; }
+.results-overview h2 { font-size: 1rem; }
+.results-overview .overview-lab { font-weight: 450; font-size: .9375rem; margin-bottom: .25rem; }
+.overview-population > summary, .result-filter-options > summary { min-height: 44px; padding-block: .6rem; font-size: .875rem; font-weight: 500; color: var(--muted); }
+.results-next { justify-content: flex-start; margin-block: .5rem 1.5rem; }
+.coverage-summary .coverage-meter { display: none; }
+.result-search-row { display: flex; align-items: end; flex-wrap: wrap; gap: .5rem 1rem; }
+.result-search-row .search-field { display: grid; gap: .5rem; flex: 1 1 240px; min-width: 0; font-size: .875rem; }
+.result-search-row input { width: 100%; min-width: 0; min-height: 44px; padding: .65rem .75rem; border: 1px solid var(--control-border); border-radius: var(--r-sm); background: var(--surface); color: var(--ink); }
+.result-search-row .filter-count { font-size: .8125rem; padding-bottom: .65rem; }
+.result-filter-options { margin-top: .25rem; }
+.result-filter-options .filter-bar { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.result-filters { margin-block: 1rem 1.5rem; }
+.clock-guide { max-width: 72ch; margin-bottom: 1.5rem; }
+.clock-guide > summary { min-height: 44px; padding-block: .6rem; }
+.clock-trend-panel > summary, .comparison-panel > summary { min-height: 44px; font-size: 1.125rem; font-weight: 600; padding-block: .5rem; }
+.clock-trend-panel[open] > summary, .comparison-panel[open] > summary { margin-bottom: 1.25rem; }
+.example-document-note { font-size: .875rem; color: var(--muted); padding-bottom: .75rem; border-bottom: 1px solid var(--line); }
+.is-example-demo .history-actions { margin-top: .25rem; }
+@media(max-width: 760px) {
+  :root { --topbar-h: 5.25rem; }
+  .topbar { gap: .4rem; padding-inline: .5rem; }
+  .brand { gap: .45rem; }
+  .topbar .brand-mark, .topbar .brand-mark img { width: 56px; height: 56px; }
+  body .topbar .brand-word { display: grid; }
+  .brand-word strong { font-size: 1.125rem; }
+  .topbar-tools { gap: 0; }
+  .topbar-tools .upload-exam-action { margin-right: 0; }
+  .demo-exams-full { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
+  .demo-exams-short { display: inline; }
+  .demo-exams-action { padding-inline: .65rem; font-size: .8125rem; }
+  .is-example-demo .demo-exams-action { display: none; }
+  .demo-banner { margin-bottom: 1.5rem; }
+  .result-filter-options .filter-bar { grid-template-columns: minmax(0, 1fr); }
+  .result-search-row .filter-count { padding-bottom: 0; }
+  .results-next .button { font-size: .8125rem; }
+}
+@media(max-width: 360px) {
+  .topbar .brand-mark, .topbar .brand-mark img { width: 52px; height: 52px; }
+  .brand-word strong { font-size: 1rem; }
+}
+@media print { .demo-banner, .demo-input-notice { display: none !important; } }

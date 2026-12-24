@@ -1,0 +1,228 @@
+{
+  "id": "mujer-45-completo",
+  "label": "Carolina Muñoz",
+  "person_name": "Carolina Muñoz",
+  "sex": "female",
+  "birth_date": "1981-02-18",
+  "laboratory": "Laboratorio CHRONA",
+  "method": "Método consistente entre fechas",
+  "synthetic": true,
+  "description": "Los cuatro exámenes de Carolina, organizados por fecha.",
+  "laboratory_reference_note": "Referencias ilustrativas del informe ficticio; no son recomendaciones clínicas.",
+  "laboratory_limits": {
+    "glucose": [
+      70,
+      99
+    ],
+    "hba1c": [
+      4,
+      5.6
+    ],
+    "hemoglobin": [
+      12,
+      16
+    ],
+    "creatinine": [
+      0.5,
+      1.1
+    ],
+    "total_cholesterol": [
+      null,
+      200
+    ],
+    "hdl": [
+      40,
+      null
+    ],
+    "ldl": [
+      null,
+      130
+    ],
+    "triglycerides": [
+      null,
+      150
+    ],
+    "vitamin_d_25oh": [
+      20,
+      50
+    ],
+    "tsh": [
+      0.4,
+      4
+    ],
+    "free_t4": [
+      0.8,
+      1.8
+    ]
+  },
+  "measurements": [
+    {
+      "id": "ejemplo-2025-08-12",
+      "labDate": "2025-08-12",
+      "biomarkers": {
+        "albumin": 4.4,
+        "creatinine": 0.78,
+        "bun": 14,
+        "uric_acid": 4.2,
+        "calcium": 9.5,
+        "phosphorus": 3.6,
+        "sodium": 140,
+        "potassium": 4.2,
+        "chloride": 103,
+        "alt": 18,
+        "ast": 20,
+        "ggt": 16,
+        "alkaline_phosphatase": 70,
+        "bilirubin": 0.7,
+        "wbc": 6.2,
+        "lymphocyte_pct": 32,
+        "monocyte_pct": 6,
+        "neutrophil_pct": 58,
+        "rbc": 4.7,
+        "hemoglobin": 13.4,
+        "hematocrit": 41,
+        "mcv": 88,
+        "rdw": 13.1,
+        "platelets": 260,
+        "hba1c": 5.5,
+        "glucose": 98,
+        "hdl": 58,
+        "total_cholesterol": 208,
+        "ldl": 132,
+        "triglycerides": 105,
+        "crp": 0.1,
+        "vitamin_d_25oh": 19,
+        "tsh": 2.32,
+        "free_t4": 1.2,
+        "anti_tpo": 1.0,
+        "folate_serum": 13.7
+      }
+    },
+    {
+      "id": "ejemplo-2025-12-09",
+      "labDate": "2025-12-09",
+      "biomarkers": {
+        "albumin": 4.4,
+        "creatinine": 0.8,
+        "bun": 14,
+        "uric_acid": 4.2,
+        "calcium": 9.5,
+        "phosphorus": 3.6,
+        "sodium": 140,
+        "potassium": 4.2,
+        "chloride": 103,
+        "alt": 18,
+        "ast": 20,
+        "ggt": 16,
+        "alkaline_phosphatase": 70,
+        "bilirubin": 0.7,
+        "wbc": 6.2,
+        "lymphocyte_pct": 32,
+        "monocyte_pct": 6,
+        "neutrophil_pct": 58,
+        "rbc": 4.7,
+        "hemoglobin": 13.6,
+        "hematocrit": 41,
+        "mcv": 88,
+        "rdw": 13.4,
+        "platelets": 260,
+        "hba1c": 5.7,
+        "glucose": 106,
+        "hdl": 60,
+        "total_cholesterol": 201,
+        "ldl": 126,
+        "triglycerides": 112,
+        "crp": 0.14,
+        "vitamin_d_25oh": 22,
+        "tsh": 2.32,
+        "free_t4": 1.2,
+        "anti_tpo": 1.0,
+        "folate_serum": 13.7
+      }
+    },
+    {
+      "id": "ejemplo-2026-03-17",
+      "labDate": "2026-03-17",
+      "biomarkers": {
+        "albumin": 4.4,
+        "creatinine": 0.82,
+        "bun": 14,
+        "uric_acid": 4.2,
+        "calcium": 9.5,
+        "phosphorus": 3.6,
+        "sodium": 140,
+        "potassium": 4.2,
+        "chloride": 103,
+        "alt": 18,
+        "ast": 20,
+        "ggt": 16,
+        "alkaline_phosphatase": 70,
+        "bilirubin": 0.7,
+        "wbc": 6.2,
+        "lymphocyte_pct": 32,
+        "monocyte_pct": 6,
+        "neutrophil_pct": 58,
+        "rbc": 4.7,
+        "hemoglobin": 13.8,
+        "hematocrit": 41,
+        "mcv": 88,
+        "rdw": 13.2,
+        "platelets": 260,
+        "hba1c": 5.6,
+        "glucose": 103,
+        "hdl": 57,
+        "total_cholesterol": 210,
+        "ldl": 138,
+        "triglycerides": 98,
+        "crp": 0.11,
+        "vitamin_d_25oh": 24,
+        "tsh": 2.32,
+        "free_t4": 1.2,
+        "anti_tpo": 1.0,
+        "folate_serum": 13.7
+      }
+    },
+    {
+      "id": "ejemplo-2026-07-14",
+      "labDate": "2026-07-14",
+      "biomarkers": {
+        "albumin": 4.4,
+        "creatinine": 0.79,
+        "bun": 14,
+        "uric_acid": 4.2,
+        "calcium": 9.5,
+        "phosphorus": 3.6,
+        "sodium": 140,
+        "potassium": 4.2,
+        "chloride": 103,
+        "alt": 18,
+        "ast": 20,
+        "ggt": 16,
+        "alkaline_phosphatase": 70,
+        "bilirubin": 0.7,
+        "wbc": 6.2,
+        "lymphocyte_pct": 32,
+        "monocyte_pct": 6,
+        "neutrophil_pct": 58,
+        "rbc": 4.7,
+        "hemoglobin": 13.7,
+        "hematocrit": 41,
+        "mcv": 88,
+        "rdw": 13.3,
+        "platelets": 260,
+        "hba1c": 5.6,
+        "glucose": 100,
+        "hdl": 61,
+        "total_cholesterol": 204,
+        "ldl": 129,
+        "triglycerides": 110,
+        "crp": 0.12,
+        "vitamin_d_25oh": 23,
+        "tsh": 2.32,
+        "free_t4": 1.2,
+        "anti_tpo": 1.0,
+        "folate_serum": 13.7
+      }
+    }
+  ]
+}
