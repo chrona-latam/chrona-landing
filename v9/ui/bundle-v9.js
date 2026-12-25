@@ -2105,134 +2105,341 @@ window.ChronaComparisonDesk = function(api) {
 };
 
 ;
-/* Original anatomical navigation. The schematic points are examples, never organ scores. */
+/* Anatomical navigation. The schematic points are examples, never organ scores. */
 window.ChronaAtlasDesk = function(api) {
   "use strict";
   const {esc,fmt,unit,date,icon,state,session,systemLabel,spec,openResult}=api;
   const $=s=>document.querySelector(s);
   const $$=s=>Array.from(document.querySelectorAll(s));
-  const off=b=>b?' hidden':'';
-  let back=false,zoom=false,current='all';
-  let assetReady;
-  function ensureAtlas(stage){
-    if(!assetReady){
-      const preload=new Image();
-      preload.src='assets/atlas-chrona.png';
-      assetReady=preload.decode ? preload.decode() : new Promise((resolve,reject)=>{preload.onload=resolve;preload.onerror=reject});
-    }
-    assetReady.then(()=>{
-      if(stage.isConnected)stage.dataset.ready='true';
-    }).catch(()=>{
-      if(stage.isConnected){
-        stage.dataset.ready='error';
-        stage.innerHTML='<p role="status">La figura no se pudo cargar. Puedes elegir un grupo en la lista.</p>';
-      }
-      assetReady=null;
-    });
-  }
-  const locations={
-    immune_inflammatory:{label:'Ganglios',front:[268,304,84,241],behind:[355,302,555,242],shape:'M-6 -25Q10 -10 -3 6L-16 25',text:'Los ganglios del cuello son una de las partes del sistema inmunitario. Aquí se agrupan resultados de defensas e inflamación.'},
-    hematological:{label:'Sangre',front:[505,522,558,690],behind:[121,537,70,690],shape:'M-8 -74C8 -38 -15 -27 4 2S25 55 18 80 M0 -12 Q10 -37 18 -42 M15 31 Q5 47 6 62',text:'Los valores del hemograma se agrupan aquí. El vaso del brazo es solo una referencia visual.'},
-    cardiometabolic:{label:'Corazón',front:[351,445,553,310],behind:[280,445,75,310],shape:'M-19 -29Q-32 -36 -45 -20C-70 12 -15 45 27 55Q46 43 37 10Q38 -15 16 -26L12 -45Q-2 -68 -14 -52L-12 -32L-17 -46L-33 -41Z M-25 -25Q10 9 9 39M-11 1L-24 21',text:'Este grupo reúne mediciones relacionadas con el corazón y el metabolismo. Un resultado puede pertenecer a varios grupos.'},
-    hepatic:{label:'Hígado',front:[266,561,72,490],behind:[363,552,559,475],shape:'M-48 22Q-60 -32 -19 -35Q23 -37 86 -18Q82 12 16 9L-31 37Q-56 49 -48 22Z M10 -31L15 9',text:'La zona del hígado abre los resultados del grupo hepático. Consulta cada valor con su propia referencia.'},
-    metabolic:{label:'Páncreas',front:[348,595,552,500],behind:[284,589,67,500],shape:'M-66 3Q-69 -8 -39 -10C-17 -9 16 -12 40 -26Q65 -25 35 -6Q9 9 -28 10Q-39 37 -55 24Z',text:'El páncreas orienta la navegación de Azúcar y energía. Varios órganos participan en estos procesos.'},
-    renal:{label:'Riñones',front:[249,623,78,705],behind:[382,626,547,693],shape:'M4 -27Q-22 -40 -24 0C-25 36 1 34 9 24Q14 15 6 6Q4 0 11 -8Q21 -22 4 -27Z',text:'Los riñones se muestran a cada lado de la columna. Puedes ver su ubicación aproximada desde la espalda.'}
-  };
   const clockText={
     phenoage:'¿Cómo se expresa en años un riesgo observado en la población?',
     chrona:'¿A qué edad se parece el patrón de mis análisis?',
     chrona_age:'¿Cómo se usa la referencia chilena para expresar el riesgo en años?'
   };
-  const pill=(id,text,pressed)=>`<button type="button" data-atlas-view="${id}" aria-pressed="${pressed}">${text}</button>`;
+  // Landmarks are illustration coordinates, never computed from the results.
+  const artwork='assets/atlas-v9.webp';
+  const zones={
+    immune_inflammatory:{label:'Ganglios',front:[359,301,178],back:[1180,288,178],
+      text:'Los ganglios del cuello son una de las zonas relacionadas con las defensas. Aquí ves marcadores de la sangre.'},
+    cardiometabolic:{label:'Corazón',front:[483,525,330],back:[1057,515,330],
+      text:'Este grupo reúne grasas en la sangre, glucosa y otros indicadores que también pueden aparecer en otros sistemas.'},
+    hematological:{label:'Sangre',front:[179,520,425],back:[1364,526,425],
+      text:'Aquí ves las mediciones de células de la sangre. Los vasos del brazo sirven como guía visual.'},
+    hepatic:{label:'Hígado',front:[335,644,653],back:[1223,644,653],
+      text:'Aquí se agrupan las mediciones relacionadas con el hígado. Cada resultado tiene su propia referencia.'},
+    metabolic:{label:'Páncreas',front:[456,729,605],back:[1080,717,605],
+      text:'El páncreas es uno de varios órganos que intervienen en el uso de la energía. Estos resultados se miden en sangre.'},
+    renal:{label:'Riñones',front:[498,785,871],back:[1041,773,871],
+      text:'Los riñones se ven mejor desde la espalda. Este grupo incluye creatinina, nitrógeno ureico y minerales.'}
+  };
+  // These paths only enlarge the illustration's hit areas. Both sides share one selection.
+  const contours={
+    immune_inflammatory:[
+      'M359 280v37M460 280v37','M1074 270v37M1181 270v37'],
+    hematological:[
+      'M283 390Q190 457 161 555L130 701M527 382Q634 447 656 557L678 697',
+      'M958 410Q880 463 862 575L847 695M1295 410Q1377 485 1395 580L1414 695'],
+    cardiometabolic:[
+      'M418 477Q419 438 441 433L427 416L452 423L451 400L481 395L492 440L533 444L531 472L514 476Q557 527 540 579Q532 619 500 604Q390 565 418 477Z',
+      'M1092 450Q1106 492 1096 552L1040 596Q1002 609 1002 557Q1007 490 1054 422L1085 426Z'],
+    hepatic:[
+      'M267 770Q214 568 349 584L513 625Q501 659 423 691L371 696Z',
+      'M1150 613Q1311 530 1270 732Q1232 688 1180 678L1149 662Z'],
+    metabolic:[
+      'M347 763Q341 709 395 718Q454 720 511 697Q504 728 437 745L363 775Z',
+      'M1021 710Q1048 698 1099 708L1161 711L1225 721L1172 741L1087 730Z'],
+    renal:[
+      'M320 754Q353 784 347 820Q277 846 291 758ZM488 732Q541 729 519 790Q507 829 472 820Q454 789 488 732Z',
+      'M1076 745Q1069 768 1069 778Q1090 840 1027 817Q975 783 1029 724Q1070 702 1076 745ZM1180 784Q1161 749 1193 731Q1243 719 1246 785Q1236 841 1191 828Q1171 810 1180 784Z']
+  };
+  const controls={
+    zoom:'<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6M10 7v6"/>',
+    out:'<circle cx="10" cy="10" r="6.8"/><path d="m15 15 6 6M7 10h6"/>',
+    labels:'<path d="M3 4h9l9 9-8 8-10-10z"/><circle cx="8" cy="9" r="1.3"/>'
+  };
+  const toolIcon=key=>`<svg aria-hidden="true" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round">${controls[key]}</svg>`;
+  let back=false,zoom=false,labels=true,current='all',expanded=null;
+  let assetReady;
+  function ensureAtlas(stage){
+    if(!assetReady){
+      const image=new Image();
+      assetReady=new Promise((resolve,reject)=>{
+        image.onload=resolve;
+        image.onerror=reject;
+        image.src=artwork;
+      });
+    }
+    assetReady.then(()=>{if(stage.isConnected)stage.dataset.ready='true'}).catch(()=>{
+      assetReady=null;
+      if(!stage.isConnected)return;
+      stage.dataset.ready='error';
+      stage.innerHTML='<p role="status">No se pudo cargar la ilustración. Elige un sistema de la lista.</p>';
+      stage.closest('.anatomy-panel').querySelector('.body-angles').hidden=true;
+    });
+  }
   const flag=f=>state().labReferences[f]?.flag;
   const mark=f=>flag(f)==='H'?'Alto':flag(f)==='L'?'Bajo':flag(f)?'Marcado':'';
+  const chevron=()=>icon('chevron-down');
   function figure(){
-    const coords=id=>locations[id][back?'behind':'front'];
-    const ids=Object.keys(locations);
-    const figure=$('#bodyStage');if(!figure)return;
-    ensureAtlas(figure);
-    const shapes=ids.map(id=>{
-      const [x,y,tx,ty]=coords(id);
-      const selected=current===id;
-      const flip=back?-1:1;
-      const anatomy=id==='immune_inflammatory'?
-        [-1,1].map(side=>`<g transform="translate(${314+side*44},298) scale(${-side} 1)"><path d="${locations[id].shape}"/>${[[-6,-24],[0,-9],[-3,7],[-14,22]].map(([a,b])=>`<circle cx="${a}" cy="${b}" r="5"/>`).join('')}</g>`).join(''):
-        `<g transform="translate(${x} ${y}) scale(${flip} 1)"><path d="${locations[id].shape}"/></g>`+
-        (id==='renal'?`<g transform="translate(${back?239:387} ${y-10}) scale(${-flip} 1)"><path d="${locations[id].shape}"/></g>`:'');
-      return `<g data-region="${id}" class="body-region${selected?' chosen':''}">
-        <g class="body-organ">${anatomy}</g>
-        <path class="body-line" d="M${x} ${y} L${tx+(tx>300?-68:68)} ${ty} H${tx}"/>
-        <circle cx="${x}" cy="${y}" r="${selected?10:7}" fill="currentColor" stroke="#122244" stroke-width="3"/>
-        <circle cx="${x}" cy="${y}" r="28" fill="transparent"/>
-      </g>`;
-    }).join('');
-    const focus=current==='all'?[313,490]:coords(current);
-    const left=zoom?Math.max(0,Math.min(627-412,focus[0]-206)):0;
-    const top=zoom?Math.max(0,Math.min(888-585,focus[1]-285)):0;
-    const width=zoom?412:627, height=zoom?585:888;
-    figure.innerHTML=`<svg class="human" viewBox="${left} ${top} ${width} ${height}" role="img" aria-label="Silueta ${back?'posterior':'frontal'} con seis zonas de orientación">
-       <image x="${back?-627:0}" y="0" width="1254" height="1254" href="assets/atlas-chrona.png" />
-       ${shapes}</svg>${ids.map(id=>{
-        const [x,y,tx,ty]=coords(id);
-        if(zoom)return '';
-        return `<button type="button" class="body-label" data-body-point="${id}" aria-pressed="${current===id}" style="left:${Math.max(16,Math.min(84,tx/6.27))}%;top:${ty/8.88}%">${locations[id].label}</button>`;
-      }).join('')}`;
-    figure.dataset.zoom=String(zoom);
-    $$('[data-atlas-view]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.atlasView==='zoom'?zoom:b.dataset.atlasView==='back'?back:!back)));
-    $('[data-atlas-view=zoom]').textContent=zoom?'Alejar':'Acercar';
+    const stage=$('#bodyStage');
+    if(!stage||stage.dataset.ready==='error')return;
+    const side=back?'back':'front';
+    const origin=back?1126:410;
+    const center=zones[current]?.[side]||[origin,552];
+    const scale=zoom?(current==='all'?1.36:1.72):1;
+    const cx=zoom&&current!=='renal'?Math.max(origin-134,Math.min(origin+134,center[0])):origin;
+    const cy=zoom?Math.max(320,Math.min(717,center[1])):512;
+    // Both views share a 1152 × 1024 stage. Clip at the seam of the paired illustration.
+    const x=a=>576+(a-cx)*scale, y=b=>512+(b-cy)*scale;
+    const render=[];
+    const buttons=[];
+    for(const [id,zone] of Object.entries(zones)){
+      if(zoom&&current!=='all'&&id!==current)continue;
+      const [a,b,anchor]=zone[side];
+      const px=x(a),py=y(b);
+      if(py<32||py>994||px<32||px>1120)continue;
+      const h=zoom&&current!=='all'?Math.min(914,Math.max(100,py)):anchor;
+      const right=a>origin;
+      const tx=right?1000:152, bend=right?866:286;
+      const active=current===id;
+      const line=`M${px} ${py} L${bend} ${h} H${tx}`;
+      const trace=`<path class="atlas-trace" d="${contours[id][Number(back)]}" transform="translate(${x(0)} ${y(0)}) scale(${scale})"/>`;
+      const node=(u,v)=>`<circle class="atlas-halo" cx="${u}" cy="${v}" r="35"/><circle class="atlas-pin" cx="${u}" cy="${v}" r="12"/>
+        <circle class="atlas-hit" cx="${u}" cy="${v}" r="51"/>`;
+      const second=id==='renal'?[back?1210:320,back?780:791]:
+        id==='immune_inflammatory'?[back?1072:460,b]:
+        id==='hematological'?[back?909:630,b]:null;
+      render.push(`<g data-region="${id}" class="atlas-zone${active?' chosen':''}">
+        ${trace}<path class="atlas-leader shadow-line" d="${line}"/><path class="atlas-leader" d="${line}"/>${node(px,py)}
+        ${second?`<g class="atlas-pair">${node(x(second[0]),y(second[1]))}</g>`:''}</g>`);
+      buttons.push(`<button type="button" class="atlas-point" data-body-point="${id}" aria-label="${zone.label} · ${esc(systemLabel(id))}" aria-controls="atlasReadout" aria-pressed="${active}"
+        style="${right?'right':'left'}:3%;top:${h/10.24}%">${zone.label}</button>`);
+    }
+    stage.dataset.labels=String(labels);
+    stage.innerHTML=`<svg viewBox="0 0 1152 1024" class="atlas-figure" aria-hidden="true" focusable="false">
+      <defs>
+        <clipPath id="atlasCrop"><rect x="${x(back?769:0)}" width="${766*scale}" height="1024"/></clipPath>
+        <filter id="atlasDusk" color-interpolation-filters="sRGB">
+          <feColorMatrix type="matrix" values="1 0 0 0 0   0 1 0 0 0   0 0 1 0 0   -1.95 -1.95 -1.95 0 5.63"/>
+        </filter>
+      </defs>
+      <g clip-path="url(#atlasCrop)"><image class="atlas-art" x="${x(0)}" y="${y(0)}" width="${1536*scale}" height="${1024*scale}" href="${artwork}"/></g>
+      ${render.join('')}</svg>${buttons.join('')}`;
+    for(const btn of $$('#bodyGuide [data-atlas-view]')){
+      const key=btn.dataset.atlasView;
+      btn.setAttribute('aria-pressed',String(key==='zoom'?zoom:key==='labels'?labels:key===side));
+      if(key==='zoom'){
+        btn.innerHTML=toolIcon(zoom?'out':'zoom');
+        btn.title=zoom?'Alejar':'Acercar';
+        btn.setAttribute('aria-label',btn.title);
+      }
+    }
+    ensureAtlas(stage);
   }
-  function selectSystem(id,focus=false){
-    current=id;
-    const all=current==='all';
+
+  const hasValue=row=>row?.value!=null && !api.item(row.field)?.unitError;
+  const limited=f=>/^\s*[<>≤≥]/.test(state().inputEvidence?.[f]?.printedValue||'');
+  const countText=n=>n===1?'1 resultado':n+' resultados';
+  const activeExam=()=>esc(date(state().profile.labDate));
+  function overview(list){
+    const rows=list.map(s=>{
+      const n=s.biomarkers.filter(hasValue).length;
+      const preview=s.id==='cardiometabolic'?s.biomarkers.filter(row=>['ldl','total_cholesterol'].includes(row.field)):s.biomarkers;
+      const name=systemLabel(s.id);
+      const zone=zones[s.id].label;
+      const examples=preview.slice(0,zone===name?2:1).map(r=>spec(r.field).label);
+      if(zone!==name)examples.unshift(zone);
+      const hint=examples.join(' · ');
+      return `<button class="atlas-option" type="button" data-locate="${esc(s.id)}" aria-controls="atlasReadout">
+        <span class="atlas-icon">${icon(s.id)}</span><span class="atlas-name">${esc(name)}<small>${esc(hint)}</small></span>
+        <span class="atlas-count">${n?countText(n):'Sin datos'}</span>${chevron()}</button>`;
+    }).join('');
+    return `<h2 tabindex="-1" id="atlasHeading">Explora por sistema</h2>
+      <p>Elige una zona de la figura o un grupo de la lista.</p>
+      <div class="atlas-options">${rows}</div>
+      <p class="atlas-foot">${icon('layers')}<span>Un resultado puede aparecer en varios sistemas.</span></p>`;
+  }
+  function laboratoryRange(row,lab){
+    if(!lab?.texto)return '';
+    // Only reformat a plain interval if both printed numbers match the parsed bounds.
+    // Never reinterpret free text, inequalities, conversions or ambiguous separators.
+    const pair=String(lab.texto).match(/^\s*(\d+(?:[.,]\d+)?)\s*[-–]\s*(\d+(?:[.,]\d+)?)\s*$/);
+    const number=s=>Number(s.replace(',','.'));
+    if(pair&&number(pair[1])===lab.min&&number(pair[2])===lab.max){
+      const suffix=unit(lab.originalUnit||lab.unit||row.unit||'');
+      return pair[1].replace('.',',')+'–'+pair[2].replace('.',',')+' '+suffix;
+    }
+    return api.lab(row,{laboratoryReferences:state().labReferences});
+  }
+  function marker(row,list){
+    const f=row.field,label=esc(spec(f).label),valid=hasValue(row);
+    const points=valid&&!limited(f)?session.series(f):[];
+    const spark=session.spark(points);
+    const shared=list.filter(s=>s.id!==current&&s.biomarkers.some(b=>b.field===f));
+    const lab=state().labReferences?.[f];
+    const range=laboratoryRange(row,lab);
+    const status=api.item(f)?.unitError?'Unidad por verificar':'Sin dato confirmado';
+    const labLine=range?'Laboratorio · '+esc(range):'';
+    const badge=shared.length?`<span class="atlas-multi">${icon('layers')} También en ${esc(shared.map(s=>systemLabel(s.id)).join(', '))}</span>`:'';
+    const tag=valid&&mark(f)?`<span class="atlas-flag">${mark(f)} según el laboratorio</span>`:'';
+    const previous=points.at(-2);
+    const trend=previous?`<span class="atlas-last">Anterior · ${esc(date(previous.date))} · <b>${esc(fmt(previous.value))} ${esc(unit(previous.unit))}</b>${spark}</span>`:'';
+    const origin=shared.length?`<div class="atlas-shared">También en ${shared.map(s=>`<button type="button" data-shared="${esc(s.id)}" data-field="${esc(f)}">${esc(systemLabel(s.id))} ${icon('arrow-right')}</button>`).join('')}</div>`:'';
+    const open=f===expanded;
+    return `<div class="atlas-item">
+      <button type="button" class="atlas-reading" data-reading="${esc(f)}" aria-controls="atlasInfo-${esc(f)}" aria-expanded="${open}">
+        <span class="atlas-name">${label}${valid&&labLine?`<small>${labLine}</small>`:''}${tag}${badge}</span>
+        ${spark}<strong${valid?'':' class="atlas-missing"'}>${valid?session.result(row):status}</strong>${chevron()}
+      </button>
+      <div class="atlas-extra" id="atlasInfo-${esc(f)}"${open?'':' hidden'}>
+        ${valid&&!range?'<span>Sin rango del laboratorio en esta fecha.</span>':''}${trend}
+        ${valid&&limited(f)?'<span>El informe indica un límite. No se estima una posición exacta.</span>':''}
+        ${origin}
+        <button type="button" class="atlas-more" data-open-marker="${esc(f)}">Ver detalle de ${label} ${icon('arrow-right')}</button>
+      </div></div>`;
+  }
+  function readings(s,list){
+    const heading=esc(systemLabel(s.id));
+    const rows=s.biomarkers.map(row=>marker(row,list)).join('');
+    return `<div class="atlas-switch">
+      <button type="button" data-locate="all">${icon('arrow-right')} Todos los sistemas</button>
+      <button type="button" aria-label="Sistema anterior" data-step="-1">${chevron()}</button>
+      <button type="button" aria-label="Sistema siguiente" data-step="1">${chevron()}</button></div>
+      <h2 tabindex="-1" id="atlasHeading">${heading}</h2>
+      <p>${zones[s.id].text}</p>
+      <div class="atlas-date">${icon('calendar-days')} ${activeExam()}</div>
+      <div class="atlas-list">${rows}</div>
+      <button class="atlas-more" type="button" id="viewSelected">Ver referencias poblacionales ${icon('arrow-right')}</button>`;
+  }
+  function reveal(element,align=false){
+    if(!element)return;
+    element.focus({preventScroll:true});
+    const pos=element.getBoundingClientRect();
+    const header=$('.topbar')?.getBoundingClientRect().bottom||0;
+    if(align||pos.top<header||pos.bottom>innerHeight-85){
+      window.scrollBy({top:pos.top-Math.max(header,0)-12,behavior:'instant'});
+    }
+  }
+  function selectSystem(id,{focus=false,field=null,step=0}={}){
     const guide=$('#bodyGuide');
-    if(!guide?.querySelector('#bodyStage'))return;
-    const system=state().derived.systems.find(s=>s.id===id);
-    const group=locations[id];
-    for(const btn of guide.querySelectorAll('[data-locate]'))btn.setAttribute('aria-pressed',String(btn.dataset.locate===current));
-    for(const card of document.querySelectorAll('#systemsGrid article[data-system]'))card.hidden=!all&&card.dataset.system!==current;
-    $('#systemsGrid').classList.toggle('one-system',!all);
+    const list=state().derived.systems;
+    const selected=list.find(s=>s.id===id);
+    const previous=current;
+    current=selected?id:'all';
+    expanded=field;
+    if(!selected&&focus)zoom=false;
+    $('#bodyGuide [data-map-jump]').firstChild.textContent=selected?'Ver resultados ':'Ir a la lista ';
+    for(const card of $$('#systemsGrid article[data-system]'))card.hidden=!!selected&&card.dataset.system!==current;
+    $('#systemsGrid').classList.toggle('one-system',!!selected);
+    const readout=$('#atlasReadout');
+    readout.innerHTML=selected?readings(selected,list):overview(list);
     figure();
-    const caption=$('#bodySelection');
-    caption.innerHTML=all?`<b>Seis grupos de resultados</b><p>Elige una zona del dibujo o un grupo de la lista. Las cifras cuentan mediciones con referencia poblacional.</p>`:
-      `<b>${esc(systemLabel(id))}</b><p>${esc(group.text)}</p>
-        <div class="body-fields">${system.biomarkers.map(row=>`<button type="button" data-highlight-field="${esc(row.field)}">${esc(spec(row.field).label)}${mark(row.field)?` <small>${mark(row.field)}</small>`:''}</button>`).join('')}</div>`;
-    $('#viewSelected').textContent=all?'Ver todos los resultados':'Ver grupo y sus referencias';
-    if(focus)($('[data-body-point="'+current+'"]')||$('[data-locate="'+current+'"]'))?.focus({preventScroll:true});
+    $('#atlasNotice').textContent=selected?systemLabel(id)+' · '+countText(selected.biomarkers.filter(hasValue).length):'Todos los sistemas';
+    if(!focus)return;
+    const narrow=readout.getBoundingClientRect().top>$('#bodyStage').getBoundingClientRect().bottom-1;
+    if(!selected){
+      if(narrow&&$('#bodyStage').dataset.ready!=='error')reveal($('#atlasMapFocus'),true);
+      else reveal(guide.querySelector(`[data-locate="${previous}"]`));
+    }else if(field)reveal(guide.querySelector(`[data-reading="${field}"]`),true);
+    else {
+      const target=step?guide.querySelector(`[data-step="${step}"]`):$('#atlasHeading');
+      reveal(target);
+      if(narrow||readout.getBoundingClientRect().top<0){
+        const offset=Math.max(0,$('.topbar')?.getBoundingClientRect().bottom||0);
+        window.scrollBy({top:readout.getBoundingClientRect().top-offset-2,behavior:'instant'});
+      }
+    }
   }
   function systems(list){
     const guide=$('#bodyGuide');
     if(!list?.length){guide.replaceChildren();return}
-    if(current!=='all'&&!list.some(s=>s.id===current))current='all';
-    guide.innerHTML=`<section class="anatomy">
+    guide.innerHTML=`<section class="anatomy" aria-label="Atlas interactivo">
       <div class="anatomy-panel">
-        <div class="body-angles" role="group" aria-label="Vista anatómica">
-          ${pill('front','Frente',!back)}${pill('back','Espalda',back)}${pill('zoom','Acercar',zoom)}</div>
-        <div class="body-stage" id="bodyStage"></div>
-        <small>Esquema orientativo · Zonas aproximadas</small>
+        <div class="body-angles" role="group" aria-label="Vista anatómica" tabindex="-1" id="atlasMapFocus">
+          <button type="button" data-atlas-view="front">Frente</button>
+          <button type="button" data-atlas-view="back">Espalda</button>
+          <button type="button" data-atlas-view="labels" title="Etiquetas" aria-label="Etiquetas">${toolIcon('labels')}</button>
+          <button type="button" data-atlas-view="zoom"></button>
+        </div>
+        <div class="body-stage" id="bodyStage" role="group" aria-label="Zonas del cuerpo"></div>
+        <div class="atlas-caption">Esquema orientativo · Ubicaciones aproximadas</div>
+        <button type="button" class="atlas-jump" data-map-jump>Ir a la lista ${chevron()}</button>
       </div>
-      <div class="system-index">
-        <h2>Explora por sistema</h2>
-        <p>Resultados con referencia poblacional en cada grupo.</p>
-        <div class="system-picker">${list.map(s=>`<button type="button" data-locate="${esc(s.id)}">${icon(s.id)}
-          <span>${esc(systemLabel(s.id))}</span><small>${s.coverage} de ${s.total}</small></button>`).join('')}</div>
-        <div id="bodySelection" aria-live="polite"></div>
-        <div class="body-links"><button type="button" id="viewSelected" class="button button-primary">Ver grupo</button><button type="button" class="text-action" data-locate="all">Ver los seis sistemas</button></div>
-      </div></section>`;
+      <div class="atlas-inspector" id="atlasReadout"></div>
+      <span class="sr-only" id="atlasNotice" role="status"></span>
+    </section>`;
     guide.onclick=e=>{
-      const angle=e.target.closest('[data-atlas-view]')?.dataset.atlasView;
-      if(angle){
-        if(angle==='zoom')zoom=!zoom;else back=angle==='back';
+      const btn=e.target.closest('button');
+      const key=btn?.dataset.atlasView;
+      if(key){
+        if(key==='zoom')zoom=!zoom;
+        else if(key==='labels')labels=!labels;
+        else back=key==='back';
         figure();return;
       }
-      const point=e.target.closest('[data-body-point]')?.dataset.bodyPoint||e.target.closest('[data-region]')?.dataset.region;
-      const id=e.target.closest('[data-locate]')?.dataset.locate||point;
-      if(id)selectSystem(id,Boolean(point)&&e.detail===0);
-      if(e.target.closest('#viewSelected')){
+      const d=btn?.dataset||{};
+      const id=d.locate||d.bodyPoint||e.target.closest('[data-region]')?.dataset.region;
+      if(id){selectSystem(id,{focus:true});return}
+      if(d.step){
+        const i=list.findIndex(s=>s.id===current);
+        selectSystem(list[(i+Number(d.step)+list.length)%list.length].id,{focus:true,step:d.step});return;
+      }
+      if(d.shared){selectSystem(d.shared,{focus:true,field:d.field});return}
+      if(d.reading){
+        expanded=expanded===d.reading?null:d.reading;
+        for(const row of $$('#atlasReadout [data-reading]')){
+          const open=row.dataset.reading===expanded;
+          row.setAttribute('aria-expanded',String(open));
+          row.nextElementSibling.hidden=!open;
+        }
+        reveal(btn);
+        if(expanded&&btn.nextElementSibling.getBoundingClientRect().bottom>innerHeight-85)reveal(btn,true);
+        return;
+      }
+      if(d.openMarker){
+        openResult(d.openMarker);
+        const detail=$('#biomarkerDetail');
+        const backButton=document.createElement('button');
+        backButton.type='button';
+        backButton.className='atlas-return';
+        backButton.textContent='Volver al atlas';
+        backButton.onclick=()=>{
+          api.routeTo('sistemas');
+          reveal(guide.querySelector(`[data-reading="${expanded}"]`),true);
+        };
+        detail.prepend(backButton);
+        reveal(backButton,true);
+        return;
+      }
+      if(btn?.hasAttribute('data-map-jump'))reveal($('#atlasReadout .atlas-switch button')||$('#atlasHeading'),true);
+      if(btn?.id==='viewSelected'){
         const card=$('#systemsGrid article:not([hidden])');if(!card)return;
-        card.tabIndex=-1;card.focus({preventScroll:true});card.scrollIntoView({block:'start'});
+        card.tabIndex=-1;reveal(card,true);
       }
     };
-    selectSystem(current);
+    function preview(event){
+      const target=event.target.closest('[data-body-point],[data-region],[data-locate]');
+      const id=target?.dataset.bodyPoint||target?.dataset.region||target?.dataset.locate;
+      for(const item of guide.querySelectorAll('[data-body-point],[data-region],[data-locate]')){
+        item.classList.toggle('atlas-preview',Boolean(id)&&[item.dataset.bodyPoint,item.dataset.region,item.dataset.locate].includes(id));
+      }
+    }
+    guide.onpointerover=e=>{if(e.pointerType==='mouse')preview(e)};
+    guide.onpointerleave=()=>preview({target:guide});
+    guide.onfocusin=preview;
+    guide.onfocusout=()=>preview({target:guide});
+    guide.onkeydown=e=>{
+      const el=e.target.closest('[data-body-point],[data-locate],[data-reading]');
+      if(!el||!['ArrowUp','ArrowDown','Home','End'].includes(e.key))return;
+      const key=el.dataset.bodyPoint?'[data-body-point]':el.dataset.reading?'[data-reading]':'[data-locate]';
+      const siblings=$$('#bodyGuide '+key).filter(b=>b.getClientRects().length);
+      const i=siblings.indexOf(el);
+      if(i<0)return;
+      e.preventDefault();
+      const index=e.key==='Home'?0:e.key==='End'?siblings.length-1:(i+(e.key==='ArrowUp'?-1:1)+siblings.length)%siblings.length;
+      siblings[index].focus();
+    };
+    selectSystem(current,{field:expanded});
   }
   function requirement(clock) {
     const fields=clock.requirement.kind==='all'?clock.requirement.fields:api.mainFields;
@@ -2377,7 +2584,7 @@ window.ChronaAtlasDesk = function(api) {
     });
   }
   return {bind,guide,systems,clocks,commands:()=>api.options.hideGuide?[]:[['Chroni',()=>guide(state().derived?state().ui.selectedBiomarker:null),'Ayuda local']],
-    reset:()=>{current='all';zoom=back=false}};
+    reset:()=>{current='all';expanded=null;zoom=back=false;labels=true}};
 };
 
 ;

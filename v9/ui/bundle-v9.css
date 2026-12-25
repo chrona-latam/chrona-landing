@@ -4021,48 +4021,197 @@ html:is([data-a11y-text="150"],[data-a11y-text="200"]) :is(.atlas,.atlas-buttons
 @media screen { #historyChart,.trend-panel,.history-plot {min-width:0;max-width:100%} .trend-panel .history-plot {overflow:clip} }
 
 @media screen {
-  .anatomy {display:grid;grid-template-columns:minmax(19rem,.87fr) minmax(0,1.13fr);background:var(--surface);border:1px solid var(--line);border-radius:26px;overflow:hidden;margin:1.5rem 0 2rem}
-  .anatomy-panel {display:flex;flex-direction:column;justify-content:center;align-items:center;background:color-mix(in oklch,var(--blue-soft) 62%,var(--surface));padding:1.2rem .8rem;min-width:0}
-  .anatomy-panel>small {font-size:.8rem;color:var(--muted);text-align:center;margin-top:.5rem}
-  .body-angles,.body-links,.body-fields,.clock-legend,.clock-desk>header {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
-  .body-angles {justify-content:center;margin:0 auto}
-  .body-angles button,.system-picker button,.body-fields button,.inline-chroni,#guideTopics button,.inputs-list button {font-size:.9rem;min-height:44px;display:flex;gap:.6rem;align-items:center;justify-content:center;padding:.45rem .9rem;font-weight:535;color:var(--ink);background:none;border-radius:14px}
-  .body-angles button {color:var(--muted);font-size:.83rem}
-  .body-angles button:hover,.body-angles [aria-pressed=true] {background:var(--surface);color:var(--accent)}
-  .body-angles [aria-pressed=true] {font-weight:660}
-  .body-stage {width:min(100%,21.5rem);max-width:100%;margin:auto;position:relative;aspect-ratio:627/888;isolation:isolate}
+  #view-sistemas .view-heading {margin-bottom:.25rem}
+  #view-sistemas .open-exam-context {border:0;padding:.1rem 0;margin:0 0 .85rem}
+  #systemsDisclaimer {margin:1rem 0;padding:0;align-items:center}
+  .anatomy {
+    display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.07fr);
+    align-items:stretch;background:var(--surface);border-radius:24px;
+    border:1px solid var(--line);overflow:clip;isolation:isolate;
+    --atlas-paper:color-mix(in oklch,var(--blue-soft) 48%,var(--surface));
+    --atlas-edge:color-mix(in oklch,var(--ink) 46%,var(--blue));
+  }
+  .anatomy :is(h2,p,button,small) {text-wrap:pretty;overflow-wrap:anywhere}
+  .anatomy button {font:inherit;cursor:pointer;min-height:44px;border:none;background:transparent;color:inherit;padding:0}
+  .anatomy :focus-visible {outline-offset:2px}
+  .anatomy h2:focus,.body-angles:focus {outline:none}
+  .anatomy-panel {min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:center;
+    padding:1.2rem 0;background:radial-gradient(ellipse at center,var(--surface),var(--atlas-paper) 79%)}
+  .body-angles {display:flex;align-items:center;gap:4px;max-width:100%;padding-inline:1rem;flex-wrap:wrap;width:100%;max-width:36rem}
+  .body-angles button {border-radius:2rem;padding:0 1rem;font-size:.875rem;font-weight:560;color:var(--muted);min-width:44px}
+  .body-angles button:hover,.anatomy .atlas-switch button:hover {background:var(--surface-strong);color:var(--accent)}
+  .body-angles button[aria-pressed=true] {color:var(--accent);background:var(--surface);box-shadow:0 1px 5px #3c398215}
+  .body-angles button[data-atlas-view=labels] {margin-inline-start:auto}
+  .body-angles button:has(svg) {padding:0;display:grid;place-items:center}
+  .body-angles svg {width:20px;height:20px}
+  .body-stage {width:min(100%,36rem);aspect-ratio:1152/1024;position:relative;margin:.75rem 0 .25rem;isolation:isolate}
   .body-stage:not([data-ready])>* {visibility:hidden}
-  .body-stage:not([data-ready])::after {content:"Cargando figura…";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.9rem}
+  .body-stage:not([data-ready])::after {content:"Cargando ilustración…";position:absolute;inset:0;display:grid;place-items:center;color:var(--muted);font-size:.9rem}
   .body-stage[data-ready=error] {aspect-ratio:auto;padding:1rem}
-  .body-stage svg.human {display:block;width:100%;height:100%;overflow:hidden;mask-image:linear-gradient(to top,transparent,black 13%);position:absolute;inset:0}
-  .body-region {cursor:pointer;color:#aec3f9}
-  .body-line {stroke:color-mix(in srgb,var(--blue) 62%,var(--surface));stroke-width:2.2;fill:none;pointer-events:none}
-  .body-organ {fill:currentColor;fill-opacity:.16;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round}
-  [data-region=hematological] .body-organ {fill:none}
-  .body-region:is(.chosen,:hover) {color:#7bfff1}
-  .body-region:is(.chosen,:hover) .body-organ {fill-opacity:.55;stroke-width:4}
-  .body-region:is(.chosen,:hover) .body-line {stroke:var(--teal);stroke-width:3}
-  [data-zoom=true] .body-line {display:none}
-  .body-label {position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);min-height:44px;min-width:44px;font-size:.74rem;color:var(--ink);font-weight:570;background:none;padding:.35rem;z-index:1}
-  .body-label::before {content:"";position:absolute;inset:6px 0;border-radius:1rem;z-index:-1;background:var(--surface);border:1px solid var(--line)}
-  .body-label:is([aria-pressed=true],:hover)::before {background:var(--accent);border-color:transparent}
-  .body-label:is([aria-pressed=true],:hover) {color:var(--on-accent)}
-  .system-index {padding:clamp(1.35rem,3.2vw,2.65rem);align-self:center;min-width:0}
-  .system-index h2 {margin:0 0 .65rem;font-weight:570;font-size:1.6rem;letter-spacing:-.045em}
-  .system-index p {color:var(--muted);line-height:1.55;font-size:.94rem;margin:0 0 .9rem}
-  .system-picker {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:.25rem .5rem}
-  .system-picker button {justify-content:flex-start;text-align:left;min-width:0;min-height:56px;line-height:1.45;padding:.55rem .68rem}
-  .system-picker button svg {color:var(--accent);flex:none;width:20px}
-  .system-picker button small {margin-left:auto;font-weight:480;white-space:nowrap;color:var(--muted);font-size:.8rem}
-  .system-picker button:hover,.inline-chroni:hover,#guideTopics button:hover,.inputs-list button:hover,.body-fields button:hover {background:var(--surface-strong)}
-  .system-picker [aria-pressed=true],#guideTopics [aria-pressed=true] {background:var(--action-bg);color:var(--accent);font-weight:650}
-  #bodySelection {margin-top:1.45rem;padding:1.35rem 0 0;border-top:1px solid var(--line)}
-  #bodySelection>b {display:block;margin-bottom:.6rem;font-size:1.1rem;font-weight:570}
-  .body-fields {margin-bottom:.9rem}
-  .body-fields button {background:var(--paper);color:var(--accent);font-size:.85rem;flex-wrap:wrap;max-width:100%}
-  .body-fields small {color:var(--warn)}
-  .body-links {gap:.45rem 1.3rem}
-  .body-links [data-locate=all][aria-pressed=true] {display:none}
+  .atlas-figure {width:100%;height:100%;display:block;overflow:hidden;mix-blend-mode:multiply}
+  .atlas-art {filter:url(#atlasDusk);mask-image:linear-gradient(to top,transparent,black 12%);pointer-events:none}
+  html:is([data-theme=dark],[data-a11y-contrast=inverse]) .atlas-figure {mix-blend-mode:normal}
+
+  .atlas-zone {color:var(--atlas-edge);cursor:pointer}
+  .atlas-leader {stroke:currentColor;fill:none;stroke-width:1.15;stroke-linejoin:round;vector-effect:non-scaling-stroke}
+  .atlas-halo {fill:currentColor;opacity:0}
+  .atlas-pin {fill:currentColor;stroke:#fcfcff;stroke-width:5}
+  .atlas-hit {fill:transparent}
+  .atlas-pair {opacity:0}
+  .atlas-zone:is(.chosen,.atlas-preview) {color:var(--accent)}
+  .atlas-zone:is(.chosen,.atlas-preview) .atlas-halo {opacity:.27}
+  .atlas-zone:is(.chosen,.atlas-preview) .atlas-pair {opacity:1}
+  .atlas-zone:is(.chosen,.atlas-preview) .atlas-pin {r:18px;stroke-width:6}
+  .atlas-zone:is(.chosen,.atlas-preview) .atlas-leader {stroke-width:2}
+  .anatomy button.atlas-point {
+    display:grid;place-items:center;position:absolute;transform:translateY(-50%);isolation:isolate;
+    font-size:.85rem;line-height:1.2;font-weight:570;min-width:44px;padding:5px .75rem;
+    color:var(--ink);border-radius:18px
+  }
+  .atlas-point::before {content:"";position:absolute;inset:4px 0;border-radius:inherit;z-index:-1;
+    background:var(--surface);border:1px solid var(--line);box-shadow:0 2px 8px #39306b0d}
+  .anatomy .atlas-point:is([aria-pressed=true],.atlas-preview,:hover) {color:var(--accent);font-weight:670}
+  .atlas-point:is([aria-pressed=true],.atlas-preview,:hover)::before {border-color:currentColor;background:var(--accent-soft)}
+  .body-stage[data-labels=false] :is(.atlas-point,.atlas-leader) {display:none}
+  .atlas-zone .atlas-leader {pointer-events:none}
+  .atlas-caption {font-size:.8rem;text-align:center;color:var(--muted);padding:0 1rem}
+  .anatomy .atlas-jump {display:none}
+  .atlas-inspector {min-width:0;align-self:center;padding:1.6rem clamp(1.25rem,2.7vw,2.6rem)}
+  .atlas-inspector h2 {margin:0;font-size:1.65rem;line-height:1.25;letter-spacing:-.04em;font-weight:590}
+  .atlas-inspector p {margin:.5rem 0 .75rem;font-size:.93rem;line-height:1.45;color:var(--muted)}
+  .atlas-options {margin-inline:-.65rem}
+  .atlas-inspector button:is(.atlas-option,.atlas-reading) {
+    display:grid;width:100%;text-align:left;align-items:center;gap:.85rem;
+    grid-template-columns:auto minmax(0,1fr) auto auto;line-height:1.3;
+    padding:.9rem .65rem;position:relative;border-radius:14px
+  }
+  .atlas-option+.atlas-option::before,.atlas-item+.atlas-item::before {content:'';position:absolute;inset:0 .6rem auto;height:1px;background:var(--line);opacity:.6}
+  .atlas-icon {display:grid;place-items:center;color:var(--accent);width:2.45rem;height:2.45rem;background:var(--action-bg);border-radius:50%}
+  .atlas-icon svg {height:1.32rem;width:1.32rem;stroke-width:1.7}
+  .atlas-name {font-size:.98rem;font-weight:570;line-height:1.32}
+  .atlas-name small,.atlas-count {display:block;color:var(--muted);font-size:.83rem;font-weight:430}
+  .atlas-name small {margin-top:.25rem}
+  .atlas-count {font-variant-numeric:tabular-nums}
+  .atlas-inspector :is(.atlas-reading,.atlas-option)>svg.ui-icon {width:1rem;height:1rem;color:var(--muted)}
+  .atlas-inspector .atlas-option>svg.ui-icon {transform:rotate(-90deg)}
+  .atlas-inspector :is(.atlas-option,.atlas-reading):is(.atlas-preview,:hover,:focus-visible,[aria-expanded=true]) {background:var(--action-bg);color:var(--accent)}
+  .atlas-inspector .atlas-foot,.atlas-date {display:flex;align-items:center;gap:.5rem;font-size:.84rem;margin:.8rem 0 0;color:var(--muted)}
+  .atlas-inspector :is(.atlas-foot,.atlas-date) svg {flex:none;width:17px;height:17px}
+  .atlas-switch {display:flex;align-items:center;flex-wrap:wrap;margin:-.5rem 0 .65rem}
+  .atlas-switch button,.atlas-inspector .atlas-more,.atlas-shared button,.anatomy .atlas-jump {align-items:center;gap:.45rem;color:var(--accent);font-size:.9rem;font-weight:560;line-height:1.35}
+  .atlas-switch button,.atlas-inspector .atlas-more,.atlas-shared button {display:inline-flex;text-align:left}
+  .atlas-switch button {border-radius:50%;min-width:44px;justify-content:center}
+  .atlas-switch button:first-child {margin-right:auto;border-radius:.75rem;padding:0 .45rem 0 0}
+  .atlas-switch button:first-child svg,.atlas-reading[aria-expanded=true]>svg.ui-icon {transform:rotate(180deg)}
+  .atlas-switch [data-step="-1"] svg {transform:rotate(90deg)}
+  .atlas-switch [data-step="1"] svg {transform:rotate(-90deg)}
+  .atlas-date {font-weight:540;letter-spacing:0}
+  .atlas-list {margin:.4rem -.6rem 0}
+  .atlas-item {position:relative}
+  .atlas-inspector button.atlas-reading {grid-template-columns:minmax(0,1fr) auto auto 1rem;padding:.67rem .65rem;gap:.7rem}
+  .atlas-reading .mini-trend {width:3.65rem;color:var(--blue);height:1.45rem}
+  .atlas-reading strong {font-variant-numeric:tabular-nums;font-weight:600;grid-column:3;font-size:.93rem;text-align:right;max-width:10rem}
+  .atlas-reading strong.atlas-missing {color:var(--muted);font-size:.8rem;font-weight:450;max-width:7rem}
+  .atlas-flag {font-size:.8rem;display:block;color:var(--warn);font-weight:540;margin-top:.23rem}
+  .atlas-extra {display:grid;justify-items:start;gap:.12rem;padding:.8rem .75rem .5rem;color:var(--muted);font-size:.88rem;line-height:1.5}
+  .atlas-extra b {color:var(--ink);font-weight:580}
+  .atlas-extra svg,.atlas-inspector .atlas-more svg {width:1rem;flex:none}
+  .atlas-shared {display:flex;align-items:center;flex-wrap:wrap;column-gap:.5rem}
+  .atlas-inspector :is(.atlas-more,.atlas-shared button):hover {text-decoration:underline;text-underline-offset:.2rem}
+  @media (min-width:861px) and (max-width:1050px) {
+    .anatomy {grid-template-columns:minmax(0,.85fr) minmax(0,1.15fr)}
+    .atlas-inspector {padding:1.25rem}
+    .atlas-inspector button.atlas-option {gap:.5rem}
+  }
+  @media (max-width:860px) {
+    .anatomy {grid-template-columns:minmax(0,1fr)}
+    .anatomy-panel {padding:.7rem 0 .45rem}
+    .body-stage {width:min(100%,29rem);margin:.5rem 0 .2rem}
+    .atlas-inspector {padding:1.35rem}
+    .anatomy .atlas-jump {display:inline-flex}
+    .atlas-inspector h2 {font-size:1.4rem}
+    .atlas-switch {margin:-.5rem 0 .35rem}
+  }
+  @media (max-width:490px),(min-width:861px) and (max-width:1050px) {
+    .anatomy button.atlas-point {font-size:.8rem;padding:5px .55rem}
+    .atlas-inspector button.atlas-option {gap:.55rem}
+    .body-angles {padding-inline:.6rem;gap:1px}
+    .body-angles button {font-size:.82rem;padding:0 .7rem}
+    .atlas-name {font-size:.93rem}
+    .atlas-icon {width:2.2rem;height:2.2rem}
+    .atlas-name small,.atlas-count {font-size:.8rem}
+    .atlas-inspector button.atlas-reading {gap:.45rem}
+  }
+  @media(max-width:490px) {
+    .atlas-inspector {padding:1rem}
+    .atlas-count {grid-column:2;grid-row:2}
+    .atlas-option .atlas-name small {margin:.12rem 0}
+    .atlas-inspector button.atlas-option {grid-template-columns:auto 1fr auto;row-gap:.1rem}
+    .atlas-option :is(.atlas-icon,svg.ui-icon) {grid-row:1/3}
+    .atlas-option>svg.ui-icon {grid-column:3}
+    .atlas-reading .mini-trend {display:none}
+    .atlas-reading strong {max-width:7.4rem}
+  }
+  @media(max-width:370px) {
+    .anatomy button.atlas-point {font-size:.74rem;padding:4px .4rem}
+    .atlas-inspector button.atlas-reading {grid-template-columns:1fr 1rem;gap:.2rem}
+    .atlas-reading strong {grid-area:2/1;text-align:left;max-width:none}
+    .atlas-reading>svg.ui-icon {grid-area:1/2/3/3}
+    .atlas-name small {margin-top:.15rem}
+  }
+  html:is([data-a11y-text="125"],[data-a11y-text="150"],[data-a11y-text="200"]) {
+    .anatomy {grid-template-columns:minmax(0,1fr)}
+    .atlas-point,.atlas-leader {display:none!important}
+    .atlas-inspector button:is(.atlas-option,.atlas-reading) {grid-template-columns:minmax(0,1fr);justify-items:start;gap:.4rem}
+    .atlas-inspector .atlas-option :is(.atlas-icon,.ui-icon),.atlas-inspector .atlas-reading svg {display:none}
+    .atlas-inspector .atlas-count,.atlas-inspector .atlas-reading strong {grid-area:auto;max-width:100%;text-align:left}
+    .anatomy .atlas-jump {display:flex}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .atlas-option,.atlas-point::before,.atlas-reading,.atlas-halo,.atlas-leader,.atlas-pin {transition:color .16s ease,background-color .16s ease,opacity .16s ease,stroke .16s ease}
+  }
+
+
+  .atlas-trace {stroke:transparent;fill:transparent;stroke-width:8px;stroke-linecap:round}
+  .atlas-zone:is([data-region=hematological],[data-region=immune_inflammatory]) .atlas-trace {fill:none;stroke-width:39px}
+  .atlas-zone:is(.chosen,.atlas-preview) .atlas-trace {stroke:currentColor;opacity:.31}
+  .atlas-zone:is(.chosen,.atlas-preview) .atlas-trace {filter:drop-shadow(0 0 6px currentColor)}
+  .atlas-zone .atlas-leader.shadow-line {stroke:var(--surface);stroke-width:3px;opacity:.58}
+  .atlas-zone:is(.chosen,.atlas-preview) .atlas-leader.shadow-line {stroke-width:4px}
+  .atlas-reading[aria-expanded=true] .atlas-multi {display:none}
+  .atlas-multi svg {flex:none}
+  .atlas-multi {display:inline-flex;vertical-align:middle;align-items:center;gap:.24rem;font-size:.78rem;color:var(--muted);font-weight:460;margin:.16rem .15rem .12rem 0}
+  .atlas-multi svg {width:.9rem;height:.9rem}
+  .atlas-reading .atlas-name {display:flex;flex-direction:column;align-items:start}
+  .atlas-item:has([aria-expanded=true]) {background:var(--action-bg);border-radius:15px}
+  .atlas-extra {margin:0 .7rem;border-top:1px solid var(--line);padding:.7rem .1rem .35rem}
+  .atlas-extra b {display:inline-block}
+  #biomarkerDetail .atlas-return {display:flex;align-items:center;gap:.6rem;min-height:44px;background:transparent;color:var(--accent);font-weight:600;font-size:.9rem;margin-bottom:.5rem}
+  .atlas-return::before {content:'←';font-size:1.1rem}
+  .atlas-return:hover {text-decoration:underline}
+  .atlas-switch button {font-size:.9rem}
+  @media(max-width:860px) {
+    .atlas-switch {margin:0 0 .4rem}
+    .atlas-inspector {padding-top:.6rem}
+    .atlas-inspector .atlas-reading .atlas-name {font-size:.93rem}
+  }
+  @media(max-width:360px) {
+    .atlas-switch button:first-child {font-size:.8rem;padding-inline:0;gap:.2rem}
+  }
+
+  .atlas-last .mini-trend {display:none}
+  @media(max-width:490px){
+    .atlas-last .mini-trend {display:block;margin-top:.45rem;width:6rem;height:2.3rem;color:var(--blue)}
+  }
+  @media(prefers-reduced-motion:no-preference){
+    .atlas-extra:not([hidden]) {animation:atlas-expand 160ms ease-out}
+    @keyframes atlas-expand {from{opacity:.5;transform:translateY(-3px)}to{opacity:1;transform:translateY(0)}}
+  }
+
+  .clock-legend,.clock-desk>header {display:flex;align-items:center;flex-wrap:wrap;gap:.35rem}
+  .inline-chroni,#guideTopics button,.inputs-list button {font-size:.9rem;min-height:44px;display:flex;gap:.6rem;align-items:center;justify-content:center;padding:.45rem .9rem;font-weight:535;color:var(--ink);background:none;border-radius:14px}
+  .inline-chroni:hover,#guideTopics button:hover,.inputs-list button:hover {background:var(--surface-strong)}
+  #guideTopics [aria-pressed=true] {background:var(--action-bg);color:var(--accent);font-weight:650}
   #systemsGrid article:focus {outline:0}
   #systemsGrid article:focus-visible {outline:3px solid var(--focus)}
   .system-card,.signal-card {scroll-margin-top:calc(var(--topbar-h) + 1.5rem)}
@@ -4107,37 +4256,17 @@ html:is([data-a11y-text="150"],[data-a11y-text="200"]) :is(.atlas,.atlas-buttons
   #guideTopics button {text-align:left;justify-content:space-between}
   #guideTopics svg {width:16px;flex:none}
   @media(max-width:1000px){
-    .anatomy {grid-template-columns:minmax(17rem,.86fr) minmax(0,1.14fr)}
-    .system-picker {grid-template-columns:1fr}
-    .system-picker button {min-height:44px}
     #clockChooser button.clock-overview {grid-template-columns:minmax(10rem,1fr) minmax(7rem,.85fr) minmax(6rem,.6fr) 1rem;gap:.85rem}
   }
   @media(max-width:720px){
-    .anatomy {grid-template-columns:minmax(0,1fr);margin:1rem 0}
-    .anatomy-panel {padding:.75rem .5rem 1rem}
-    .body-stage {width:min(100%,18.6rem)}
-    .body-label {font-size:.72rem}
-    .body-angles {gap:.15rem}
-    .body-angles button {padding:.5rem .7rem}
-    .system-index {padding:1.25rem}
-    .system-index h2 {font-size:1.25rem}
-    .system-picker button {padding:.6rem}
     #clockChooser button.clock-overview {grid-template-columns:minmax(0,1fr) 1.05rem;padding:.95rem .1rem;gap:.4rem}
     #clockChooser button.clock-overview :is(.clock-axis,.clock-reason) {grid-area:3/1/4/3}
     #clockChooser button.clock-overview strong {grid-area:2/1;text-align:left}
     #clockChooser button.clock-overview>svg {grid-area:1/2}
     .clock-legend small {margin:0}
     .clock-desk>header {gap:.6rem}
-    .body-angles button {font-size:.8rem}
-  }
-  @media(max-width:400px) {
-    .body-label {font-size:11px;padding:.25rem}
   }
   html:is([data-a11y-text="125"],[data-a11y-text="150"],[data-a11y-text="200"]) {
-    .anatomy,.system-picker {grid-template-columns:minmax(0,1fr)}
-    .body-label {display:none}
-    .body-line {display:none}
-    .system-picker button {flex-wrap:wrap}
     #clockChooser button.clock-overview {grid-template-columns:minmax(0,1fr)}
     #clockChooser button.clock-overview :is(.clock-axis,.clock-reason,.clock-neg,strong,svg){grid-area:auto}
     #clockChooser button.clock-overview strong {text-align:left}
@@ -4145,7 +4274,6 @@ html:is([data-a11y-text="150"],[data-a11y-text="200"]) :is(.atlas,.atlas-buttons
   @media(prefers-reduced-motion:no-preference) {
     html:not([data-a11y-motion=reduce]) .neb-orb .mini-eyes {transform-origin:center;transition:transform .16s ease-out}
     html:not([data-a11y-motion=reduce]) button:hover .neb-orb .mini-eyes {transform:translate(1px,-1px)}
-    .body-label::before,.system-picker button {transition:background-color .18s ease-out}
   }
 }
 
