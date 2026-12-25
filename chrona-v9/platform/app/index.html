@@ -10,7 +10,7 @@
   <meta name="description" content="CHRONA te ayuda a leer tus análisis de sangre, comparar sus resultados y preparar un resumen para tu consulta.">
   <title>CHRONA · Tus análisis de sangre</title>
   <link rel="icon" type="image/png" href="assets/brand/chrona-logo-mark.png?v=6f1b67098ec1">
-  <link rel="stylesheet" href="ui/bundle-v9.css?v=7fb140165974">
+  <link rel="stylesheet" href="ui/bundle-v9.css?v=eea9a9a0bdde">
 </head>
 <body>
   <a class="skip-link" href="#mainContent">Saltar al contenido principal</a>
@@ -421,24 +421,14 @@
       <section class="platform-view" id="view-sistemas" data-view="sistemas" aria-labelledby="title-sistemas" hidden>
         <nav class="results-navigation" aria-label="Vistas de resultados"><a href="#biomarcadores" data-route="biomarcadores">Por resultado</a><a href="#sistemas" data-route="sistemas">Por sistema</a><a href="#reloj" data-route="reloj">Relojes biológicos</a></nav>
         <header class="view-heading">
-          <div>
-
-            <h1 id="title-sistemas">Resultados por sistema</h1>
-            <p>Agrupamos los resultados según la función con la que se relacionan.</p>
-          </div>
-          <div class="mono-summary"><span>Grupos con datos</span><strong id="systemsCount">—</strong><small>de 6 posibles</small></div>
+          <div><h1 id="title-sistemas">Atlas anatómico</h1></div>
         </header>
 
+        <div id="bodyGuide"></div>
         <aside class="persistent-note" id="systemsDisclaimer">
           <span data-icon="circle-help" aria-hidden="true"></span>
-          <p>Estos grupos organizan tus resultados. No califican el estado de tus órganos.</p>
+          <p>La figura organiza los resultados por sistema. No indica el estado de tus órganos.</p>
         </aside>
-
-        <!-- Comparación técnica de los grupos: puntos en una escala común de 0–50 pp.
-             systemsRadial se conserva como identificador del contenedor existente. -->
-
-
-        <div id="bodyGuide"></div>
         <section class="radial-panel surface" id="systemsRadial" aria-label="Comparación técnica entre grupos" hidden></section><div class="systems-grid" id="systemsGrid">
           <article class="empty-state full-span">
             <span data-icon="systems" aria-hidden="true"></span>
@@ -852,7 +842,7 @@
   <div class="toast-region" id="toastRegion" aria-live="polite" aria-atomic="true"></div>
 
   <script src="platform-data.js?v=e195178ab3ec"></script>
-  <script src="ui/bundle-v9.js?v=76ec9fead916"></script>
+  <script src="ui/bundle-v9.js?v=d091c5cc5e8b"></script>
   <script src="app.js?v=6ce68ffcc076"></script>
 </body>
 </html>
