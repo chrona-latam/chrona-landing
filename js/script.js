@@ -334,20 +334,12 @@
 
   // Demo · Sistemas: el cuerpo y la malla radial se iluminan juntos al pasar el mouse.
   document.querySelectorAll(".sys-block").forEach(function (block) {
-    var info = block.querySelector(".sys-info");
     var pins = block.querySelectorAll(".body-pin");
     var dots = block.querySelectorAll(".sys-mesh [data-sys]");
-    function paint(n, o, v, s) {
-      info.replaceChildren();
-      [["b", n], ["span", o], ["em", v], ["small", s]].forEach(function (p) { var el = document.createElement(p[0]); el.textContent = p[1]; info.append(el); });
-    }
     function show(key) {
       block.classList.toggle("is-focus", !!key);
       pins.forEach(function (p) { p.classList.toggle("is-on", p.dataset.sys === key); });
       dots.forEach(function (d) { d.classList.toggle("is-on", d.dataset.sys === key); });
-      var pin = key && block.querySelector('.body-pin[data-sys="' + key + '"]');
-      if (pin) paint(pin.dataset.name, pin.dataset.organ, pin.dataset.value, pin.dataset.state);
-      else paint.apply(null, info.dataset.default.split("|"));
     }
     pins.forEach(function (p) {
       p.addEventListener("mouseenter", function () { show(p.dataset.sys); });
