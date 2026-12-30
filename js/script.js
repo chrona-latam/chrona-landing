@@ -336,7 +336,7 @@
   document.querySelectorAll(".sys-block").forEach(function (block) {
     var info = block.querySelector(".sys-info");
     var pins = block.querySelectorAll(".body-pin");
-    var dots = block.querySelectorAll(".radial-dot[data-sys]");
+    var dots = block.querySelectorAll(".sys-mesh [data-sys]");
     function paint(n, o, v, s) {
       info.replaceChildren();
       [["b", n], ["span", o], ["em", v], ["small", s]].forEach(function (p) { var el = document.createElement(p[0]); el.textContent = p[1]; info.append(el); });

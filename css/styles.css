@@ -1857,7 +1857,7 @@ h2 em.accent-orange {background-image:var(--grad-po-light)}
 .sys-duo {display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:12px;align-items:center}
 .sys-block[hidden] {display:none}
 .sys-mesh .radial-chart {width:100%;height:auto;max-width:none;margin:0}
-.sys-mesh .radial-label,.sys-mesh .radial-ring-label {display:none}
+
 .sys-mesh .radial-dot {cursor:pointer}
 .sys-mesh .radial-dot circle {transition:r .2s,stroke-width .2s,opacity .2s}
 .sys-mesh .radial-dot.is-on circle {r:12;stroke:#3b5bdb;stroke-width:3}
@@ -1878,3 +1878,17 @@ h2 em.accent-orange {background-image:var(--grad-po-light)}
 .sys-info small {flex-basis:100%;font-size:12px;color:var(--muted)}
 @media (max-width:520px){.sys-duo {grid-template-columns:minmax(0,.85fr) minmax(0,1fr);gap:6px}.body-pin span {font-size:10.5px}}
 .sys-mesh .axis-index {display:none !important}
+
+/* Malla con su información (nombres, distancias y anillos) */
+.sys-duo {grid-template-columns:minmax(0,.72fr) minmax(0,1.28fr);gap:8px}
+.sys-mesh .radial-label {display:block;font-size:17px;font-weight:700;cursor:pointer;transition:opacity .2s}
+.sys-mesh .radial-label-value {font-size:16px;font-weight:700}
+.sys-mesh .radial-ring-label {display:block;font-size:12px}
+.sys-mesh .radial-label.is-on {fill:#3b5bdb}
+.sys-block.is-focus .sys-mesh .radial-label:not(.is-on) {opacity:.35}
+@media (max-width:520px){.sys-duo {grid-template-columns:1fr}.sys-duo .body-figure {max-width:230px;margin-inline:auto}.sys-mesh {max-width:340px;margin-inline:auto;width:100%}}
+.sys-duo {grid-template-columns:minmax(0,.6fr) minmax(0,1.4fr)}
+.sys-mesh .radial-label {font-size:21px}
+.sys-mesh .radial-label-value {font-size:19px}
+.sys-mesh .radial-ring-label {font-size:14px}
+@media (max-width:520px){.sys-duo {grid-template-columns:1fr}.sys-mesh {max-width:360px}}
