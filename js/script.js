@@ -146,7 +146,7 @@
     var bioRef = JSON.parse(document.getElementById("bioRef").textContent);
     var lowAge = function (a) { return parseInt(a, 10); };
     var midAge = function (a) { var m = a.match(/(\d+)\D+(\d+)/); return m ? (+m[1] + +m[2]) / 2 : parseInt(a, 10) + 5; };
-    var chartSex = "f", chartAge = "50–59";
+    var chartSex = "f", chartAge = "30–39";
     var svg = document.getElementById("bxSvg");
     var ageSel = document.getElementById("bxAge");
     var meta = document.getElementById("bxMeta");
@@ -238,8 +238,8 @@
         el("text", { x: t.x.toFixed(1), y: base + 20, "text-anchor": anchor, class: "bx-t-lab" + (t.lab === "P50" ? " is-med" : "") }, t.lab);
         el("text", { x: t.x.toFixed(1), y: base + 38, "text-anchor": anchor, class: "bx-t-val" }, t.v);
       });
-      // En el perfil de ejemplo, la hemoglobina de Emilia (Mujer 50–59) se marca sobre la curva.
-      if (currentBio === "hemoglobin" && chartSex === "f" && age === "50–59") {
+      // En el perfil de ejemplo, la hemoglobina de Emilia (Mujer 30–39) se marca sobre la curva.
+      if (currentBio === "hemoglobin" && chartSex === "f" && age === "30–39") {
         var vx = X(13.8), vy = top;
         var lo = 0, hi = P.length - 1;
         for (var w = 0; w < P.length - 1; w++) if (P[w][0] <= vx && P[w + 1][0] >= vx) { lo = w; hi = w + 1; break; }
@@ -250,7 +250,7 @@
         var my = Math.round((vy + base) / 2) + 4;
         var room = Rr - vx > 130;
         el("text", { x: room ? vx + 10 : vx - 10, y: my, "text-anchor": room ? "start" : "end", class: "bx-t-mark" }, "Emilia · 13,8");
-        el("text", { x: room ? vx + 10 : vx - 10, y: my + 15, "text-anchor": room ? "start" : "end", class: "bx-t-mark is-sub" }, "P58");
+        el("text", { x: room ? vx + 10 : vx - 10, y: my + 15, "text-anchor": room ? "start" : "end", class: "bx-t-mark is-sub" }, "P62");
       }
       var sexLabel = chartSex === "f" ? "Mujeres" : "Hombres";
       svg._chart = { q: q, xmin: xmin, xmax: xmax, L: L, Rr: Rr, base: base, top: top, unit: b.u, label: b.l, group: sexLabel + " · " + age + " años" };

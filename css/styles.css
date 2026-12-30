@@ -1892,3 +1892,15 @@ h2 em.accent-orange {background-image:var(--grad-po-light)}
 .sys-mesh .radial-label-value {font-size:19px}
 .sys-mesh .radial-ring-label {font-size:14px}
 @media (max-width:520px){.sys-duo {grid-template-columns:1fr}.sys-mesh {max-width:360px}}
+
+/* Perfiles de ejemplo: Emilia 32 años y Fernando 37 años (referencias de 30 a 39 años) */
+.curve-hemoglobina-f3039 {--a1:0%;--a2:26.83%;--a3:43.90%;--a4:58.54%;--a5:73.17%;--a6:87.80%;--a7:100%;--mark:65.85%}
+.curve-hemoglobina-m3039 {--a1:0%;--a2:19.51%;--a3:34.15%;--a4:51.22%;--a5:68.29%;--a6:82.93%;--a7:100%;--mark:14.63%}
+.is-age-445 {--degree:44.5%}
+.is-age-349 {--degree:34.9%}
+.is-age-348 {--degree:34.8%}
+/* Demo · Trayectoria: textos del gráfico al tamaño del resto de la demo */
+#viewTrayectoria .trend-chart .trend-value {font-size:24px}
+#viewTrayectoria .trend-chart .trend-date {font-size:19px}
+#viewTrayectoria .trend-chart :is(.trend-band-label,.trend-limit-label,.trend-median-label) {font-size:18px}
+#viewTrayectoria .trend-chart :is(.trend-tick,.trend-unit) {font-size:17px}
