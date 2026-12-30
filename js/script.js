@@ -332,20 +332,33 @@
     });
   }
 
-  // Demo · Sistemas: alternar entre la figura del cuerpo y el radial, y enlazar lista con puntos.
-  document.querySelectorAll("[data-sys-view]").forEach(function (btn) {
-    btn.addEventListener("click", function () {
-      var v = btn.getAttribute("data-sys-view");
-      document.querySelectorAll("[data-sys-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
-      document.querySelectorAll("[data-sys-pane]").forEach(function (p) { p.hidden = p.getAttribute("data-sys-pane") !== v; });
+  // Demo · Sistemas: el cuerpo y la malla radial se iluminan juntos al pasar el mouse.
+  document.querySelectorAll(".sys-block").forEach(function (block) {
+    var info = block.querySelector(".sys-info");
+    var pins = block.querySelectorAll(".body-pin");
+    var dots = block.querySelectorAll(".radial-dot[data-sys]");
+    function paint(n, o, v, s) {
+      info.replaceChildren();
+      [["b", n], ["span", o], ["em", v], ["small", s]].forEach(function (p) { var el = document.createElement(p[0]); el.textContent = p[1]; info.append(el); });
+    }
+    function show(key) {
+      block.classList.toggle("is-focus", !!key);
+      pins.forEach(function (p) { p.classList.toggle("is-on", p.dataset.sys === key); });
+      dots.forEach(function (d) { d.classList.toggle("is-on", d.dataset.sys === key); });
+      var pin = key && block.querySelector('.body-pin[data-sys="' + key + '"]');
+      if (pin) paint(pin.dataset.name, pin.dataset.organ, pin.dataset.value, pin.dataset.state);
+      else paint.apply(null, info.dataset.default.split("|"));
+    }
+    pins.forEach(function (p) {
+      p.addEventListener("mouseenter", function () { show(p.dataset.sys); });
+      p.addEventListener("focus", function () { show(p.dataset.sys); });
+      p.addEventListener("click", function () { show(p.dataset.sys); });
+      p.addEventListener("mouseleave", function () { show(null); });
+      p.addEventListener("blur", function () { show(null); });
     });
-  });
-  document.querySelectorAll(".body-map").forEach(function (map) {
-    map.querySelectorAll(".body-list li").forEach(function (li) {
-      var pin = map.querySelector(".pin-" + li.getAttribute("data-pin"));
-      function on(state) { li.classList.toggle("is-on", state); if (pin) pin.classList.toggle("is-on", state); }
-      li.addEventListener("mouseenter", function () { on(true); });
-      li.addEventListener("mouseleave", function () { on(false); });
+    dots.forEach(function (d) {
+      d.addEventListener("mouseenter", function () { show(d.dataset.sys); });
+      d.addEventListener("mouseleave", function () { show(null); });
     });
   });
 
