@@ -25,9 +25,9 @@
   <meta name="twitter:card" content="summary_large_image">
 
   <link rel="icon" type="image/png" href="assets/brand/chrona-logo-favicon.png?v=20261213">
-  <link rel="stylesheet" href="css/styles.css?v=20261224b">
+  <link rel="stylesheet" href="css/styles.css?v=20261230a">
   <script src="js/chroni-base.js?v=20261224a" defer></script>
-  <script src="js/script.js?v=20261224b" defer></script>
+  <script src="js/script.js?v=20261230a" defer></script>
 </head>
 <body>
   <a class="skip-link" href="#contenido">Saltar al contenido principal</a>
@@ -333,6 +333,28 @@
                   <span data-perfil="f">Cobertura 31/31</span>
                   <span data-perfil="m" hidden>Cobertura 29/31</span>
                 </div>
+                <div class="sys-switch" role="group" aria-label="Cómo ver los sistemas">
+                  <button type="button" data-sys-view="cuerpo" aria-pressed="true">Cuerpo</button>
+                  <button type="button" data-sys-view="radial" aria-pressed="false">Radial</button>
+                </div>
+                <div class="sys-pane" data-sys-pane="cuerpo">
+                  <div class="body-map" data-perfil="f">
+                    <div class="body-figure">
+                      <img src="assets/demo/cuerpo-sistemas.jpg?v=20261230a" alt="" width="555" height="760" loading="lazy" decoding="async">
+                      <span class="body-pin pin-metab is-out" aria-hidden="true"></span><span class="body-pin pin-inmune" aria-hidden="true"></span><span class="body-pin pin-hemato" aria-hidden="true"></span><span class="body-pin pin-renal" aria-hidden="true"></span><span class="body-pin pin-hepat" aria-hidden="true"></span><span class="body-pin pin-cardio is-out" aria-hidden="true"></span>
+                    </div>
+                    <ol class="body-list" aria-label="Sistemas y su distancia a la mediana"><li class="is-out" data-pin="metab"><i aria-hidden="true"></i><span><b>Metabólico</b><small>Páncreas</small></span><em>21,9 pp</em></li><li class="is-in" data-pin="inmune"><i aria-hidden="true"></i><span><b>Inmune e inflamatorio</b><small>Ganglios</small></span><em>18,2 pp</em></li><li class="is-in" data-pin="hemato"><i aria-hidden="true"></i><span><b>Hematológico</b><small>Sangre</small></span><em>15,3 pp</em></li><li class="is-in" data-pin="renal"><i aria-hidden="true"></i><span><b>Renal</b><small>Riñones</small></span><em>16,7 pp</em></li><li class="is-in" data-pin="hepat"><i aria-hidden="true"></i><span><b>Hepático</b><small>Hígado</small></span><em>18,9 pp</em></li><li class="is-out" data-pin="cardio"><i aria-hidden="true"></i><span><b>Cardiometabólico</b><small>Corazón</small></span><em>24,1 pp</em></li></ol>
+                  </div>
+                  <div class="body-map" data-perfil="m" hidden>
+                    <div class="body-figure">
+                      <img src="assets/demo/cuerpo-sistemas.jpg?v=20261230a" alt="" width="555" height="760" loading="lazy" decoding="async">
+                      <span class="body-pin pin-metab" aria-hidden="true"></span><span class="body-pin pin-inmune" aria-hidden="true"></span><span class="body-pin pin-hemato is-out" aria-hidden="true"></span><span class="body-pin pin-renal" aria-hidden="true"></span><span class="body-pin pin-hepat" aria-hidden="true"></span><span class="body-pin pin-cardio is-out" aria-hidden="true"></span>
+                    </div>
+                    <ol class="body-list" aria-label="Sistemas y su distancia a la mediana"><li class="is-in" data-pin="metab"><i aria-hidden="true"></i><span><b>Metabólico</b><small>Páncreas</small></span><em>14,8 pp</em></li><li class="is-in" data-pin="inmune"><i aria-hidden="true"></i><span><b>Inmune e inflamatorio</b><small>Ganglios</small></span><em>16,3 pp</em></li><li class="is-out" data-pin="hemato"><i aria-hidden="true"></i><span><b>Hematológico</b><small>Sangre</small></span><em>27,4 pp</em></li><li class="is-in" data-pin="renal"><i aria-hidden="true"></i><span><b>Renal</b><small>Riñones</small></span><em>12,1 pp</em></li><li class="is-in" data-pin="hepat"><i aria-hidden="true"></i><span><b>Hepático</b><small>Hígado</small></span><em>19,5 pp</em></li><li class="is-out" data-pin="cardio"><i aria-hidden="true"></i><span><b>Cardiometabólico</b><small>Corazón</small></span><em>22,6 pp</em></li></ol>
+                  </div>
+                  <p class="body-caption">Cada órgano es una guía visual de su sistema; los puntos no son un puntaje del órgano. <span class="body-key"><span><i class="is-in" aria-hidden="true"></i>Dentro de la referencia del ejemplo</span><span><i class="is-out" aria-hidden="true"></i>Fuera del criterio de referencia</span></span></p>
+                </div>
+                <div class="sys-pane" data-sys-pane="radial" hidden>
                 <div data-perfil="f"><svg class="radial-chart" viewBox="-50 0 550 400" role="img" aria-label="Mapa radial de los 6 sistemas; el centro representa cercanía a la mediana poblacional y el borde, mayor distancia"><circle cx="210" cy="200" r="27.6" class="radial-ring"/><text x="214" y="183.4" class="radial-ring-label">10</text><circle cx="210" cy="200" r="55.2" class="radial-ring"/><text x="214" y="155.8" class="radial-ring-label">20</text><circle cx="210" cy="200" r="82.8" class="radial-ring"/><text x="214" y="128.2" class="radial-ring-label">30</text><circle cx="210" cy="200" r="110.4" class="radial-ring"/><text x="214" y="100.6" class="radial-ring-label">40</text><circle cx="210" cy="200" r="138.0" class="radial-ring"/><text x="214" y="73.0" class="radial-ring-label">50</text><line x1="210" y1="200" x2="210.0" y2="62.0" class="radial-spoke"/><line x1="210" y1="200" x2="329.5" y2="131.0" class="radial-spoke"/><line x1="210" y1="200" x2="329.5" y2="269.0" class="radial-spoke"/><line x1="210" y1="200" x2="210.0" y2="338.0" class="radial-spoke"/><line x1="210" y1="200" x2="90.5" y2="269.0" class="radial-spoke"/><line x1="210" y1="200" x2="90.5" y2="131.0" class="radial-spoke"/><polygon class="radial-shape" points="210.0,139.6 253.6,174.8 246.5,221.1 210.0,246.1 164.9,226.1 152.3,166.7"/><g class="radial-dot outside-target"><circle cx="210.0" cy="139.6" r="8"/><title>Metabólico: 21,9 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="253.6" cy="174.8" r="8"/><title>Inmune e inflamatorio: 18,2 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="246.5" cy="221.1" r="8"/><title>Hematológico: 15,3 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="210.0" cy="246.1" r="8"/><title>Renal: 16,7 puntos percentiles de la mediana</title></g><g class="radial-dot within"><circle cx="164.9" cy="226.1" r="8"/><title>Hepático: 18,9 puntos percentiles de la mediana</title></g><g class="radial-dot outside-target"><circle cx="152.3" cy="166.7" r="8"/><title>Cardiometabólico: 24,1 puntos percentiles de la mediana</title></g><text x="210.0" y="32.0" text-anchor="middle" class="radial-label outside-target"><tspan x="210.0" dy="0">Metabólico</tspan><tspan x="210.0" dy="15" class="radial-label-value">21,9 pp</tspan></text><text x="355.5" y="116.0" text-anchor="start" class="radial-label within"><tspan x="355.5" dy="0">Inmune e inflamatorio</tspan><tspan x="355.5" dy="15" class="radial-label-value">18,2 pp</tspan></text><text x="355.5" y="284.0" text-anchor="start" class="radial-label within"><tspan x="355.5" dy="0">Hematológico</tspan><tspan x="355.5" dy="15" class="radial-label-value">15,3 pp</tspan></text><text x="210.0" y="368.0" text-anchor="middle" class="radial-label within"><tspan x="210.0" dy="0">Renal</tspan><tspan x="210.0" dy="15" class="radial-label-value">16,7 pp</tspan></text><text x="64.5" y="284.0" text-anchor="end" class="radial-label within"><tspan x="64.5" dy="0">Hepático</tspan><tspan x="64.5" dy="15" class="radial-label-value">18,9 pp</tspan></text><text x="64.5" y="116.0" text-anchor="end" class="radial-label outside-target"><tspan x="64.5" dy="0">Cardiometabólico</tspan><tspan x="64.5" dy="15" class="radial-label-value">24,1 pp</tspan></text><circle cx="210" cy="200" r="5" class="radial-core"/><g class="axis-index"><text x="210.0" y="41.0" text-anchor="middle">1</text><text x="355.5" y="125.0" text-anchor="middle">2</text><text x="355.5" y="293.0" text-anchor="middle">3</text><text x="210.0" y="377.0" text-anchor="middle">4</text><text x="64.5" y="293.0" text-anchor="middle">5</text><text x="64.5" y="125.0" text-anchor="middle">6</text></g></svg>
                   <ol class="axis-key">
                     <li>Metabólico <b>21,9 pp</b></li>
@@ -373,6 +395,7 @@
                   <tr><th scope="row">Cardiometabólico</th><td>22,6 pp</td></tr>
                   </tbody></table>
                 </details></div>
+                </div>
                 <p class="panel-note" data-perfil="f">El sistema cardiometabólico es el que más se aparta de la mediana de su grupo. La distancia a la mediana no mide el riesgo.</p>
                 <p class="panel-note" data-perfil="m" hidden>El sistema hematológico es el que más se aparta, lo que va en línea con su hemoglobina en el percentil 12. La distancia a la mediana no mide el riesgo.</p>
               </div>

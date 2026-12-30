@@ -332,6 +332,23 @@
     });
   }
 
+  // Demo · Sistemas: alternar entre la figura del cuerpo y el radial, y enlazar lista con puntos.
+  document.querySelectorAll("[data-sys-view]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var v = btn.getAttribute("data-sys-view");
+      document.querySelectorAll("[data-sys-view]").forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+      document.querySelectorAll("[data-sys-pane]").forEach(function (p) { p.hidden = p.getAttribute("data-sys-pane") !== v; });
+    });
+  });
+  document.querySelectorAll(".body-map").forEach(function (map) {
+    map.querySelectorAll(".body-list li").forEach(function (li) {
+      var pin = map.querySelector(".pin-" + li.getAttribute("data-pin"));
+      function on(state) { li.classList.toggle("is-on", state); if (pin) pin.classList.toggle("is-on", state); }
+      li.addEventListener("mouseenter", function () { on(true); });
+      li.addEventListener("mouseleave", function () { on(false); });
+    });
+  });
+
   const panel = document.querySelector(".demo");
   const profileButtons = panel.querySelectorAll("[data-perfil-btn]");
   const profileData = panel.querySelectorAll("[data-perfil]");
